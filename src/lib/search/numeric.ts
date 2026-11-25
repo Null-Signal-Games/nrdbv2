@@ -8,7 +8,7 @@ import {
 } from './tokenize';
 import { NUMERIC_FIELD_MAP, maxWordsIn } from './vocabulary';
 
-export interface NumericMatch {
+export interface TokenIntentMatch {
 	intent: IntentOrConnective;
 	tokens: Token[];
 }
@@ -90,10 +90,10 @@ function matchNumericIntentsAt(
 }
 
 export function recognizeNumericIntents(tokens: Token[]): {
-	matches: NumericMatch[];
+	matches: TokenIntentMatch[];
 	rest: Token[];
 } {
-	const matches: NumericMatch[] = [];
+	const matches: TokenIntentMatch[] = [];
 	const rest: Token[] = [];
 
 	for (let i = 0; i < tokens.length;) {

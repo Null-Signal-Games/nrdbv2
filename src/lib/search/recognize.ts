@@ -44,6 +44,8 @@ import {
 	RE_QUOTED_GROUP,
 	RE_QUOTED_TERM
 } from './patterns';
+import { findLongestPhrase, type Token } from './tokenize';
+import { recognizeNumericIntents, type TokenIntentMatch } from './numeric';
 
 function pushTerm(terms: VerbatimIntent[], expression: string): string {
 	const i = terms.length;
@@ -226,6 +228,30 @@ function matchAt(
 	const intent = intentForWord(words[i]);
 	if (intent) intents.push(intent);
 	return 1;
+}
+
+export function recognize(tokens: Token[]): TokenIntentMatch[] {
+	const { matches, rest } = recognizeNumericIntents(tokens);
+
+	for (let i = 0; i < rest.length;) {
+		const token = rest[i];
+		const negated = 'negated' in token && token.negated;
+		const phrase = findLongestPhrase(rest, i, getMaxPhraseWords(), (text) =>
+			intentForPhrase(text, negated)
+		);
+		const run = phrase?.run ?? [token];
+		const intent = phrase?.value ?? intentForUnmatchedToken(token);
+		if (intent) matches.push({ intent, tokens: run });
+		i += run.length;
+	}
+
+	return matches.sort((a, b) => a.tokens[0].start - b.tokens[0].start);
+}
+
+function intentForUnmatchedToken(token: Token): IntentOrConnective | null {
+	if (token.kind === 'punctuation') return null;
+	if (token.kind === 'verbatim') return { kind: 'verbatim', expression: token.text };
+	return intentForWord(token.text);
 }
 
 // The lookup order is text > boolean > faction > card type > subtype > set > cycle > side.
