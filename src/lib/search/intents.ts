@@ -109,8 +109,3 @@ export interface Connective {
 }
 
 export type IntentOrConnective = Intent | Connective;
-
-export interface IntentMatch {
-	intent: IntentOrConnective;
-	phrase: string;
-}

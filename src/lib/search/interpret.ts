@@ -1,29 +1,17 @@
-import type { IntentMatch } from './intents';
-import {
-	extractQuotedTerms,
-	normalizeInput,
-	extractNumericIntents,
-	recognizeIntents,
-	restoreQuotedTerms
-} from './recognize';
 import { assembleExpression } from './assemble';
+import type { TokenIntentMatch } from './numeric';
+import { recognize } from './recognize';
+import { tokenize } from './tokenize';
 
 export interface Interpretation {
 	input: string;
 	expression: string;
-	// In input order.
-	matches: IntentMatch[];
+	matches: TokenIntentMatch[];
 }
 
-// Interpret typed input as an NRDB search expression.
 export function interpret(input: string): Interpretation {
-	const { remainder, terms } = extractQuotedTerms(input);
-	const normalized = normalizeInput(remainder);
-	const { intents: numericIntents, remainder: afterNumeric } = extractNumericIntents(normalized);
-	const matches = restoreQuotedTerms(recognizeIntents(afterNumeric), terms);
-	const expression = assembleExpression([
-		...numericIntents,
-		...matches.map(({ intent }) => intent)
-	]);
+	const tokens = tokenize(input);
+	const matches = recognize(tokens);
+	const expression = assembleExpression(matches.map(({ intent }) => intent));
 	return { input, expression, matches };
 }
