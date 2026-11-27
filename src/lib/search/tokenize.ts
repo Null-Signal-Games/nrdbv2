@@ -7,7 +7,13 @@ import {
 	RE_QUOTED_TERM,
 	RE_TRAILING_PUNCTUATION
 } from './patterns';
-import { COMPARISON_PREFIX_MAP, COMPARISON_SUFFIX_MAP, maxWordsIn } from './vocabulary';
+import {
+	COMPARISON_PREFIX_MAP,
+	COMPARISON_SUFFIX_MAP,
+	getMaxPhraseWords,
+	hasPhrase,
+	maxWordsIn
+} from './vocabulary';
 
 interface TokenSpan {
 	text: string;
@@ -64,6 +70,16 @@ export function findLongestPhrase<V>(
 		if (value !== undefined) return { value, run };
 	}
 	return null;
+}
+
+export function findMultiWordVocabPhrase(tokens: Token[], i: number): Token[] | null {
+	const phrase = findLongestPhrase(
+		tokens,
+		i,
+		getMaxPhraseWords(),
+		(text) => hasPhrase(text) || undefined
+	);
+	return phrase && phrase.run.length > 1 ? phrase.run : null;
 }
 
 function makeToken(

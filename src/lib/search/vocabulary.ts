@@ -167,6 +167,10 @@ export function getMaxPhraseWords(): number {
 	return maxPhraseWords;
 }
 
+export function hasPhrase(phrase: string): boolean {
+	return PHRASE_MAPS.some((map) => map.has(phrase));
+}
+
 export function populateDynamicVocab(
 	sets: VocabOption[],
 	cycles: VocabOption[],
