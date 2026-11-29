@@ -145,4 +145,26 @@
 	.site-footer__list a:hover {
 		text-decoration: underline;
 	}
+
+	@media (max-width: 768px) {
+		.site-footer {
+			padding-block: 2rem 1.5rem;
+		}
+
+		.site-footer__inner {
+			grid-template-columns: minmax(0, 1fr);
+			gap: var(--space-6);
+		}
+
+		.site-footer__settings {
+			flex-wrap: wrap;
+			gap: var(--space-3);
+		}
+
+		.site-footer__nav {
+			grid-column: auto;
+			grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+			gap: var(--space-6);
+		}
+	}
 </style>
