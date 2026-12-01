@@ -27,7 +27,7 @@
 		position: relative;
 		display: block;
 		inline-size: 100%;
-		aspect-ratio: 0.718 / 1;
+		aspect-ratio: var(--card-aspect-ratio);
 	}
 
 	.deck-grid-stack__copy {
