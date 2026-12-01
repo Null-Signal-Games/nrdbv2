@@ -95,7 +95,7 @@
 
 	img.card {
 		display: flex;
-		aspect-ratio: 0.718 / 1;
+		aspect-ratio: var(--card-aspect-ratio);
 		border-radius: var(--card-radius);
 		width: 100%;
 	}

@@ -97,7 +97,7 @@
 	.printing img {
 		display: block;
 		width: 100%;
-		aspect-ratio: 0.718 / 1;
+		aspect-ratio: var(--card-aspect-ratio);
 		border-radius: 2px;
 	}
 
