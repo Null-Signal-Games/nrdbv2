@@ -188,3 +188,33 @@
 	clip-path: inset(50%);
 	white-space: nowrap;
 }
+
+@media (max-width: 768px) {
+	.card-modal {
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-3);
+	}
+
+	.card-modal__art {
+		width: min(100%, var(--card-modal-art));
+		justify-self: center;
+	}
+
+	.card-modal__info {
+		margin: 0;
+		padding: 1rem;
+	}
+
+	.card-modal__title-row {
+		padding-inline-end: 2.75rem;
+	}
+
+	.card-modal__close {
+		width: 2.75rem;
+		height: 2.75rem;
+	}
+
+	.card-modal__actions {
+		margin-top: 0;
+	}
+}
