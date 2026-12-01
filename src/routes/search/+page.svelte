@@ -202,7 +202,7 @@
 		<p class="visually-hidden" aria-live="polite">Searching</p>
 		<div class="card-grid" aria-hidden="true">
 			{#each Array(12) as _, index (index)}
-				<Ghost aspect="5/7" />
+				<Ghost aspect="5/7" card />
 			{/each}
 		</div>
 	{:else if error_message}
