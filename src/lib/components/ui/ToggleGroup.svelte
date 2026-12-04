@@ -114,6 +114,7 @@
 			aria-label={icon_only ? label : undefined}
 			onclick={() => activate(value)}
 			onkeydown={as_tabs ? on_tab_keydown : undefined}
+			data-id={`toggle-${value}`}
 		>
 			{#if option}
 				{@render option({ value, label, color })}
