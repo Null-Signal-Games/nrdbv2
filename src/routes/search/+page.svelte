@@ -18,10 +18,9 @@
 	import Container from '$lib/components/Container.svelte';
 	import CardImage from '$lib/components/card/CardImage.svelte';
 	import Table from '$lib/components/Table.svelte';
-	import Button from '$lib/components/ui/Button.svelte';
 	import Ghost from '$lib/components/Ghost.svelte';
 	import GhostText from '$lib/components/GhostText.svelte';
-	import ToggleGroup from '$lib/components/ui/ToggleGroup.svelte';
+	import ToggleGroup, { type ToggleOption } from '$lib/components/ui/ToggleGroup.svelte';
 	import { isDeckFormat } from '$lib/deck_formats';
 	import { format_toggle_options } from '$lib/i18n';
 	import { SEARCH_MODE_OPTIONS } from '$lib/constants';
@@ -29,6 +28,16 @@
 
 	type View = 'grid' | 'table';
 
+	const VIEW_OPTIONS = [
+		{
+			value: 'grid',
+			label: 'Grid'
+		},
+		{
+			value: 'table',
+			label: 'Table'
+		}
+	] satisfies ToggleOption<View>[];
 	const ERROR_DELAY_MS = 300;
 
 	let view = $state<View>('grid');
@@ -145,26 +154,13 @@
 
 <Header title="Search">
 	{#snippet actions()}
-		<div class="view-toggle" role="group" aria-label="Search results">
-			<Button
-				size="sm"
-				color={view === 'grid' ? 'primary' : 'ghost'}
-				aria-pressed={view === 'grid'}
-				data-id="view-grid"
-				onclick={() => (view = 'grid')}
-			>
-				Grid
-			</Button>
-			<Button
-				size="sm"
-				color={view === 'table' ? 'primary' : 'ghost'}
-				aria-pressed={view === 'table'}
-				data-id="view-table"
-				onclick={() => (view = 'table')}
-			>
-				Table
-			</Button>
-		</div>
+		<ToggleGroup
+			options={VIEW_OPTIONS}
+			label="Search results"
+			size="sm"
+			selected={view}
+			onselect={(next) => (view = next)}
+		/>
 	{/snippet}
 
 	<div class="search-form" role="search">
