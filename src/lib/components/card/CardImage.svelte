@@ -21,7 +21,7 @@
 		class: className = '',
 		boxShadow = true,
 		hasTransition = false,
-		responsive = false
+		responsive = true
 	}: Props = $props();
 
 	const get_title = (value: Props['card']): string => {
