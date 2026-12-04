@@ -1,4 +1,5 @@
 <script lang="ts">
+	import type { ComponentProps } from 'svelte';
 	import type { Decklist, Card as TCard, Set as TSet } from '$lib/types';
 	import { format_date, share } from '$lib/utils';
 	import Icon from '$lib/components/Icon.svelte';
@@ -23,6 +24,7 @@
 	}
 
 	let { data }: Props = $props();
+	let active_tab = $state<ComponentProps<typeof DeckDetails>['active_tab']>('classic');
 
 	const attributes = $derived(data.decklist.attributes);
 	const social = [
@@ -66,13 +68,19 @@
 		{/snippet}
 	</DeckHeader>
 
-	<div class="decklist__body" class:decklist__body--writeup={data.writeup}>
+	<div
+		class="decklist__body"
+		class:decklist__body--writeup={data.writeup &&
+			active_tab !== 'table' &&
+			active_tab !== 'packs'}
+	>
 		<div class="decklist__deck">
 			<DeckDetails
 				identity={data.identity}
 				decklist={data.decklist}
 				cards={data.cards}
 				sets={data.sets}
+				bind:active_tab
 			/>
 		</div>
 
