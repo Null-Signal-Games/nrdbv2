@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { localizeHref } from '$lib/paraglide/runtime';
+	import { m } from '$lib/paraglide/messages.js';
 	import type { Card, Printing } from '$lib/types';
 	import { getHighResImage } from '$lib/utils';
 
@@ -21,11 +22,11 @@
 		class: className = '',
 		boxShadow = true,
 		hasTransition = false,
-		responsive = false
+		responsive = true
 	}: Props = $props();
 
 	const get_title = (value: Props['card']): string => {
-		return value.attributes.title ?? 'Card image';
+		return value.attributes.title ?? m.card_image();
 	};
 
 	const get_printing_ids = (value: Props['card']): string[] => {
