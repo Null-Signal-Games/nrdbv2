@@ -2,10 +2,11 @@
 	import { enhance } from '$app/forms';
 	import { page } from '$app/state';
 	import { signIn } from '@auth/sveltekit/client';
+	import type { DeckDraftData } from '$lib/decks';
 	import Button from '../ui/Button.svelte';
 
 	interface Props {
-		draft: unknown;
+		draft: DeckDraftData;
 		message?: string;
 	}
 
