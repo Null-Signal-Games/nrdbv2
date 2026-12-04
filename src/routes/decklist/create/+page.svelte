@@ -1,13 +1,16 @@
 <script lang="ts">
 	import type { ActionData, PageData } from './$types';
 	import { enhance } from '$app/forms';
+	import { afterNavigate, replaceState } from '$app/navigation';
 	import { signIn } from '@auth/sveltekit/client';
 	import Button from '$lib/components/ui/Button.svelte';
+	import { BUILDER_TABS, type BuilderTab } from '$lib/components/decklist/decklist_tabs';
 	import type { CardSlots } from '$lib/components/decklist/card_slots';
 	import Container from '$lib/components/Container.svelte';
 	import Header from '$lib/components/Header.svelte';
 	import { page } from '$app/state';
 	import { decklistNav, readParams } from '$lib/decklist_params';
+	import { normalizeQueryParams, readQueryParams, setQueryParams } from '$lib/query_params';
 	import IdentityPicker from '$lib/components/decklist/IdentityPicker.svelte';
 	import DecklistBuilder from '$lib/components/decklist/Builder.svelte';
 	import DeckBar from '$lib/components/decklist/DeckBar.svelte';
@@ -22,6 +25,23 @@
 
 	let name = $state('');
 	let deck = $state<CardSlots>({});
+	let active_tab = $state<BuilderTab>(
+		readQueryParams(page.url.searchParams, BUILDER_TABS) ?? BUILDER_TABS[0].value
+	);
+
+	const select_tab = (tab: BuilderTab) => {
+		const url = new URL(location.href);
+		setQueryParams(url.searchParams, tab, BUILDER_TABS[0].value);
+		if (url.href !== location.href) replaceState(url, page.state);
+		active_tab = tab;
+	};
+
+	afterNavigate(async ({ complete }) => {
+		await complete;
+		const url = new URL(location.href);
+		active_tab = readQueryParams(url.searchParams, BUILDER_TABS) ?? BUILDER_TABS[0].value;
+		if (normalizeQueryParams(url.searchParams, BUILDER_TABS)) replaceState(url, page.state);
+	});
 
 	let catalog = $derived({
 		cards: data.cards ?? [],
@@ -80,6 +100,7 @@
 			format={selected.format}
 			on_select_format={decklistNav.selectFormat}
 			on_select_identity={decklistNav.selectIdentity}
+			bind:active_tab={() => active_tab, select_tab}
 			bind:deck
 		/>
 	{:else}

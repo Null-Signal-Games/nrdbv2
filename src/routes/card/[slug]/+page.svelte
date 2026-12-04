@@ -1,5 +1,7 @@
 <script lang="ts">
 	import type { PageServerData, PageData } from './$types';
+	import { afterNavigate, replaceState } from '$app/navigation';
+	import { page } from '$app/state';
 	import { NRDB_API_URL } from '$lib/constants';
 	import Meta from '$lib/components/Meta.svelte';
 	import CardImage from '$lib/components/card/CardImage.svelte';
@@ -15,6 +17,7 @@
 	import { card_types, card_sub_types } from '$lib/i18n';
 	import { localizeHref } from '$lib/paraglide/runtime';
 	import { createHref } from '$lib/decklist_params';
+	import { setQueryParams } from '$lib/query_params';
 	import { getHighResImage } from '$lib/utils';
 	import FormatText from '$lib/components/FormatText.svelte';
 	import Container from '$lib/components/Container.svelte';
@@ -40,18 +43,34 @@
 		)
 	);
 
-	let selection: { card_id: string; printing_id: string } | null = $state(null);
+	let selected_printing_id = $state(page.url.searchParams.get('printing'));
 
-	const printing = $derived.by(() => {
-		const id =
-			selection?.card_id === data.card.id
-				? selection.printing_id
-				: data.card.attributes.latest_printing_id;
-		return printings.find((item) => item.id === id) ?? printings[0];
+	const default_printing = $derived(
+		printings.find((item) => item.id === data.card.attributes.latest_printing_id) ??
+			printings[0]
+	);
+	const printing = $derived(
+		printings.find((item) => item.id === selected_printing_id) ?? default_printing
+	);
+
+	afterNavigate(async ({ complete }) => {
+		await complete;
+		const url = new URL(location.href);
+		selected_printing_id = url.searchParams.get('printing');
+
+		if (selected_printing_id !== null && selected_printing_id !== printing?.id) {
+			selected_printing_id = null;
+			url.searchParams.delete('printing');
+			replaceState(url, page.state);
+		}
 	});
 
 	const select_printing = (printing_id: string) => {
-		selection = { card_id: data.card.id, printing_id };
+		if (!default_printing) return;
+		const url = new URL(location.href);
+		setQueryParams(url.searchParams, printing_id, default_printing.id, 'printing');
+		if (url.href !== location.href) replaceState(url, page.state);
+		selected_printing_id = url.searchParams.get('printing');
 	};
 </script>
 
