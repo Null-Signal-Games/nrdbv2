@@ -25,7 +25,7 @@
 	import DeckStats from './DeckStats.svelte';
 	import { isIdentity, setCardSlot, type CardSlots } from './card_slots';
 	import { computeDeckStats } from './deck_stats';
-	import { BUILDER_TABS, type BuilderTab } from './builder_tabs';
+	import { BUILDER_TABS, type BuilderTab } from './decklist_tabs';
 
 	interface Props {
 		identity: TCard;

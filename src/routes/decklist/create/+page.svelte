@@ -4,7 +4,7 @@
 	import { afterNavigate, replaceState } from '$app/navigation';
 	import { signIn } from '@auth/sveltekit/client';
 	import Button from '$lib/components/ui/Button.svelte';
-	import { BUILDER_TABS, type BuilderTab } from '$lib/components/decklist/builder_tabs';
+	import { BUILDER_TABS, type BuilderTab } from '$lib/components/decklist/decklist_tabs';
 	import type { CardSlots } from '$lib/components/decklist/card_slots';
 	import Container from '$lib/components/Container.svelte';
 	import Header from '$lib/components/Header.svelte';

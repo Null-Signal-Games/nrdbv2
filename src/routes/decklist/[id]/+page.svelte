@@ -1,5 +1,4 @@
 <script lang="ts">
-	import type { ComponentProps } from 'svelte';
 	import type { Decklist, Card as TCard, Set as TSet } from '$lib/types';
 	import { format_date, share } from '$lib/utils';
 	import Icon from '$lib/components/Icon.svelte';
@@ -11,6 +10,7 @@
 	import DeckExportMenu from '$lib/components/decklist/DeckExportMenu.svelte';
 	import DeckHeader from '$lib/components/decklist/DeckHeader.svelte';
 	import DeckDetails from '$lib/components/decklist/DeckDetails.svelte';
+	import { DECK_DETAILS_TABS, type DeckDetailsTabId } from '$lib/components/decklist/decklist_tabs';
 	import DeckWriteup from '$lib/components/decklist/DeckWriteup.svelte';
 
 	interface Props {
@@ -24,7 +24,7 @@
 	}
 
 	let { data }: Props = $props();
-	let active_tab = $state<ComponentProps<typeof DeckDetails>['active_tab']>('classic');
+	let active_tab = $state<DeckDetailsTabId>(DECK_DETAILS_TABS[0].value);
 
 	const attributes = $derived(data.decklist.attributes);
 	const social = [

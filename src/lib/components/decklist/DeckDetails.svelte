@@ -9,24 +9,14 @@
 	import Table from '$lib/components/Table.svelte';
 	import Icon from '$lib/components/Icon.svelte';
 	import CardImage from '$lib/components/card/CardImage.svelte';
-	import ToggleGroup, { type ToggleOption } from '$lib/components/ui/ToggleGroup.svelte';
+	import ToggleGroup from '$lib/components/ui/ToggleGroup.svelte';
 	import DecklistBreakdown from './Breakdown.svelte';
 	import Grid from './Grid.svelte';
 	import DeckStats from './DeckStats.svelte';
 	import { computeDeckStats } from './deck_stats';
+	import { DECK_DETAILS_TABS, type DeckDetailsTabId } from './decklist_tabs';
 
-	type DeckDetailsTabId = 'classic' | 'visual' | 'table' | 'legality' | 'rotation' | 'packs';
-	type Tabs = ToggleOption<DeckDetailsTabId>[];
-
-	const TABS: Tabs = [
-		{ value: 'classic', label: 'Classic layout' },
-		{ value: 'visual', label: 'Visual layout' },
-		{ value: 'table', label: 'Table layout' },
-		{ value: 'legality', label: 'Legality' },
-		{ value: 'rotation', label: 'Rotation' },
-		{ value: 'packs', label: 'Packs' }
-	];
-	const default_tab = TABS[0].value;
+	const default_tab = DECK_DETAILS_TABS[0].value;
 
 	interface Props {
 		identity: TCard;
@@ -55,8 +45,8 @@
 		// On hydration, the callback can run before the router is ready to write URLs.
 		await complete;
 		const url = new URL(location.href);
-		active_tab = readQueryParams(url.searchParams, TABS) ?? default_tab;
-		if (normalizeQueryParams(url.searchParams, TABS)) replaceState(url, page.state);
+		active_tab = readQueryParams(url.searchParams, DECK_DETAILS_TABS) ?? default_tab;
+		if (normalizeQueryParams(url.searchParams, DECK_DETAILS_TABS)) replaceState(url, page.state);
 	});
 
 	const grouped_cards: CardGroup[] = $derived(group_cards_by_type(cards));
@@ -96,7 +86,7 @@
 	</div>
 
 	<ToggleGroup
-		options={TABS}
+		options={[...DECK_DETAILS_TABS]}
 		label="Decklist views"
 		as_tabs
 		id_prefix="decklist-view"
