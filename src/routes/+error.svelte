@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import Button from '$lib/components/ui/Button.svelte';
 	import { signIn } from '@auth/sveltekit/client';
