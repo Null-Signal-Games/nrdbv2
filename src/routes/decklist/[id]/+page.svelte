@@ -10,7 +10,10 @@
 	import DeckExportMenu from '$lib/components/decklist/DeckExportMenu.svelte';
 	import DeckHeader from '$lib/components/decklist/DeckHeader.svelte';
 	import DeckDetails from '$lib/components/decklist/DeckDetails.svelte';
-	import { DECK_DETAILS_TABS, type DeckDetailsTabId } from '$lib/components/decklist/decklist_tabs';
+	import {
+		DECK_DETAILS_TABS,
+		type DeckDetailsTabId
+	} from '$lib/components/decklist/decklist_tabs';
 	import DeckWriteup from '$lib/components/decklist/DeckWriteup.svelte';
 
 	interface Props {

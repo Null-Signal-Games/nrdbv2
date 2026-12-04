@@ -46,7 +46,8 @@
 		await complete;
 		const url = new URL(location.href);
 		active_tab = readQueryParams(url.searchParams, DECK_DETAILS_TABS) ?? default_tab;
-		if (normalizeQueryParams(url.searchParams, DECK_DETAILS_TABS)) replaceState(url, page.state);
+		if (normalizeQueryParams(url.searchParams, DECK_DETAILS_TABS))
+			replaceState(url, page.state);
 	});
 
 	const grouped_cards: CardGroup[] = $derived(group_cards_by_type(cards));
