@@ -222,6 +222,7 @@
 
 	.pack {
 		display: grid;
+		align-content: start;
 		gap: var(--space-4);
 		padding: 1rem;
 		border: 1px solid var(--border);
@@ -253,6 +254,7 @@
 
 	.pack__card {
 		position: relative;
+		display: inline-flex;
 	}
 
 	.pack__quantity {
