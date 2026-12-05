@@ -226,12 +226,6 @@
 		margin-block: 1.5rem 0;
 	}
 
-	.view-toggle {
-		display: flex;
-		flex-direction: row;
-		gap: var(--space-2);
-	}
-
 	.search-options {
 		display: flex;
 		flex-wrap: wrap;
