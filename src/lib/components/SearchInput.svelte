@@ -252,6 +252,10 @@
 		gap: var(--space-4);
 		margin: unset;
 		position: relative;
+		z-index: 20;
+	}
+
+	.search-input-root:has(.search-dropdown) .search-input-container {
 		z-index: 30;
 	}
 
