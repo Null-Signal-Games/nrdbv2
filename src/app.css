@@ -299,8 +299,8 @@
 	}
 
 	@media print {
-		body :not(body > div > main, .printer):not(.printer > *) {
-			display: none;
+		body:has(.printer) :not(.printer, .printer > *, :has(.printer)) {
+			display: none !important;
 		}
 
 		@page {
