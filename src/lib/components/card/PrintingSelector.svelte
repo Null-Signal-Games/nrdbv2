@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Printing } from '$lib/types';
-	import { getHighResImage } from '$lib/utils';
+	import { getHighResImage } from '$lib/images';
 
 	interface Props {
 		printings: Printing[];

@@ -1,98 +1,13 @@
 import { describe, it, expect /* vi */ } from 'vitest';
 import {
-	getHighResImage,
 	export_format,
 	group_cards_by_type,
 	/* print, download_file, */ validate_markdown
 } from './utils';
 import { CARNIVORE, CONDUIT, COOKBOOK, SURE_GAMBLE } from './cards.fixture';
-import { createMockCard, createMockPrinting, create_mock_deck } from './test-helpers';
+import { create_mock_deck } from './test-helpers';
 import type { FileFormat } from './types';
 // import { format } from './paraglide/messages';
-
-describe('getHighResImage', () => {
-	it('returns a card xlarge image by default when available', () => {
-		const card = createMockCard('1', 'Test Card', ['core'], {
-			latest_printing_images: {
-				nrdb_classic: {
-					tiny: 'card-tiny',
-					small: 'card-small',
-					medium: 'card-medium',
-					large: 'card-large',
-					xlarge: 'card-xlarge'
-				}
-			}
-		});
-
-		expect(getHighResImage(card)).toBe('card-xlarge');
-	});
-
-	it('returns the requested card image size', () => {
-		const card = createMockCard('1', 'Test Card', ['core'], {
-			latest_printing_images: {
-				nrdb_classic: {
-					tiny: 'card-tiny',
-					small: 'card-small',
-					medium: 'card-medium',
-					large: 'card-large',
-					xlarge: 'card-xlarge'
-				}
-			}
-		});
-
-		expect(getHighResImage(card, 'small')).toBe('card-small');
-	});
-
-	it('returns a printing xlarge image by default when available', () => {
-		const card = createMockCard('1', 'Test Card', ['core']);
-		const printing = createMockPrinting(card, 'print123', {
-			images: {
-				nrdb_classic: {
-					tiny: 'printing-tiny',
-					small: 'printing-small',
-					medium: 'printing-medium',
-					large: 'printing-large',
-					xlarge: 'printing-xlarge'
-				}
-			}
-		});
-
-		expect(getHighResImage(printing)).toBe('printing-xlarge');
-	});
-
-	it('returns the requested printing image size', () => {
-		const card = createMockCard('1', 'Test Card', ['core']);
-		const printing = createMockPrinting(card, 'print123', {
-			images: {
-				nrdb_classic: {
-					tiny: 'printing-tiny',
-					small: 'printing-small',
-					medium: 'printing-medium',
-					large: 'printing-large',
-					xlarge: 'printing-xlarge'
-				}
-			}
-		});
-
-		expect(getHighResImage(printing, 'medium')).toBe('printing-medium');
-	});
-
-	it('falls back to large by default when xlarge metadata is absent', () => {
-		const card = createMockCard('1', 'Test Card', ['core']);
-		const printing = createMockPrinting(card, 'print123', {
-			images: {
-				nrdb_classic: {
-					tiny: 'printing-tiny',
-					small: 'printing-small',
-					medium: 'printing-medium',
-					large: 'printing-large'
-				}
-			}
-		});
-
-		expect(getHighResImage(printing)).toBe('printing-large');
-	});
-});
 
 describe('group_cards_by_type', () => {
 	it('orders groups by the canonical card type order, not input order', () => {
