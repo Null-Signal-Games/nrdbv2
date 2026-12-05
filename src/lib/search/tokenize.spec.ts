@@ -56,10 +56,20 @@ describe('tokenize - comparisons', () => {
 		expect(source(suffixed, suffixedComparison)).toBe('2 or more');
 	});
 
+	it('classifies comparisons with their operator and value', () => {
+		expect(tokenize('cost >=03')).toMatchObject([
+			{ kind: 'word', text: 'cost' },
+			{ kind: 'comparison', text: '>=3', operator: '>=', value: 3 }
+		]);
+		expect(tokenize('2 or more')).toMatchObject([
+			{ kind: 'comparison', text: '>=2', operator: '>=', value: 2 }
+		]);
+	});
+
 	it('leaves a comparison operator alone without a plain number after it', () => {
 		const input = 'cost greater than or equal to';
 		const [, operator] = tokenize(input);
-		expect(operator.text).toBe('>=');
+		expect(operator).toMatchObject({ kind: 'word', text: '>=' });
 		expect(source(input, operator)).toBe('greater than or equal to');
 
 		expect(texts('strength >')).toEqual(['strength', '>']);
@@ -108,7 +118,7 @@ describe('tokenize - negation', () => {
 	it('does not negate a comparison or quoted syntax', () => {
 		expect(tokenize('not more than 3')).toMatchObject([
 			{ text: 'not', negated: false },
-			{ text: '>3', negated: false }
+			{ kind: 'comparison', text: '>3' }
 		]);
 		expect(tokenize('not "end the run"')).toMatchObject([
 			{ text: 'not', negated: false },

@@ -1,4 +1,6 @@
+import type { ComparisonOperator } from './intents';
 import {
+	RE_COMPARISON,
 	RE_NUMBER,
 	RE_OPERATOR,
 	RE_QUOTED_GROUP,
@@ -24,6 +26,12 @@ export interface NumberToken extends TokenSpan {
 	negated: boolean;
 }
 
+export interface ComparisonToken extends TokenSpan {
+	kind: 'comparison';
+	operator: ComparisonOperator;
+	value: number;
+}
+
 export interface PunctuationToken extends TokenSpan {
 	kind: 'punctuation';
 }
@@ -32,7 +40,7 @@ export interface VerbatimToken extends TokenSpan {
 	kind: 'verbatim';
 }
 
-export type Token = WordToken | NumberToken | PunctuationToken | VerbatimToken;
+export type Token = WordToken | NumberToken | ComparisonToken | PunctuationToken | VerbatimToken;
 
 export function tokenize(input: string): Token[] {
 	return applyNegation(mergeComparisons(scan(input)));
@@ -58,10 +66,21 @@ export function findLongestPhrase<V>(
 	return null;
 }
 
-function makeToken(text: string, start: number, end: number): WordToken | NumberToken {
-	return RE_NUMBER.test(text)
-		? { kind: 'number', text, value: Number(text), start, end, negated: false }
-		: { kind: 'word', text: text.toLowerCase(), start, end, negated: false };
+function makeToken(
+	text: string,
+	start: number,
+	end: number
+): WordToken | NumberToken | ComparisonToken {
+	if (RE_NUMBER.test(text)) {
+		return { kind: 'number', text, value: Number(text), start, end, negated: false };
+	}
+	const comparison = RE_COMPARISON.exec(text);
+	if (comparison) {
+		const operator = comparison[1] as ComparisonOperator;
+		const value = Number(comparison[2]);
+		return { kind: 'comparison', text: `${operator}${value}`, operator, value, start, end };
+	}
+	return { kind: 'word', text: text.toLowerCase(), start, end, negated: false };
 }
 
 function scan(input: string): Token[] {
@@ -148,13 +167,7 @@ function mergeRuns(
 		const found = findRun(tokens, i);
 		if (found) {
 			const { run, text } = found;
-			merged.push({
-				kind: 'word',
-				text,
-				start: run[0].start,
-				end: run[run.length - 1].end,
-				negated: false
-			});
+			merged.push(makeToken(text, run[0].start, run[run.length - 1].end));
 			i += run.length;
 		} else {
 			merged.push(tokens[i++]);
