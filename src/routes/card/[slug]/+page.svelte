@@ -19,6 +19,8 @@
 	import FormatText from '$lib/components/FormatText.svelte';
 	import Container from '$lib/components/Container.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
+	import CopyLinkButton from '$lib/components/ui/CopyLinkButton.svelte';
+	import { to_public_url } from '$lib/utils';
 	import { next, previous } from '$lib/paraglide/messages';
 	import HeaderImage from '$lib/components/HeaderImage.svelte';
 
@@ -49,6 +51,8 @@
 				: data.card.attributes.latest_printing_id;
 		return printings.find((item) => item.id === id) ?? printings[0];
 	});
+
+	const public_url = $derived(to_public_url(localizeHref(`/card/${data.card.id}`)));
 
 	const select_printing = (printing_id: string) => {
 		selection = { card_id: data.card.id, printing_id };
@@ -123,6 +127,7 @@
 					<!-- TODO(i18n) -->
 					View on NetrunnerDB
 				</Button>
+				<CopyLinkButton url={public_url} size="md" />
 			</div>
 		</aside>
 
