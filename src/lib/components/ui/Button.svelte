@@ -107,7 +107,7 @@
 	}
 
 	.button--secondary {
-		background: transparent;
+		background: var(--foreground);
 		border-color: var(--border);
 	}
 
