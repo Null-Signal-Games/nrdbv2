@@ -1,11 +1,4 @@
-import type {
-	Card,
-	CardGroup,
-	Decklist,
-	FileFormat,
-	NrdbClassicImages,
-	Printing
-} from '$lib/types';
+import type { Card, CardGroup, Decklist, FileFormat } from '$lib/types';
 
 import { CARD_TYPE_ORDER, NRDB_API_URL } from '$lib/constants';
 
@@ -37,17 +30,6 @@ export const fetch_published_databases = (): Promise<string | null> => {
 			console.error('Error fetching published databases:', err);
 			return null;
 		});
-};
-
-export type ImageSize = 'small' | 'medium' | 'large' | 'xlarge';
-
-export const getHighResImage = (source: Card | Printing, size: ImageSize = 'xlarge'): string => {
-	const images: NrdbClassicImages['nrdb_classic'] =
-		source.type === 'cards'
-			? source.attributes.latest_printing_images.nrdb_classic
-			: source.attributes.images.nrdb_classic;
-
-	return images[size] ?? images.large;
 };
 
 export const group_cards_by_type = (cards: Card[]): CardGroup[] => {
