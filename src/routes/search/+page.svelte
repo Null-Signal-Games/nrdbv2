@@ -2,9 +2,9 @@
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import { afterNavigate, replaceState } from '$app/navigation';
-	import { localizeHref } from '$lib/paraglide/runtime';
 	import {
 		db_ready,
+		openCardModal,
 		search_input,
 		search_mode,
 		search_format,
@@ -210,12 +210,15 @@
 	{:else}
 		<div class="card-grid">
 			{#each cards as card (card.id)}
-				<CardImage
-					{card}
-					loading="lazy"
-					hasTransition={true}
-					href={localizeHref(`/card/${card.id}`)}
-				/>
+				<button
+					type="button"
+					class="card-grid__card"
+					aria-haspopup="dialog"
+					aria-label={card.attributes.title}
+					onclick={(event) => openCardModal(card, { returnFocusTo: event.currentTarget })}
+				>
+					<CardImage {card} loading="lazy" hasTransition={true} href={null} />
+				</button>
 			{/each}
 		</div>
 	{/if}
@@ -253,6 +256,19 @@
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
 		gap: var(--space-4);
+	}
+
+	.card-grid__card {
+		display: inline-flex;
+		padding: unset;
+		border: unset;
+		background: transparent;
+		cursor: pointer;
+	}
+
+	.card-grid__card:focus-visible {
+		outline: 3px solid currentColor;
+		outline-offset: 4px;
 	}
 
 	.visually-hidden {
