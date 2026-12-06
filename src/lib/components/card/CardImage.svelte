@@ -2,7 +2,7 @@
 	import { localizeHref } from '$lib/paraglide/runtime';
 	import { m } from '$lib/paraglide/messages.js';
 	import type { Card, Printing } from '$lib/types';
-	import { getHighResImage } from '$lib/utils';
+	import { getHighResImage } from '$lib/images';
 
 	interface Props {
 		card: Card | Printing;

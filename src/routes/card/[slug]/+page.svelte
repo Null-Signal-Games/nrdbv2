@@ -18,7 +18,7 @@
 	import { localizeHref } from '$lib/paraglide/runtime';
 	import { createHref } from '$lib/decklist_params';
 	import { setQueryParams } from '$lib/query_params';
-	import { getHighResImage } from '$lib/utils';
+	import { getHighResImage } from '$lib/images';
 	import FormatText from '$lib/components/FormatText.svelte';
 	import Container from '$lib/components/Container.svelte';
 	import Button from '$lib/components/ui/Button.svelte';

@@ -11,7 +11,7 @@ import type {
 	SingleResponse
 } from '$lib/types';
 import { cache_guard } from '$lib/server/guard';
-import { fetch_private } from '$lib/server/private_api';
+import { createDeck } from '$lib/server/decks';
 import { localizeHref } from '$lib/paraglide/runtime';
 
 const IDENTITY_TYPES = ['corp_identity', 'runner_identity'] as const;
@@ -81,21 +81,7 @@ export const actions: Actions = {
 
 		let id: string;
 		try {
-			const response = await fetch_private(event, '/decks', {
-				method: 'POST',
-				headers: { 'Content-Type': 'application/vnd.api+json' },
-				body: JSON.stringify({
-					data: {
-						type: 'decks',
-						attributes: {
-							...draft,
-							follows_basic_deckbuilding_rules: true,
-							notes: '',
-							tags: []
-						}
-					}
-				})
-			});
+			const response = await createDeck(event, draft);
 			if (!response.ok)
 				return fail(response.status, { message: 'Your deck could not be saved.' });
 			({ id } = ((await response.json()) as SingleResponse<Decklist>).data);

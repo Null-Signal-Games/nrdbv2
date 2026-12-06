@@ -14,6 +14,7 @@
 	import IdentityPicker from '$lib/components/decklist/IdentityPicker.svelte';
 	import DecklistBuilder from '$lib/components/decklist/Builder.svelte';
 	import DeckBar from '$lib/components/decklist/DeckBar.svelte';
+	import DeckSaveForm from '$lib/components/decklist/DeckSaveForm.svelte';
 	import type { Card, FactionIds } from '$lib/types';
 
 	interface Props {
@@ -65,26 +66,15 @@
 {#if identity}
 	<DeckBar bind:name on_change_identity={decklistNav.clearIdentity}>
 		{#snippet actions()}
-			{#if form?.message}
-				<span class="save-error" role="alert">{form.message}</span>
-			{/if}
-			{#if page.data.session}
-				<form method="POST" action="?/save" use:enhance>
-					<input
-						type="hidden"
-						name="draft"
-						value={JSON.stringify({
-							name,
-							identity_card_id: identity.id,
-							side_id: identity.attributes.side_id,
-							card_slots: deck
-						})}
-					/>
-					<Button type="submit" size="sm">Save</Button>
-				</form>
-			{:else}
-				<Button size="sm" onclick={() => signIn('nsg-keycloak')}>Sign in to save</Button>
-			{/if}
+			<DeckSaveForm
+				draft={{
+					name,
+					identity_card_id: identity.id,
+					side_id: identity.attributes.side_id,
+					card_slots: deck
+				}}
+				message={form?.message}
+			/>
 		{/snippet}
 	</DeckBar>
 {:else}
@@ -107,10 +97,3 @@
 		<IdentityPicker {catalog} {selected} />
 	{/if}
 </Container>
-
-<style>
-	.save-error {
-		color: var(--jinteki);
-		font-size: var(--font-size-sm);
-	}
-</style>

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Card } from '$lib/types';
-	import { getHighResImage } from '$lib/utils';
+	import { getHighResImage } from '$lib/images';
 
 	interface Props {
 		cards: readonly [main: Card | undefined, first: Card | undefined, second: Card | undefined];
