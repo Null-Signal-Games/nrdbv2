@@ -2,6 +2,7 @@
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import { afterNavigate, replaceState } from '$app/navigation';
+	import { localizeHref } from '$lib/paraglide/runtime';
 	import {
 		db_ready,
 		openCardModal,
@@ -136,6 +137,25 @@
 		return () => clearTimeout(error_timer);
 	});
 
+	const open_grid_card = (
+		event: MouseEvent & { currentTarget: HTMLAnchorElement },
+		card: Card
+	) => {
+		if (
+			event.defaultPrevented ||
+			event.button !== 0 ||
+			event.ctrlKey ||
+			event.metaKey ||
+			event.shiftKey ||
+			event.altKey
+		) {
+			return;
+		}
+
+		event.preventDefault();
+		openCardModal(card, { returnFocusTo: event.currentTarget });
+	};
+
 	const on_key_down = (event: KeyboardEvent) => {
 		if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
 			event.preventDefault();
@@ -210,15 +230,14 @@
 	{:else}
 		<div class="card-grid">
 			{#each cards as card (card.id)}
-				<button
-					type="button"
-					class="card-grid__card"
+				<CardImage
+					{card}
+					loading="lazy"
+					hasTransition={true}
+					href={localizeHref(`/card/${card.id}`)}
 					aria-haspopup="dialog"
-					aria-label={card.attributes.title}
-					onclick={(event) => openCardModal(card, { returnFocusTo: event.currentTarget })}
-				>
-					<CardImage {card} loading="lazy" hasTransition={true} href={null} />
-				</button>
+					onclick={(event) => open_grid_card(event, card)}
+				/>
 			{/each}
 		</div>
 	{/if}
@@ -256,19 +275,6 @@
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
 		gap: var(--space-4);
-	}
-
-	.card-grid__card {
-		display: inline-flex;
-		padding: unset;
-		border: unset;
-		background: transparent;
-		cursor: pointer;
-	}
-
-	.card-grid__card:focus-visible {
-		outline: 3px solid currentColor;
-		outline-offset: 4px;
 	}
 
 	.visually-hidden {
