@@ -15,9 +15,11 @@
 		open: boolean;
 		onOpenChange: (open: boolean) => void;
 		actions?: Snippet<[Card]>;
+		returnFocusTo?: HTMLElement;
 	}
 
-	let { card, open, onOpenChange, actions }: Props = $props();
+	let { card, open, onOpenChange, actions, returnFocusTo }: Props = $props();
+	let originating_element: HTMLElement | undefined;
 	let hydrated_printing = $state.raw<Printing | null>(null);
 
 	$effect(() => {
@@ -54,6 +56,18 @@
 			class="card-modal"
 			data-id="card-modal"
 			style="--faction: var(--{attributes.faction_id}); --faction-contrast: var(--{attributes.faction_id}-contrast)"
+			onOpenAutoFocus={() => {
+				// Keep trigger available while the host clears modal state on close
+				originating_element = returnFocusTo;
+			}}
+			onCloseAutoFocus={(event) => {
+				if (!originating_element) return;
+				event.preventDefault();
+
+				if (originating_element.isConnected) {
+					originating_element.focus({ preventScroll: true });
+				}
+			}}
 		>
 			<div class="card-modal__art">
 				<CardImage card={printing ?? card} loading="eager" href={null} />
