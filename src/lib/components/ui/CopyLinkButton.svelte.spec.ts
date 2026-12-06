@@ -1,9 +1,9 @@
 import { page } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import CopyLinkButton from './CopyLinkButton.svelte';
+import Share from './Share.svelte';
 
-describe('CopyLinkButton', () => {
+describe('Share', () => {
 	const test_url = 'https://netrunnerdb.test/decklist/precision-design-demo';
 
 	afterEach(() => {
@@ -17,7 +17,7 @@ describe('CopyLinkButton', () => {
 			configurable: true
 		});
 
-		await render(CopyLinkButton, { url: test_url, reset_ms: 250 });
+		await render(Share, { url: test_url, reset_ms: 250 });
 
 		const button = page.getByRole('button', { name: /Copy link|Copied!/ });
 		await expect.element(button).toBeVisible();
@@ -38,7 +38,7 @@ describe('CopyLinkButton', () => {
 			configurable: true
 		});
 
-		await render(CopyLinkButton, { url: test_url });
+		await render(Share, { url: test_url });
 
 		const button = page.getByRole('button', { name: 'Copy link' });
 		await button.click();
