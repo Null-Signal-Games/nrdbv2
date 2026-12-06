@@ -3,10 +3,13 @@
 	import { m } from '$lib/paraglide/messages.js';
 	import type { Card, Printing } from '$lib/types';
 	import { getHighResImage } from '$lib/images';
+	import type { HTMLAnchorAttributes, MouseEventHandler } from 'svelte/elements';
 
 	interface Props {
 		card: Card | Printing;
 		href?: string | null;
+		onclick?: MouseEventHandler<HTMLAnchorElement>;
+		'aria-haspopup'?: HTMLAnchorAttributes['aria-haspopup'];
 		loading?: 'lazy' | 'eager';
 		class?: string;
 		boxShadow?: boolean;
@@ -18,6 +21,8 @@
 		card,
 		// TODO: review/implement proper href routing for printings, currently does nothing (maybe use an achor of #printings instead?)
 		href = `/card/${card && 'type' in card && card.type === 'printings' ? `${card.attributes.card_id}?printing=${card.id}` : card.id}`,
+		onclick,
+		'aria-haspopup': ariaHaspopup,
 		loading = 'lazy',
 		class: className = '',
 		boxShadow = true,
@@ -80,7 +85,7 @@
 
 {#if get_printing_ids(card).length > 0 || is_printing(card)}
 	{#if href}
-		<a class="card-link" href={localizeHref(href)}>
+		<a class="card-link" href={localizeHref(href)} {onclick} aria-haspopup={ariaHaspopup}>
 			{@render image(card)}
 		</a>
 	{:else}
