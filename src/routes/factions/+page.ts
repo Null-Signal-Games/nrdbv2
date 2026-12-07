@@ -7,14 +7,21 @@ import { adaptFaction } from '$lib/adapter';
 export const ssr = false;
 
 export const load: PageLoad = async ({ data }) => {
-	const factions: FactionRow[] = await sql`SELECT * FROM factions`;
+	if (data.factions) {
+		return {
+			...data,
+			factions: data.factions
+		};
+	}
+
+	const factions = await sql<FactionRow>`SELECT * FROM factions`;
 
 	if (!factions.length) {
 		throw error(404, `Factions not found`);
 	}
 
 	return {
-		factions: factions.map(adaptFaction),
-		...data
+		...data,
+		factions: factions.map(adaptFaction)
 	};
 };

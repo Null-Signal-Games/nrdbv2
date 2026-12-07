@@ -7,9 +7,16 @@ import type { PageLoad } from './$types';
 export const ssr = false;
 
 export const load: PageLoad = async ({ data, params }) => {
-	const cards: UnifiedCardRow[] =
-		await sql`SELECT * FROM unified_cards WHERE id = ${params.slug} LIMIT 1`;
-	const card = data.card ?? (cards[0] ? adaptCard(cards[0]) : undefined);
+	if (data.card) {
+		return {
+			...data,
+			card: data.card
+		};
+	}
+
+	const cards =
+		await sql<UnifiedCardRow>`SELECT * FROM unified_cards WHERE id = ${params.slug} LIMIT 1`;
+	const card = cards[0] ? adaptCard(cards[0]) : undefined;
 
 	if (!card) {
 		throw error(404, 'Card not found');
