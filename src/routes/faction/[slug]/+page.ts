@@ -18,12 +18,11 @@ export const load: PageLoad = async ({ data, params }) => {
 		};
 	}
 
-	const identities: UnifiedCardRow[] =
-		await sql`SELECT * FROM unified_cards WHERE faction_id = ${params.slug} AND (card_type_id IS NOT NULL AND LOWER(card_type_id) LIKE '%_identity')`;
-	const faction: FactionRow[] =
-		await sql`SELECT * FROM factions WHERE id = ${params.slug} LIMIT 1`;
-	const cards: UnifiedCardRow[] =
-		await sql`SELECT * FROM unified_cards WHERE faction_id = ${params.slug} AND card_type_id NOT IN ('identity')`;
+	const [identities, faction, cards] = await Promise.all([
+		sql<UnifiedCardRow>`SELECT * FROM unified_cards WHERE faction_id = ${params.slug} AND (card_type_id IS NOT NULL AND LOWER(card_type_id) LIKE '%_identity')`,
+		sql<FactionRow>`SELECT * FROM factions WHERE id = ${params.slug} LIMIT 1`,
+		sql<UnifiedCardRow>`SELECT * FROM unified_cards WHERE faction_id = ${params.slug} AND card_type_id NOT IN ('identity')`
+	]);
 
 	if (!faction.length) {
 		throw error(404, `Faction not found`);
@@ -32,7 +31,7 @@ export const load: PageLoad = async ({ data, params }) => {
 	return {
 		...data,
 		identities: identities.map(adaptCard),
-		faction: adaptFaction(faction[0] as unknown as FactionRow),
+		faction: adaptFaction(faction[0]),
 		cards: cards.map(adaptCard)
 	};
 };

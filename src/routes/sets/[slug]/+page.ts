@@ -15,22 +15,23 @@ export const load: PageLoad = async ({ params, data }) => {
 		};
 	}
 
-	const set: CardSetRow[] = await sql`
-		SELECT
-			cs.*,
-			(
-				SELECT id
-				FROM unified_printings
-				WHERE card_set_id = cs.id
-				ORDER BY id ASC
-				LIMIT 1
-			) as first_printing_id
-		FROM card_sets cs
-		WHERE cs.id = ${params.slug}
-		LIMIT 1
-	`;
-	const cards: UnifiedCardRow[] =
-		await sql`SELECT * FROM unified_cards WHERE card_set_ids LIKE '%' || '"' || ${params.slug} || '"' || '%'`;
+	const [set, cards] = await Promise.all([
+		sql<CardSetRow>`
+			SELECT
+				cs.*,
+				(
+					SELECT id
+					FROM unified_printings
+					WHERE card_set_id = cs.id
+					ORDER BY id ASC
+					LIMIT 1
+				) as first_printing_id
+			FROM card_sets cs
+			WHERE cs.id = ${params.slug}
+			LIMIT 1
+		`,
+		sql<UnifiedCardRow>`SELECT * FROM unified_cards WHERE card_set_ids LIKE '%' || '"' || ${params.slug} || '"' || '%'`
+	]);
 
 	if (!set.length) {
 		throw error(404, `Set not found`);
