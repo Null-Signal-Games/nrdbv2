@@ -7,6 +7,16 @@ import { adaptCard, adaptPrinting } from '$lib/adapter';
 export const ssr = false;
 
 export const load: PageLoad = async ({ data, params }) => {
+	if (data.card && data.printings) {
+		return {
+			...data,
+			card: data.card,
+			card_next: undefined,
+			card_prev: undefined,
+			printings: data.printings
+		};
+	}
+
 	const slug: string = params.slug.toLowerCase();
 
 	const id_regex = /^\d+$/;
@@ -33,10 +43,10 @@ export const load: PageLoad = async ({ data, params }) => {
 	}
 
 	return {
+		...data,
 		card: adaptCard(card[0]),
 		card_next: card_next.length ? adaptCard(card_next[0]) : undefined,
 		card_prev: card_prev.length ? adaptCard(card_prev[0]) : undefined,
-		printings: printings.map(adaptPrinting),
-		...data
+		printings: printings.map(adaptPrinting)
 	};
 };

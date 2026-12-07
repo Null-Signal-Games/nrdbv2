@@ -7,6 +7,14 @@ import { adaptCardCycle, adaptCardSet } from '$lib/adapter';
 export const ssr = false;
 
 export const load: PageLoad = async ({ data }) => {
+	if (data.sets && data.cycles) {
+		return {
+			...data,
+			sets: data.sets,
+			cycles: data.cycles
+		};
+	}
+
 	const sets: CardSetRow[] = await sql`
 		SELECT
 			cs.*,
@@ -42,8 +50,8 @@ export const load: PageLoad = async ({ data }) => {
 	}
 
 	return {
+		...data,
 		sets: sets.map(adaptCardSet),
-		cycles: cycles.map(adaptCardCycle),
-		...data
+		cycles: cycles.map(adaptCardCycle)
 	};
 };

@@ -14,6 +14,14 @@ const empty_relationships = {
 };
 
 export const load: PageLoad = async ({ data }) => {
+	if (data.illustrators) {
+		return {
+			...data,
+			illustrators: data.illustrators,
+			illustrator_printings: {} as Record<string, Printing[]>
+		};
+	}
+
 	const illustrators: IllustratorRow[] = await sql`SELECT * FROM illustrators`;
 	const printings = await sql`
         WITH illustrator_printings AS (
@@ -61,8 +69,8 @@ export const load: PageLoad = async ({ data }) => {
 	}, {});
 
 	return {
+		...data,
 		illustrators: normalized_illustrators,
-		illustrator_printings,
-		...data
+		illustrator_printings
 	};
 };

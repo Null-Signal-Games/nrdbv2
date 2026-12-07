@@ -7,6 +7,14 @@ import { adaptCard, adaptCardSet } from '$lib/adapter';
 export const ssr = false;
 
 export const load: PageLoad = async ({ params, data }) => {
+	if (data.set && data.cards) {
+		return {
+			...data,
+			set: data.set,
+			cards: data.cards
+		};
+	}
+
 	const set: CardSetRow[] = await sql`
 		SELECT
 			cs.*,
@@ -29,8 +37,8 @@ export const load: PageLoad = async ({ params, data }) => {
 	}
 
 	return {
+		...data,
 		set: adaptCardSet(set[0]),
-		cards: cards.map(adaptCard),
-		...data
+		cards: cards.map(adaptCard)
 	};
 };
