@@ -7,7 +7,7 @@
 	import Container from '$lib/components/Container.svelte';
 	import Meta from '$lib/components/Meta.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
-	import CopyLinkButton from '$lib/components/ui/CopyLinkButton.svelte';
+	import Copy from '$lib/components/ui/Copy.svelte';
 	import DeckExportMenu from '$lib/components/decklist/DeckExportMenu.svelte';
 	import DeckHeader from '$lib/components/decklist/DeckHeader.svelte';
 	import DeckDetails from '$lib/components/decklist/DeckDetails.svelte';
@@ -63,7 +63,7 @@
 					&ndash;
 				</Button>
 			{/each}
-			<CopyLinkButton url={public_url} size="sm" />
+			<Copy url={public_url} size="sm" />
 			{#if share_supported}
 				<Button color="secondary" size="sm" onclick={() => share(share_data)}>Share</Button>
 			{/if}

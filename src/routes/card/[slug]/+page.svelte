@@ -19,7 +19,7 @@
 	import FormatText from '$lib/components/FormatText.svelte';
 	import Container from '$lib/components/Container.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
-	import CopyLinkButton from '$lib/components/ui/CopyLinkButton.svelte';
+	import Copy from '$lib/components/ui/Copy.svelte';
 	import { to_public_url } from '$lib/utils';
 	import { next, previous } from '$lib/paraglide/messages';
 	import HeaderImage from '$lib/components/HeaderImage.svelte';
@@ -127,7 +127,7 @@
 					<!-- TODO(i18n) -->
 					View on NetrunnerDB
 				</Button>
-				<CopyLinkButton url={public_url} size="md" />
+				<Copy url={public_url} size="md" />
 			</div>
 		</aside>
 
