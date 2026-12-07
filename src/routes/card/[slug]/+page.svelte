@@ -24,6 +24,8 @@
 	import Button from '$lib/components/ui/Button.svelte';
 	import { m, next, previous } from '$lib/paraglide/messages';
 	import HeaderImage from '$lib/components/HeaderImage.svelte';
+	import { getCardNeighbors } from '$lib/cards';
+	import { db_ready } from '$lib/store';
 
 	interface Props {
 		data: PageServerData & PageData;
@@ -72,26 +74,24 @@
 		if (url.href !== location.href) replaceState(url, page.state);
 		selected_printing_id = url.searchParams.get('printing');
 	};
+
+	const neighbors = $derived(
+		data.card_prev || data.card_next || !$db_ready
+			? { prev: data.card_prev, next: data.card_next }
+			: getCardNeighbors(data.card.id)
+	);
 </script>
 
 <Meta title={data.card.attributes.title}>
-	{#if data?.card_prev}
-		<link
-			rel="preload"
-			href={getHighResImage(data.card_prev)}
-			as="image"
-			fetchpriority="high"
-		/>
-	{/if}
+	{#await neighbors then { prev: card_prev, next: card_next }}
+		{#if card_prev}
+			<link rel="preload" href={getHighResImage(card_prev)} as="image" fetchpriority="high" />
+		{/if}
 
-	{#if data?.card_next}
-		<link
-			rel="preload"
-			href={getHighResImage(data.card_next)}
-			as="image"
-			fetchpriority="high"
-		/>
-	{/if}
+		{#if card_next}
+			<link rel="preload" href={getHighResImage(card_next)} as="image" fetchpriority="high" />
+		{/if}
+	{/await}
 </Meta>
 
 <Container>
@@ -157,22 +157,24 @@
 							{data.card.attributes.is_unique ? '◆ ' : ''}{data.card.attributes.title}
 						</h1>
 
-						{#if data.card_prev}
-							<Button
-								href={localizeHref(`/card/${data.card_prev.id}`)}
-								color="secondary"
-							>
-								{previous()}
-							</Button>
-						{/if}
-						{#if data.card_next}
-							<Button
-								href={localizeHref(`/card/${data.card_next.id}`)}
-								color="secondary"
-							>
-								{next()}
-							</Button>
-						{/if}
+						{#await neighbors then { prev: card_prev, next: card_next }}
+							{#if card_prev}
+								<Button
+									href={localizeHref(`/card/${card_prev.id}`)}
+									color="secondary"
+								>
+									{previous()}
+								</Button>
+							{/if}
+							{#if card_next}
+								<Button
+									href={localizeHref(`/card/${card_next.id}`)}
+									color="secondary"
+								>
+									{next()}
+								</Button>
+							{/if}
+						{/await}
 					</div>
 
 					<hr />
