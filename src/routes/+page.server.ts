@@ -1,90 +1,83 @@
 import { NRDB_API_URL } from '$lib/constants';
 import { cache_guard } from '$lib/server/guard';
 import type { PageServerLoad } from './$types';
-import type { Card, CollectionResponse, Decklist, SingleResponse } from '$lib/types';
+import type { Card, CollectionResponse, Decklist } from '$lib/types';
+
+const cards_for_decklist = (decklist: Decklist, cards_by_id: Map<string, Card>): Card[] =>
+	Object.keys(decklist.attributes.card_slots)
+		.map((id) => cards_by_id.get(id))
+		.filter((card): card is Card => card !== undefined);
 
 export const load: PageServerLoad = async ({ cookies, fetch }) => {
+	const fetch_cards = async (decklist_ids: string[]): Promise<Card[]> => {
+		const url = new URL(`${NRDB_API_URL}/cards`);
+		url.searchParams.set('filter[decklist_id]', decklist_ids.join(','));
+		url.searchParams.set('page[size]', '1000');
+
+		const response = await fetch(url);
+		if (!response.ok) {
+			throw new Error(`Cards request failed with status ${response.status}`);
+		}
+
+		const json: CollectionResponse<Card> = await response.json();
+		return json.data ?? [];
+	};
+
+	const decklists_promise = fetch(`${NRDB_API_URL}/decklists?page[size]=10`)
+		.then((response) => {
+			if (!response.ok) {
+				throw new Error(`Decklists request failed with status ${response.status}`);
+			}
+			return response.json() as Promise<CollectionResponse<Decklist>>;
+		})
+		.then((json) => json.data ?? []);
+
+	let cold_cards_promise: Promise<Map<string, Card> | undefined> | undefined;
+	const get_cold_cards = (decklists: Decklist[]) =>
+		(cold_cards_promise ??= cache_guard(cookies, async () => {
+			const cards = await fetch_cards(decklists.map((decklist) => decklist.id));
+			return new Map(cards.map((card) => [card.id, card]));
+		}));
+
 	return {
 		// https://svelte.dev/docs/kit/load#Streaming-with-promises
-		// eslint-disable-next-line no-async-promise-executor
-		decklist_of_the_week: new Promise(async (resolve, reject) => {
-			try {
-				const decklists_response = await fetch(
-					`${NRDB_API_URL}/decklists?page[size]=1`
-				).then((response) => response.json() as Promise<CollectionResponse<Decklist>>);
+		decklist_of_the_week: (async () => {
+			const decklists = await decklists_promise;
+			const first_decklist = decklists[0];
+			if (!first_decklist) throw new Error('No decklists found');
 
-				if (!decklists_response.data || decklists_response.data.length === 0) {
-					throw new Error('No decklists found');
-				}
+			const cards_by_id = await get_cold_cards(decklists);
+			const cards = cards_by_id
+				? cards_for_decklist(first_decklist, cards_by_id)
+				: await fetch_cards([first_decklist.id]);
+			const identity = cards.find(
+				(card) => card.id === first_decklist.attributes.identity_card_id
+			);
 
-				const first_decklist = decklists_response.data[0];
+			if (!identity) throw new Error('Incomplete decklist of the week data');
 
-				const [identity_json, cards_json] = await Promise.all([
-					fetch(
-						`${NRDB_API_URL}/cards/${first_decklist.attributes.identity_card_id}`
-					).then((response) => response.json() as Promise<SingleResponse<Card>>),
-					fetch(`${NRDB_API_URL}/cards?filter[decklist_id]=${first_decklist.id}`).then(
-						(response) => response.json() as Promise<CollectionResponse<Card>>
-					)
-				]);
-
-				if (!identity_json.data || !cards_json.data) {
-					throw new Error('Incomplete decklist of the week data');
-				}
-
-				// await new Promise((resolve) => setTimeout(resolve, 5000));
-
-				resolve({
-					identity: identity_json.data,
-					decklist: first_decklist,
-					cards: cards_json.data
-				});
-			} catch (error) {
-				reject(error);
-			}
-		}),
+			return { identity, decklist: first_decklist, cards };
+		})(),
 		// https://svelte.dev/docs/kit/load#Streaming-with-promises
 		decklists: (async () => {
-			const response = await fetch(`${NRDB_API_URL}/decklists?page[size]=10`);
-			const json: CollectionResponse<Decklist> = await response.json();
+			const decklists = await decklists_promise;
+			if (decklists.length === 0) return [];
 
-			if (json.data.length === 0) return [];
+			try {
+				const cards_by_id = await get_cold_cards(decklists);
+				if (!cards_by_id) return decklists.map((decklist) => ({ decklist }));
 
-			const cold_data = await cache_guard(cookies, async () => {
-				try {
-					const cards_url = new URL(`${NRDB_API_URL}/cards`);
-					cards_url.searchParams.set(
-						'filter[decklist_id]',
-						json.data.map((decklist) => decklist.id).join(',')
-					);
-					cards_url.searchParams.set('page[size]', '1000');
-
-					const cards_response = await fetch(cards_url);
-					if (!cards_response.ok) {
-						throw new Error(
-							`Cards request failed with status ${cards_response.status}`
-						);
-					}
-
-					const cards_json: CollectionResponse<Card> = await cards_response.json();
-					const cards_by_id = new Map(cards_json.data.map((card) => [card.id, card]));
-
-					return json.data.map((decklist) => ({
-						decklist,
-						cards: Object.keys(decklist.attributes.card_slots)
-							.map((id) => cards_by_id.get(id))
-							.filter((card): card is Card => card !== undefined)
-					}));
-				} catch (error) {
-					console.error(
-						'Failed to load cards for decklist tiles; falling back to the local database:',
-						error
-					);
-					return json.data.map((decklist) => ({ decklist }));
-				}
-			});
-
-			return cold_data ?? json.data.map((decklist) => ({ decklist }));
+				return decklists.map((decklist) => ({
+					decklist,
+					cards: cards_for_decklist(decklist, cards_by_id)
+				}));
+			} catch (error) {
+				console.error(
+					'Failed to load cards for decklist tiles; falling back to the local database:',
+					error
+				);
+				return decklists.map((decklist) => ({ decklist }));
+			}
 		})()
 	};
 };
