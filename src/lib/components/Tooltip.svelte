@@ -197,7 +197,7 @@
 	onmouseleave={handle_mouse_leave_tooltip} -->
 <div
 	bind:this={tooltip_element}
-	style="--left: {adjusted_position.x}px; --top: calc({adjusted_position.y}px + var(--scroll));"
+	style="--left: {adjusted_position.x}px; --top: {adjusted_position.y}px;"
 	class="tooltip"
 	data-visible={$tooltip.visible}
 	onmouseenter={handle_mouse_enter_tooltip}
@@ -256,7 +256,7 @@
 	.tooltip {
 		--spacing: 0.25rem;
 		--caret: calc(var(--spacing) * 2);
-		position: absolute;
+		position: fixed;
 		display: grid;
 		gap: calc(var(--spacing) * 4);
 		grid-template-columns: auto 1fr;
