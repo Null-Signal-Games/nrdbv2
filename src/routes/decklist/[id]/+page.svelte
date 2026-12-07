@@ -10,6 +10,10 @@
 	import DeckExportMenu from '$lib/components/decklist/DeckExportMenu.svelte';
 	import DeckHeader from '$lib/components/decklist/DeckHeader.svelte';
 	import DeckDetails from '$lib/components/decklist/DeckDetails.svelte';
+	import {
+		DECK_DETAILS_TABS,
+		type DeckDetailsTabId
+	} from '$lib/components/decklist/decklist_tabs';
 	import DeckWriteup from '$lib/components/decklist/DeckWriteup.svelte';
 
 	interface Props {
@@ -23,6 +27,7 @@
 	}
 
 	let { data }: Props = $props();
+	let active_tab = $state<DeckDetailsTabId>(DECK_DETAILS_TABS[0].value);
 
 	const attributes = $derived(data.decklist.attributes);
 	const social = [
@@ -66,13 +71,19 @@
 		{/snippet}
 	</DeckHeader>
 
-	<div class="decklist__body" class:decklist__body--writeup={data.writeup}>
+	<div
+		class="decklist__body"
+		class:decklist__body--writeup={data.writeup &&
+			active_tab !== 'table' &&
+			active_tab !== 'packs'}
+	>
 		<div class="decklist__deck">
 			<DeckDetails
 				identity={data.identity}
 				decklist={data.decklist}
 				cards={data.cards}
 				sets={data.sets}
+				bind:active_tab
 			/>
 		</div>
 
