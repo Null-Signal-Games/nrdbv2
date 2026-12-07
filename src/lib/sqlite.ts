@@ -103,31 +103,48 @@ export const download_and_extract_sqlite = async (sqlite_url: string): Promise<v
 	}
 
 	const decompressedStream = response.body.pipeThrough(new DecompressionStream('gzip'));
+	const decompressedBuffer = await new Response(decompressedStream).arrayBuffer();
 
 	console.info('[SQLITE] Overwriting local SQLite database with decompressed data');
-	await overwriteDatabaseFile(decompressedStream);
+	await overwriteDatabaseFile(decompressedBuffer);
 };
 
-const update_database = async (): Promise<void> => {
-	const [sqlite_url, stored_url] = await Promise.all([
-		fetch_published_databases(),
-		get_current_sqlite_url()
-	]);
+const fetch_latest_sqlite_url = async (): Promise<string> => {
+	const sqlite_url = await fetch_published_databases();
 	if (sqlite_url === null) {
 		throw new Error('No valid database URL found in published_databases response');
 	}
-	if (stored_url === sqlite_url && (await check_sqlite_db_populated())) {
-		console.log(`[SQLITE] ${NRDB_SQLITE_NAME} already exists and is up to date in OPFS.`);
-		return;
-	}
+	return sqlite_url;
+};
+
+const download_database = async (sqlite_url: string): Promise<void> => {
 	await download_and_extract_sqlite(sqlite_url);
 	console.log(`[SQLITE] ${NRDB_SQLITE_NAME} downloaded and saved to OPFS.`);
 	await set_current_sqlite_url(sqlite_url);
 };
 
+const update_database = async (): Promise<void> => {
+	const [sqlite_url, stored_url] = await Promise.all([
+		fetch_latest_sqlite_url(),
+		get_current_sqlite_url()
+	]);
+	if (stored_url === sqlite_url) {
+		console.log(`[SQLITE] ${NRDB_SQLITE_NAME} already exists and is up to date in OPFS.`);
+		return;
+	}
+	await download_database(sqlite_url);
+};
+
 const prepare_database = async (): Promise<void> => {
+	if (await check_sqlite_db_populated()) {
+		void update_database().catch((error) => {
+			console.error('[SQLITE] Failed to update local database:', error);
+		});
+		return;
+	}
+
 	try {
-		await update_database();
+		await download_database(await fetch_latest_sqlite_url());
 	} catch (error) {
 		console.error('[SQLITE] Failed to update local database:', error);
 	}
