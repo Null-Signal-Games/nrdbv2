@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import Copy from './Copy.svelte';
 
 describe('Share', () => {
-	const test_url = 'https://netrunnerdb.test/decklist/precision-design-demo';
+	const test_url = 'https://netrunnerdb.test/decklist/bb2d3a9b-1e78-4546-8c8c-818d037c799e';
 
 	afterEach(() => {
 		vi.restoreAllMocks();
