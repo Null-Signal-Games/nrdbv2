@@ -63,9 +63,10 @@
 					&ndash;
 				</Button>
 			{/each}
-			<Copy url={public_url} size="sm" />
 			{#if share_supported}
 				<Button color="secondary" size="sm" onclick={() => share(share_data)}>Share</Button>
+			{:else}
+				<Copy url={public_url} size="sm" />
 			{/if}
 			<DeckExportMenu decklist={data.decklist} cards={data.cards} />
 		{/snippet}
