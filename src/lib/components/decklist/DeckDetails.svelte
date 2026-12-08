@@ -15,6 +15,7 @@
 	import DeckStats from './DeckStats.svelte';
 	import { computeDeckStats } from './deck_stats';
 	import { DECK_DETAILS_TABS, type DeckDetailsTabId } from './decklist_tabs';
+	import Quantity from '../card/Quantity.svelte';
 
 	const default_tab = DECK_DETAILS_TABS[0].value;
 
@@ -185,7 +186,7 @@
 								<div class="pack__card">
 									<CardImage {card} loading="lazy" />
 									{#if card.quantity > 1}
-										<span class="pack__quantity">&times;{card.quantity}</span>
+										<Quantity value={card.quantity} />
 									{/if}
 								</div>
 							{/each}
@@ -271,17 +272,6 @@
 	.pack__card {
 		position: relative;
 		display: inline-flex;
-	}
-
-	.pack__quantity {
-		position: absolute;
-		inset-block-end: 0.25rem;
-		inset-inline-end: 0.25rem;
-		padding: 0.125rem 0.375rem;
-		border-radius: 0.375rem;
-		background: color-mix(in oklab, var(--foreground) 85%, transparent);
-		font-size: var(--font-size-sm);
-		font-weight: var(--font-weight-medium);
 	}
 
 	@media (max-width: 936px) {
