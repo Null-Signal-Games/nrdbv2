@@ -9,6 +9,10 @@ export const BUILDER_TABS = [
 
 export type BuilderTab = (typeof BUILDER_TABS)[number]['value'];
 
+export const BUILDER_VIEWS = [{ value: 'grid' }, { value: 'table' }] as const;
+
+export type BuilderView = (typeof BUILDER_VIEWS)[number]['value'];
+
 export const DECK_DETAILS_TABS = [
 	{ value: 'classic', label: 'Classic layout' },
 	{ value: 'visual', label: 'Visual layout' },

@@ -9,6 +9,7 @@ import { cardModal } from '$lib/store';
 import CardModalHarness from '$lib/test/CardModalHarness.svelte';
 import type { Card } from '$lib/types';
 import type { CardSlots } from './card_slots';
+import type { BuilderView } from './decklist_tabs';
 import { m } from '$lib/paraglide/messages.js';
 import Builder from './Builder.svelte';
 
@@ -46,6 +47,7 @@ function renderBuilder(
 		on_select_format?: (format: DeckFormat) => void;
 		on_select_identity?: (identity: string) => void;
 		deck?: CardSlots;
+		view?: BuilderView;
 	},
 	options?: { wrapper: typeof CardModalHarness }
 ) {
@@ -56,6 +58,7 @@ function renderBuilder(
 			on_select_format: () => {},
 			on_select_identity: () => {},
 			active_card_pool_ids,
+			view: 'table',
 			...props
 		},
 		options
@@ -680,5 +683,112 @@ describe('Decklist Builder', () => {
 		await expect.element(page.getByRole('button', { name: 'Red Team' })).toBeVisible();
 		await expect.element(page.getByRole('button', { name: 'Sure Gamble' })).toBeVisible();
 		expect(sqlMock).not.toHaveBeenCalled();
+	});
+
+	describe('grid view', () => {
+		const copiesOf = (title: string) =>
+			page.getByRole('group', { name: m.copies_of_card({ title }) });
+
+		it('sets copies from the controls on the card and announces the change', async () => {
+			await renderBuilder({
+				identity: ZAHYA,
+				side_cards: [ZAHYA, RED_TEAM],
+				view: 'grid'
+			});
+
+			const add = copiesOf('Red Team').getByRole('button', { name: m.add_copy() });
+			const remove = copiesOf('Red Team').getByRole('button', { name: m.remove_copy() });
+			await expect.element(remove).toHaveAttribute('aria-disabled', 'true');
+
+			await userEvent.hover(page.getByRole('button', { name: 'Red Team', exact: true }));
+			await userEvent.click(add);
+			await userEvent.click(add);
+			await expect
+				.element(page.getByRole('button', { name: `Red Team, 2 ${m.copies()}` }))
+				.toBeVisible();
+			await expect.element(copiesOf('Red Team')).toHaveTextContent('2');
+			await expect
+				.element(page.getByRole('status'))
+				.toHaveTextContent(m.card_copies_status({ title: 'Red Team', count: 2 }));
+
+			await userEvent.click(remove);
+			await userEvent.click(remove);
+			await expect.element(page.getByText(m.no_cards_selected())).toBeVisible();
+			await expect.element(remove).toHaveAttribute('aria-disabled', 'true');
+		});
+
+		it('shows the copy controls on hover and keyboard focus only', async () => {
+			await renderBuilder({
+				identity: ZAHYA,
+				side_cards: [ZAHYA, RED_TEAM],
+				view: 'grid'
+			});
+
+			const card = page.getByRole('button', { name: 'Red Team', exact: true });
+			const controls = copiesOf('Red Team');
+			const opacity = () => getComputedStyle(controls.element()).opacity;
+
+			await userEvent.hover(card);
+			await expect.poll(opacity).toBe('1');
+			await userEvent.click(controls.getByRole('button', { name: m.add_copy() }));
+			await userEvent.unhover(card);
+			await expect.poll(opacity).toBe('0');
+
+			card.element().focus();
+			await userEvent.keyboard('{Tab}{Tab}');
+			await expect.poll(opacity).toBe('1');
+			await userEvent.keyboard('{Enter}');
+			await expect.element(controls).toHaveTextContent('2');
+		});
+
+		it('selects another identity from its card', async () => {
+			const on_select_identity = vi.fn();
+
+			await renderBuilder({
+				identity: ZAHYA,
+				side_cards: [ZAHYA, ESA],
+				view: 'grid',
+				on_select_identity
+			});
+
+			await expect.element(page.getByText(m.selected(), { exact: true })).toBeVisible();
+			await userEvent.hover(
+				page.getByRole('listitem').filter({
+					has: page.getByRole('button', { name: ESA.attributes.title, exact: true })
+				})
+			);
+			await userEvent.click(page.getByRole('button', { name: m.select(), exact: true }));
+			expect(on_select_identity).toHaveBeenCalledExactlyOnceWith(ESA.id);
+		});
+
+		it('opens the card modal from the card image', async () => {
+			await renderBuilder(
+				{
+					identity: ZAHYA,
+					side_cards: [ZAHYA, RED_TEAM],
+					view: 'grid'
+				},
+				{ wrapper: CardModalHarness }
+			);
+
+			await userEvent.click(page.getByRole('button', { name: 'Red Team', exact: true }));
+			await expect.element(page.getByRole('dialog', { name: 'Red Team' })).toBeVisible();
+		});
+
+		it('switches to the table view', async () => {
+			await renderBuilder({
+				identity: ZAHYA,
+				side_cards: [ZAHYA, RED_TEAM],
+				view: 'grid'
+			});
+
+			await userEvent.click(
+				page
+					.getByRole('radiogroup', { name: m.search_results() })
+					.getByRole('radio', { name: m.table() })
+			);
+			await expect.element(redTeamRow).toBeVisible();
+			expect(copiesOf('Red Team').query()).toBeNull();
+		});
 	});
 });
