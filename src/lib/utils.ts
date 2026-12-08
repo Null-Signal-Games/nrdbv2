@@ -91,16 +91,62 @@ export const print = () => {
 	window.print();
 };
 
-export const share = async (config: ShareData) => {
+export const can_share = (config?: ShareData): boolean => {
+	if (typeof navigator === 'undefined' || typeof navigator.share !== 'function') {
+		return false;
+	}
+
+	if (typeof navigator.canShare === 'function') {
+		try {
+			return navigator.canShare(config ?? { url: window.location.href });
+		} catch {
+			return false;
+		}
+	}
+
+	return true;
+};
+
+export const share = async (config: ShareData): Promise<boolean> => {
+	if (typeof navigator === 'undefined' || typeof navigator.share !== 'function') {
+		return false;
+	}
+
 	try {
 		await navigator.share({
 			title: config.title,
 			text: config.text,
 			url: config.url
 		});
+		return true;
 	} catch (err) {
+		if (err instanceof DOMException && err.name === 'AbortError') {
+			return false;
+		}
 		console.error('Error sharing:', err);
+		return false;
 	}
+};
+
+export const copy_to_clipboard = async (text: string): Promise<boolean> => {
+	if (typeof navigator === 'undefined' || !navigator.clipboard?.writeText) {
+		return false;
+	}
+
+	try {
+		await navigator.clipboard.writeText(text);
+		return true;
+	} catch {
+		return false;
+	}
+};
+
+export const to_public_url = (path: string): string => {
+	if (typeof window !== 'undefined') {
+		return new URL(path, window.location.origin).href;
+	}
+
+	return path;
 };
 
 export const content_type: Record<FileFormat, string> = {

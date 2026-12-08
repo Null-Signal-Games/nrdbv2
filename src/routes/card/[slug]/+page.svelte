@@ -22,8 +22,10 @@
 	import FormatText from '$lib/components/FormatText.svelte';
 	import Container from '$lib/components/Container.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
+	import Copy from '$lib/components/ui/Copy.svelte';
 	import { next, previous } from '$lib/paraglide/messages';
 	import HeaderImage from '$lib/components/HeaderImage.svelte';
+	import { to_public_url, can_share, share } from '$lib/utils';
 
 	interface Props {
 		data: PageServerData & PageData;
@@ -65,6 +67,8 @@
 		}
 	});
 
+	const public_url = $derived(to_public_url(localizeHref(`/card/${data.card.id}`)));
+
 	const select_printing = (printing_id: string) => {
 		if (!default_printing) return;
 		const url = new URL(location.href);
@@ -72,6 +76,17 @@
 		if (url.href !== location.href) replaceState(url, page.state);
 		selected_printing_id = url.searchParams.get('printing');
 	};
+
+	const share_data = $derived({
+		title: data.card.attributes.title,
+		text: data.card.attributes.text ?? '',
+		url: public_url
+	});
+
+	let share_supported = $state(false);
+	$effect(() => {
+		share_supported = can_share(share_data);
+	});
 </script>
 
 <Meta title={data.card.attributes.title}>
@@ -142,6 +157,13 @@
 					<!-- TODO(i18n) -->
 					View on NetrunnerDB
 				</Button>
+				{#if share_supported}
+					<Button color="secondary" size="sm" onclick={() => share(share_data)}
+						>Share</Button
+					>
+				{:else}
+					<Copy url={public_url} size="md" />
+				{/if}
 			</div>
 		</aside>
 

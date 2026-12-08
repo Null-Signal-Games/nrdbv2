@@ -1,12 +1,13 @@
 <script lang="ts">
 	import type { Decklist, Card as TCard, Set as TSet } from '$lib/types';
-	import { format_date, share } from '$lib/utils';
+	import { can_share, format_date, share, to_public_url } from '$lib/utils';
 	import Icon from '$lib/components/Icon.svelte';
 	import Printer from '$lib/components/Printer.svelte';
 	import { localizeHref } from '$lib/paraglide/runtime';
 	import Container from '$lib/components/Container.svelte';
 	import Meta from '$lib/components/Meta.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
+	import Copy from '$lib/components/ui/Copy.svelte';
 	import DeckExportMenu from '$lib/components/decklist/DeckExportMenu.svelte';
 	import DeckHeader from '$lib/components/decklist/DeckHeader.svelte';
 	import DeckDetails from '$lib/components/decklist/DeckDetails.svelte';
@@ -34,6 +35,18 @@
 		{ name: 'heart', label: 'Likes' },
 		{ name: 'star', label: 'Favourites' }
 	];
+
+	const public_url = $derived(to_public_url(localizeHref(`/decklist/${data.decklist.id}`)));
+	const share_data = $derived({
+		title: attributes.name,
+		text: `Decklist by ${attributes.user_id}`,
+		url: public_url
+	});
+
+	let share_supported = $state(false);
+	$effect(() => {
+		share_supported = can_share(share_data);
+	});
 </script>
 
 <Meta title={attributes.name} />
@@ -55,18 +68,11 @@
 					&ndash;
 				</Button>
 			{/each}
-			<Button
-				color="secondary"
-				size="sm"
-				onclick={() =>
-					share({
-						title: attributes.name,
-						text: `Decklist by ${attributes.user_id}`,
-						url: window.location.href
-					})}
-			>
-				Share
-			</Button>
+			{#if share_supported}
+				<Button color="secondary" size="sm" onclick={() => share(share_data)}>Share</Button>
+			{:else}
+				<Copy url={public_url} size="sm" />
+			{/if}
 			<DeckExportMenu decklist={data.decklist} cards={data.cards} />
 		{/snippet}
 	</DeckHeader>
