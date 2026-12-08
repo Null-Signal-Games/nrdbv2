@@ -5,21 +5,23 @@
 	interface Props {
 		icon?: Snippet;
 		title: string;
+		badge?: Snippet;
 		subtitle?: string;
 		children?: Snippet;
 		actions?: Snippet;
 	}
 
-	let { icon, title, subtitle, children, actions }: Props = $props();
+	let { icon, title, badge, subtitle, children, actions }: Props = $props();
 </script>
 
 <header data-id="page-header">
 	<Container>
 		<div class="upper">
 			<div class="content">
-				<div>
+				<div class="heading">
 					{@render icon?.()}
 					<h1>{title}</h1>
+					{@render badge?.()}
 				</div>
 				{#if subtitle}
 					<p>{subtitle}</p>
@@ -51,6 +53,14 @@
 	.content {
 		display: grid;
 		gap: var(--space-1);
+	}
+
+	.content .heading {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: var(--space-2);
 	}
 
 	.content p {
