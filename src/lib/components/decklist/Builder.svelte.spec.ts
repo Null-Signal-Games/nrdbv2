@@ -191,7 +191,7 @@ describe('Decklist Builder', () => {
 
 		const dialog = page.getByRole('dialog', { name: /Esâ/ });
 		await expect.element(dialog).toBeVisible();
-		expect(dialog.getByRole('button', { name: '1' }).query()).toBeNull();
+		expect(dialog.getByRole('radio', { name: '1' }).query()).toBeNull();
 
 		await userEvent.click(dialog.getByRole('button', { name: m.select(), exact: true }));
 		expect(on_select_identity).toHaveBeenCalledExactlyOnceWith(ESA.id);
@@ -248,8 +248,35 @@ describe('Decklist Builder', () => {
 		const dialog = page.getByRole('dialog', { name: 'Red Team' });
 		await expect.element(dialog).toBeVisible();
 
-		await userEvent.click(dialog.getByRole('button', { name: '2' }));
+		await userEvent.click(dialog.getByRole('radio', { name: '2' }));
 
+		await expect
+			.element(page.getByRole('button', { name: `Red Team, 2 ${m.copies()}` }))
+			.toBeVisible();
+		expect(page.getByRole('dialog', { name: 'Red Team' }).query()).toBeNull();
+	});
+
+	it('keeps the card modal open while arrowing through quantities', async () => {
+		seedRows(RED_TEAM);
+
+		await renderBuilder(
+			{
+				identity: ZAHYA,
+				side_cards: [ZAHYA, RED_TEAM]
+			},
+			{ wrapper: CardModalHarness }
+		);
+
+		await userEvent.click(page.getByRole('button', { name: 'Red Team' }));
+
+		const dialog = page.getByRole('dialog', { name: 'Red Team' });
+		(dialog.getByRole('radio', { name: '0' }).element() as HTMLElement).focus();
+		await userEvent.keyboard('{ArrowRight}{ArrowRight}');
+		await expect.element(dialog.getByRole('radio', { name: '2' })).toHaveFocus();
+		await expect.element(dialog).toBeVisible();
+		expect(page.getByText(m.no_cards_selected()).query()).not.toBeNull();
+
+		await userEvent.keyboard('{Enter}');
 		await expect
 			.element(page.getByRole('button', { name: `Red Team, 2 ${m.copies()}` }))
 			.toBeVisible();
@@ -387,7 +414,7 @@ describe('Decklist Builder', () => {
 
 		const dialog = page.getByRole('dialog', { name: 'Red Team' });
 		await expect.element(dialog).toBeVisible();
-		await userEvent.click(dialog.getByRole('button', { name: '2' }));
+		await userEvent.click(dialog.getByRole('radio', { name: '2' }));
 
 		await expect
 			.element(page.getByRole('button', { name: `Red Team, 2 ${m.copies()}` }))
@@ -439,8 +466,8 @@ describe('Decklist Builder', () => {
 		await userEvent.click(page.getByRole('button', { name: 'Limited Card' }));
 
 		const dialog = page.getByRole('dialog', { name: 'Limited Card' });
-		await expect.element(dialog.getByRole('button', { name: '1' })).toBeVisible();
-		expect(dialog.getByRole('button', { name: '2' }).query()).toBeNull();
+		await expect.element(dialog.getByRole('radio', { name: '1' })).toBeVisible();
+		expect(dialog.getByRole('radio', { name: '2' }).query()).toBeNull();
 
 		await userEvent.keyboard('2');
 
