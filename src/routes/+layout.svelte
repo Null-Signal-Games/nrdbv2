@@ -13,6 +13,7 @@
 	import { ensure_db_ready } from '$lib/sqlite';
 	import { prepareSearch } from '$lib/search/vocabulary_loader';
 	import { NRDB_CACHE_COOKIE } from '$lib/constants';
+	import { m } from '$lib/paraglide/messages.js';
 
 	interface Props {
 		children?: Snippet;
@@ -44,13 +45,6 @@
 			db_ready.set(false);
 		}
 
-		// Scroll tracking (always runs regardless of DB state)
-		document.body.style.setProperty('--scroll', `${window.scrollY}px`);
-
-		window.addEventListener('scroll', () => {
-			document.body.style.setProperty('--scroll', `${window.scrollY}px`);
-		});
-
 		// Handle light/dark theme
 		// TODO(theme): review, as currently we utilise `light-dark` in CSS, which us purely based on user preference
 		if (!localStorage.getItem('theme')) {
@@ -76,7 +70,7 @@
 	<Debug />
 {/if}
 
-<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link" href="#main">{m.skip_to_content()}</a>
 
 <Navigation />
 

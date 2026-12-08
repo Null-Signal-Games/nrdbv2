@@ -10,6 +10,7 @@
 	import Ghost from '$lib/components/Ghost.svelte';
 	import HeaderImage from '$lib/components/HeaderImage.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
+	import { m } from '$lib/paraglide/messages.js';
 
 	interface Props {
 		data: PageServerData &
@@ -23,32 +24,32 @@
 	let { data }: Props = $props();
 </script>
 
-<Header title={data.user.name ?? 'Unnamed user'}>
+<Header title={data.user.name ?? m.unnamed_user()}>
 	{#snippet icon()}
 		<Icon name={data.user.faction} size="xl" />
 	{/snippet}
 
-	<p>reputation: {data.user.reputation}</p>
-	<p>creation: {format_date(data.user.creation)}</p>
+	<p>{m.reputation()}: {data.user.reputation}</p>
+	<p>{m.creation()}: {format_date(data.user.creation)}</p>
 
 	{#if data.user.donation}
-		<p>donation: {data.user.donation}</p>
+		<p>{m.donation()}: {data.user.donation}</p>
 	{/if}
 
 	{#if data.user.always_be_running_url}
 		<p>
 			<a href={data.user.always_be_running_url} target="_blank">
 				<!-- TODO: add ABR icon -->
-				Always Be Running Profile
+				{m.always_be_running_profile()}
 			</a>
 		</p>
 	{/if}
 
 	<form method="POST" action={data.meta.is_following ? '?/unfollow' : '?/follow'}>
 		{#if data.meta.is_following}
-			<Button type="submit">Unfollow</Button>
+			<Button type="submit">{m.unfollow()}</Button>
 		{:else}
-			<Button type="submit">Follow</Button>
+			<Button type="submit">{m.follow()}</Button>
 		{/if}
 	</form>
 </Header>
@@ -61,15 +62,15 @@
 			{/each}
 		{:then decks}
 			{#if decks.length > 0}
-				<h2>{decks.length} Published decklists</h2>
+				<h2>{decks.length} {m.published_decklists()}</h2>
 				{#each decks as deck (deck.id)}
 					<DecklistPreview decklist={deck} />
 				{/each}
 			{:else}
-				<p>No published decklists</p>
+				<p>{m.no_published_decklists()}</p>
 			{/if}
 		{:catch error}
-			<p>error loading rulings: {error.message}</p>
+			<p>{m.error_loading()}: {error.message}</p>
 		{/await}
 	</div>
 
@@ -80,15 +81,15 @@
 			{/each}
 		{:then reviews}
 			{#if reviews.length > 0}
-				<h2>{reviews.length} Published reviews</h2>
+				<h2>{reviews.length} {m.published_reviews()}</h2>
 				{#each reviews as review (review.id)}
 					<ReviewItem {review} />
 				{/each}
 			{:else}
-				<p>No published reviews</p>
+				<p>{m.no_published_reviews()}</p>
 			{/if}
 		{:catch error}
-			<p>error loading reviews: {error.message}</p>
+			<p>{m.error_loading()}: {error.message}</p>
 		{/await}
 	</div>
 </Container>

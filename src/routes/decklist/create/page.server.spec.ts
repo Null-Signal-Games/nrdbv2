@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { privateDeck as deck } from '../../../stories/decklist.fixture';
 import { actions } from './+page.server';
+import { m } from '$lib/paraglide/messages.js';
 import type { RequestEvent } from './$types';
 
 const draft = {
@@ -82,7 +83,7 @@ describe('save deck', () => {
 		const fetcher = vi.fn().mockRejectedValueOnce(new TypeError('fetch failed'));
 		expect(await actions.save(event(fetcher))).toMatchObject({
 			status: 500,
-			data: { message: 'Your deck could not be saved.' }
+			data: { message: m.your_deck_could_not_be_saved() }
 		});
 	});
 

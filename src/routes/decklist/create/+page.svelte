@@ -16,6 +16,7 @@
 	import DeckBar from '$lib/components/decklist/DeckBar.svelte';
 	import DeckSaveForm from '$lib/components/decklist/DeckSaveForm.svelte';
 	import type { Card, FactionIds } from '$lib/types';
+	import { m } from '$lib/paraglide/messages.js';
 
 	interface Props {
 		data: PageData;
@@ -78,7 +79,7 @@
 		{/snippet}
 	</DeckBar>
 {:else}
-	<Header title="Build a new deck" subtitle="" />
+	<Header title={m.build_a_new_deck()} subtitle="" />
 {/if}
 
 <Container>

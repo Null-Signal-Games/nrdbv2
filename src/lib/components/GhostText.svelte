@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { getCompletionRemainder, getWordRangeAtCursor } from '$lib/search/completion';
 	import Icon from '$lib/components/Icon.svelte';
+	import { m } from '$lib/paraglide/messages.js';
 
 	let {
 		value = $bindable(''),
@@ -10,7 +11,7 @@
 		inputElement = $bindable(null),
 		id,
 		type = 'text',
-		placeholder = 'Search'
+		placeholder = m.search()
 	}: {
 		value?: string;
 		onFocus?: () => void;

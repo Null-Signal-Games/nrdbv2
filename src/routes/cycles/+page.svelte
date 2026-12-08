@@ -16,9 +16,9 @@
 	let { data }: Props = $props();
 </script>
 
-<Meta title="Cycles" />
+<Meta title={m.cycles()} />
 
-<Header title="Cycles" />
+<Header title={m.cycles()} />
 
 <Container>
 	<!-- TODO: replace with <Table /> once the component is more generic/extensible -->
@@ -48,9 +48,9 @@
 							{m[cycle.attributes.released_by as Publishers]()}
 						</label>
 					</td>
-					<td>Standard</td>
-					<td>Startup</td>
-					<td>Eternal</td>
+					<td>{m.standard()}</td>
+					<td>{m.startup()}</td>
+					<td>{m.eternal()}</td>
 				</tr>
 			{/each}
 		</tbody>

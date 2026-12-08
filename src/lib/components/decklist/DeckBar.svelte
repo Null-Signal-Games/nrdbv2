@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import Button from '../ui/Button.svelte';
+	import { m } from '$lib/paraglide/messages.js';
 
 	interface Props {
 		name: string;
@@ -16,14 +17,16 @@
 		<input
 			class="deck-bar__name"
 			type="text"
-			aria-label="Deck name"
-			placeholder="Untitled deck"
+			aria-label={m.deck_name()}
+			placeholder={m.untitled_deck()}
 			autocomplete="off"
 			bind:value={name}
 		/>
 
 		<div class="deck-bar__actions">
-			<Button color="ghost" size="sm" onclick={on_change_identity}>Change identity</Button>
+			<Button color="ghost" size="sm" onclick={on_change_identity}>
+				{m.change_identity()}
+			</Button>
 			{@render actions?.()}
 		</div>
 	</div>

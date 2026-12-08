@@ -2,6 +2,7 @@
 	import type { Card, Decklist, FileFormat } from '$lib/types';
 	import { download_file, export_format, print } from '$lib/utils';
 	import { Dropdown, DropdownItem, DropdownSeparator } from '$lib/components/ui/dropdown';
+	import { m } from '$lib/paraglide/messages.js';
 
 	interface Props {
 		decklist: Decklist;
@@ -13,7 +14,7 @@
 	const export_formats: { format: FileFormat; label: string }[] = [
 		{ format: 'md', label: 'Markdown' },
 		{ format: 'json', label: 'JSON' },
-		{ format: 'txt', label: 'text' },
+		{ format: 'txt', label: m.text() },
 		{ format: 'otcgn', label: 'OCTGN' },
 		{ format: 'bbcode', label: 'BBCode' },
 		{ format: 'jinteki.net', label: 'Jinteki.net' }
@@ -25,10 +26,12 @@
 	};
 </script>
 
-<Dropdown label="Export" color="secondary" size="sm">
+<Dropdown label={m.export()} color="secondary" size="sm">
 	{#each export_formats as { format, label } (format)}
-		<DropdownItem onSelect={() => export_and_download(format)}>Download {label}</DropdownItem>
+		<DropdownItem onSelect={() => export_and_download(format)}
+			>{m.download_format({ format: label })}</DropdownItem
+		>
 	{/each}
 	<DropdownSeparator />
-	<DropdownItem onSelect={print}>Print proxies</DropdownItem>
+	<DropdownItem onSelect={print}>{m.print_proxies()}</DropdownItem>
 </Dropdown>

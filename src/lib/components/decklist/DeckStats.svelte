@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { DeckStats } from './deck_stats';
+	import { m } from '$lib/paraglide/messages.js';
 
 	interface Props {
 		readonly stats: DeckStats;
@@ -24,19 +25,19 @@
 	<span class="deck-stats__limit">{' / '}{text}</span>
 {/snippet}
 
-<dl class="deck-stats" aria-label="Deck summary">
+<dl class="deck-stats" aria-label={m.deck_summary()}>
 	<div class="deck-stats__item" data-invalid={cards_short || undefined}>
-		<dt>Cards</dt>
+		<dt>{m.cards()}</dt>
 		<dd>
 			{stats.card_count}
 			{#if stats.minimum_deck_size !== null}
-				{@render limit(`${stats.minimum_deck_size} min`)}
+				{@render limit(`${stats.minimum_deck_size} ${m.min()}`)}
 			{/if}
 		</dd>
 	</div>
 
 	<div class="deck-stats__item" data-invalid={influence_over || undefined}>
-		<dt>Influence</dt>
+		<dt>{m.influence()}</dt>
 		<dd>
 			{stats.influence_spent}
 			{@render limit(`${stats.influence_limit ?? '∞'}`)}
@@ -45,7 +46,7 @@
 
 	{#if stats.agenda_point_range}
 		<div class="deck-stats__item" data-invalid={agendas_off || undefined}>
-			<dt>Agenda points</dt>
+			<dt>{m.agenda_points()}</dt>
 			<dd>
 				{stats.agenda_points}
 				{@render limit(`${stats.agenda_point_range.min}–${stats.agenda_point_range.max}`)}

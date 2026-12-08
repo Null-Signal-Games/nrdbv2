@@ -29,8 +29,8 @@
 
 	type View = 'grid' | 'table';
 	const VIEW_OPTIONS: ToggleOption<View>[] = [
-		{ value: 'grid', label: 'Grid' },
-		{ value: 'table', label: 'Table' }
+		{ value: 'grid', label: m.grid() },
+		{ value: 'table', label: m.table() }
 	];
 	const DEFAULT_VIEW = VIEW_OPTIONS[0].value;
 
@@ -149,15 +149,15 @@
 	});
 </script>
 
-<Meta title={input ? `Search: ${input}` : 'Search'} />
+<Meta title={input ? `${m.search()}: ${input}` : m.search()} />
 
 <svelte:window onkeydown={on_key_down} />
 
-<Header title="Search">
+<Header title={m.search()}>
 	{#snippet actions()}
 		<ToggleGroup
 			options={VIEW_OPTIONS}
-			label="Search results"
+			label={m.search_results()}
 			size="sm"
 			selected={view}
 			onselect={(next) => (view = next)}
@@ -172,7 +172,7 @@
 		<div class="search-toggles">
 			<ToggleGroup
 				options={SEARCH_MODE_OPTIONS}
-				label="Search mode"
+				label={m.search_mode()}
 				size="sm"
 				selected={$search_mode}
 				onselect={(next) => ($search_mode = next)}
@@ -187,8 +187,7 @@
 		</div>
 		<p class="result-count" data-id="result-count" role="status">
 			{#if !is_first_load && !error_message}
-				{cards.length}
-				{cards.length === 1 ? 'card' : 'cards'}
+				{cards.length} {cards.length === 1 ? m.card() : m.cards()}
 			{/if}
 		</p>
 	</div>
@@ -196,7 +195,7 @@
 
 <Container class="search-results" data-id="search-results">
 	{#if is_first_load}
-		<p class="visually-hidden" aria-live="polite">Searching</p>
+		<p class="visually-hidden" aria-live="polite">{m.searching()}</p>
 		<div class="card-grid" aria-hidden="true">
 			{#each Array(12) as _, index (index)}
 				<Ghost aspect="5/7" card />
@@ -205,7 +204,7 @@
 	{:else if error_message}
 		<p class="search-error" data-id="search-error">{error_message}</p>
 	{:else if cards.length === 0}
-		<p data-id="search-empty">No cards found for this search.</p>
+		<p data-id="search-empty">{m.no_cards_found_for_this_search()}</p>
 	{:else if view === 'table'}
 		<Table {cards} />
 	{:else}

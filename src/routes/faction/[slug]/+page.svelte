@@ -11,6 +11,7 @@
 	import Button from '$lib/components/ui/Button.svelte';
 	import type { Card, Decklist } from '$lib/types';
 	import { createHref } from '$lib/decklist_params';
+	import { m } from '$lib/paraglide/messages.js';
 
 	interface Props {
 		data: PageData & {
@@ -27,7 +28,7 @@
 </script>
 
 <!-- `Property 'name' does not exist on type 'Faction'.` - disregard for now, sqlite data does not match API structure yet -->
-<Header title={`Faction: ${data.faction.attributes.name}`}>
+<Header title={`${m.faction()}: ${data.faction.attributes.name}`}>
 	{#snippet icon()}
 		<Icon name={data.faction.id} size="xl" />
 	{/snippet}
@@ -41,8 +42,7 @@
 		)}
 		class="button"
 	>
-		<!-- TODO(i18n): use/create a locale -->
-		Create decklist with this faction
+		{m.create_decklist_with_this_faction()}
 	</Button>
 </Header>
 
@@ -55,7 +55,6 @@
 			<article>
 				<header>
 					<h2>{identity.attributes.title}</h2>
-					<!-- TODO(i18n): use/create a locale -->
 					<!-- TODO(auth): Add user auth logic, although this will likely be handled on the given route, depending if the user is already authenticated -->
 					<!-- svelte-ignore a11y_invalid_attribute -->
 					<Button
@@ -64,13 +63,12 @@
 								side: data.faction.attributes.side_id,
 								identity: identity.id
 							})
-						)}>Create deck with this identity</Button
+						)}>{m.create_deck_with_this_identity()}</Button
 					>
 
-					<!-- TODO(i18n): use/create a locale -->
 					<!-- TODO(misc): add correct href url to search/find page with URL paramters to filter to this specific identity -->
 					<!-- svelte-ignore a11y_invalid_attribute -->
-					<Button href="#">More decks</Button>
+					<Button href="#">{m.more_decks()}</Button>
 				</header>
 				<main>
 					<div use:tooltip={identity}>
@@ -96,7 +94,7 @@
 							{/each}
 						{:catch error}
 							<li>
-								error loading decklists: {error.message}
+								{m.error_loading()}: {error.message}
 							</li>
 						{/await}
 					</ul>
@@ -105,7 +103,7 @@
 		{/each}
 	</div>
 
-	<h2>Cards from {data.faction.attributes.name}</h2>
+	<h2>{m.cards_from_faction({ faction: data.faction.attributes.name })}</h2>
 	<ul>
 		{#each data.cards as card (card.id)}
 			<li>
