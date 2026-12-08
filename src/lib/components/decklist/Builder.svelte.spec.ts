@@ -267,6 +267,23 @@ describe('Decklist Builder', () => {
 		await expect.element(page.getByRole('dialog', { name: 'Red Team' })).toBeVisible();
 	});
 
+	it('completes a search keyword with Tab', async () => {
+		seedRows(RED_TEAM);
+
+		await renderBuilder({
+			identity: ZAHYA,
+			side_cards: [ZAHYA, RED_TEAM]
+		});
+
+		const search = page.getByRole('searchbox');
+		await userEvent.type(search, 'eve');
+		await expect.element(page.getByText('nt', { exact: true })).toBeInTheDocument();
+
+		await userEvent.keyboard('{Tab}');
+
+		await expect.element(search).toHaveValue('event');
+	});
+
 	it('does not open a stale first result while a newer query is pending', async () => {
 		seedRows(RED_TEAM, SURE_GAMBLE);
 
