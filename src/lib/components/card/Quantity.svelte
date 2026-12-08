@@ -23,7 +23,6 @@
 		inset-block-end: 5%;
 		inset-inline-end: 5%;
 		aspect-ratio: 1/1;
-		border-radius: 0.375rem;
 		width: 100%;
 		max-width: 1.75rem;
 		display: flex;
