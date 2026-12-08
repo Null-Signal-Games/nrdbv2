@@ -8,7 +8,14 @@ import { m } from '$lib/paraglide/messages.js';
 export const ssr = false;
 
 export const load: PageLoad = async ({ data }) => {
-	const formats: FormatRow[] = await sql`
+	if (data.formats) {
+		return {
+			...data,
+			formats: data.formats
+		};
+	}
+
+	const formats = await sql<FormatRow>`
 		SELECT
 			f.*,
 			(
@@ -37,7 +44,7 @@ export const load: PageLoad = async ({ data }) => {
 	}
 
 	return {
-		formats: formats.map(adaptFormat),
-		...data
+		...data,
+		formats: formats.map(adaptFormat)
 	};
 };

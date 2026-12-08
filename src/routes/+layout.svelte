@@ -45,13 +45,6 @@
 			db_ready.set(false);
 		}
 
-		// Scroll tracking (always runs regardless of DB state)
-		document.body.style.setProperty('--scroll', `${window.scrollY}px`);
-
-		window.addEventListener('scroll', () => {
-			document.body.style.setProperty('--scroll', `${window.scrollY}px`);
-		});
-
 		// Handle light/dark theme
 		// TODO(theme): review, as currently we utilise `light-dark` in CSS, which us purely based on user preference
 		if (!localStorage.getItem('theme')) {

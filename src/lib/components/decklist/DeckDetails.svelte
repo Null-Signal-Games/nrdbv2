@@ -1,8 +1,11 @@
 <script lang="ts">
+	import { afterNavigate, replaceState } from '$app/navigation';
+	import { page } from '$app/state';
 	import type { Card as TCard, CardGroup, Decklist, Set as TSet } from '$lib/types';
 	import { card_quantity, group_cards_by_type } from '$lib/utils';
 	import { card_types } from '$lib/i18n';
 	import { localizeHref } from '$lib/paraglide/runtime';
+	import { normalizeQueryParams, readQueryParams, setQueryParams } from '$lib/query_params';
 	import Table from '$lib/components/Table.svelte';
 	import Icon from '$lib/components/Icon.svelte';
 	import CardImage from '$lib/components/card/CardImage.svelte';
@@ -12,15 +15,41 @@
 	import DeckStats from './DeckStats.svelte';
 	import { computeDeckStats } from './deck_stats';
 	import { m } from '$lib/paraglide/messages.js';
+	import { DECK_DETAILS_TABS, type DeckDetailsTabId } from './decklist_tabs';
+
+	const default_tab = DECK_DETAILS_TABS[0].value;
 
 	interface Props {
 		identity: TCard;
 		decklist: Decklist;
 		cards: TCard[];
 		sets: TSet[];
+		active_tab?: DeckDetailsTabId;
 	}
 
-	let { identity, decklist, cards, sets }: Props = $props();
+	let {
+		identity,
+		decklist,
+		cards,
+		sets,
+		active_tab = $bindable<DeckDetailsTabId>(default_tab)
+	}: Props = $props();
+
+	const select_tab = (value: DeckDetailsTabId) => {
+		const url = new URL(location.href);
+		setQueryParams(url.searchParams, value, default_tab);
+		if (url.href !== location.href) replaceState(url, page.state);
+		active_tab = value;
+	};
+
+	afterNavigate(async ({ complete }) => {
+		// On hydration, the callback can run before the router is ready to write URLs.
+		await complete;
+		const url = new URL(location.href);
+		active_tab = readQueryParams(url.searchParams, DECK_DETAILS_TABS) ?? default_tab;
+		if (normalizeQueryParams(url.searchParams, DECK_DETAILS_TABS))
+			replaceState(url, page.state);
+	});
 
 	const grouped_cards: CardGroup[] = $derived(group_cards_by_type(cards));
 	const count = $derived(card_quantity(decklist, grouped_cards));
@@ -52,18 +81,20 @@
 			.filter((pack) => pack.cards.length > 0)
 	);
 
-	const tabs = [
-		{ value: 'classic', label: m.classic_layout() },
-		{ value: 'visual', label: m.visual_layout() },
-		{ value: 'table', label: m.table_layout() },
-		{ value: 'legality', label: m.legality() },
-		{ value: 'rotation', label: m.rotation() },
-		{ value: 'packs', label: m.packs() }
-	] as const;
+	const tab_labels: Record<DeckDetailsTabId, string> = {
+		classic: m.classic_layout(),
+		visual: m.visual_layout(),
+		table: m.table_layout(),
+		legality: m.legality(),
+		rotation: m.rotation(),
+		packs: m.packs()
+	};
 
-	type TabId = (typeof tabs)[number]['value'];
-
-	let active_tab: TabId = $state('classic');
+	// labels are resolved per render, not at module scope, so SSR honours the request locale
+	const tabs = DECK_DETAILS_TABS.map((tab) => ({
+		value: tab.value,
+		label: tab_labels[tab.value]
+	}));
 </script>
 
 <div class="wrapper">
@@ -72,12 +103,12 @@
 	</div>
 
 	<ToggleGroup
-		options={[...tabs]}
+		options={tabs}
 		label={m.decklist_views()}
 		as_tabs
 		id_prefix="decklist-view"
 		selected={active_tab}
-		onselect={(value) => (active_tab = value)}
+		onselect={select_tab}
 	/>
 
 	<div
