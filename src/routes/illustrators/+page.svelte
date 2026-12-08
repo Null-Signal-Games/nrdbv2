@@ -29,7 +29,7 @@
 					href={localizeHref(`/illustrators/${illustrator.id}`)}
 				>
 					<h2>{illustrator.attributes.name}</h2>
-					<p>{illustrator.attributes.num_printings} {m.cards_lower()}</p>
+					<p>{illustrator.attributes.num_printings} {m.cards()}</p>
 				</a>
 
 				<div class="illustrator-card__printings">

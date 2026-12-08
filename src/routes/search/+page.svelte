@@ -186,7 +186,7 @@
 		</div>
 		<p class="result-count" data-id="result-count" role="status">
 			{#if !is_first_load && !error_message}
-				{cards.length} {cards.length === 1 ? m.card() : m.cards_lower()}
+				{cards.length} {cards.length === 1 ? m.card() : m.cards()}
 			{/if}
 		</p>
 	</div>

@@ -162,7 +162,7 @@
 					<article class="pack">
 						<a class="pack__heading" href={localizeHref(`/sets/${pack.set.id}`)}>
 							<h3>{pack.set.attributes.name}</h3>
-							<p>{pack.total} {m.cards_lower()}</p>
+							<p>{pack.total} {m.cards()}</p>
 						</a>
 
 						<div class="pack__cards">
