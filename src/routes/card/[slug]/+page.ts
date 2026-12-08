@@ -30,11 +30,13 @@ export const load: PageLoad = async ({ data, params }) => {
 		printing_id = printing.length ? printing[0].card_id : null;
 	}
 
+	const card_id = printing_id ?? slug;
+
 	const [card, card_next, card_prev, printings] = await Promise.all([
-		sql<UnifiedCardRow>`SELECT * FROM unified_cards WHERE id = ${printing_id ?? slug} LIMIT 1`,
-		sql<UnifiedCardRow>`SELECT * FROM unified_cards WHERE id > ${slug} ORDER BY id ASC LIMIT 1`,
-		sql<UnifiedCardRow>`SELECT * FROM unified_cards WHERE id < ${slug} ORDER BY id DESC LIMIT 1`,
-		sql<UnifiedPrintingRow>`SELECT * FROM unified_printings WHERE card_id = ${slug}`
+		sql<UnifiedCardRow>`SELECT * FROM unified_cards WHERE id = ${card_id} LIMIT 1`,
+		sql<UnifiedCardRow>`SELECT * FROM unified_cards WHERE id > ${card_id} ORDER BY id ASC LIMIT 1`,
+		sql<UnifiedCardRow>`SELECT * FROM unified_cards WHERE id < ${card_id} ORDER BY id DESC LIMIT 1`,
+		sql<UnifiedPrintingRow>`SELECT * FROM unified_printings WHERE card_id = ${card_id}`
 	]);
 
 	if (!card.length) {
