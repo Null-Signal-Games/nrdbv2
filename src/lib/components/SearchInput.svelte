@@ -12,7 +12,6 @@
 	import { localizeHref } from '$lib/paraglide/runtime';
 	import { onMount } from 'svelte';
 	import type { Card } from '$lib/api.types';
-	import { searchCards } from '$lib/search';
 	import GhostText from '$lib/components/GhostText.svelte';
 	import { SEARCH_MODE_OPTIONS } from '$lib/constants';
 	import ToggleGroup from '$lib/components/ui/ToggleGroup.svelte';
@@ -48,6 +47,7 @@
 
 		(async () => {
 			try {
+				const { searchCards } = await import('$lib/search');
 				const { cards, error } = await searchCards(input, {
 					mode,
 					format
