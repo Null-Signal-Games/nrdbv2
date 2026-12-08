@@ -12,6 +12,7 @@
 	import { m } from '$lib/paraglide/messages.js';
 	import { closeCardModal, openCardModal } from '$lib/store';
 	import Icon from '$lib/components/Icon.svelte';
+	import GhostText from '$lib/components/GhostText.svelte';
 	import CardImage from '../card/CardImage.svelte';
 	import Button from '../ui/Button.svelte';
 	import Toolbar, {
@@ -294,12 +295,10 @@
 					<label class="builder__visually-hidden" for="deck-search"
 						>{m.find_cards()}</label
 					>
-					<input
+					<GhostText
 						id="deck-search"
-						class="builder__input"
 						type="search"
 						placeholder={m.find_card_placeholder()}
-						autocomplete="off"
 						bind:value={search_input}
 					/>
 				</form>
