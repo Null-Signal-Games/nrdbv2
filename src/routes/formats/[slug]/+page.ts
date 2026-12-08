@@ -3,6 +3,7 @@ import { error } from '@sveltejs/kit';
 import type { PageLoad } from './$types';
 import type { FormatRow } from '$lib/types';
 import { adaptFormat } from '$lib/adapter';
+import { m } from '$lib/paraglide/messages.js';
 
 export const ssr = false;
 
@@ -33,7 +34,7 @@ export const load: PageLoad = async ({ data, params }) => {
 	`;
 
 	if (!format.length) {
-		throw error(404, `format not found`);
+		throw error(404, m.format_not_found());
 	}
 
 	return {

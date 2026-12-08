@@ -5,6 +5,7 @@
 	import CardImage from '$lib/components/card/CardImage.svelte';
 	import Meta from '$lib/components/card/Meta.svelte';
 	import Review from '$lib/components/review/Item.svelte';
+	import { m } from '$lib/paraglide/messages.js';
 
 	interface Props {
 		data: PageServerData & PageData;
@@ -14,7 +15,7 @@
 </script>
 
 {#if data.card}
-	<Header title={`Reviews: ${data.card.attributes.title}`} />
+	<Header title={`${m.reviews()}: ${data.card.attributes.title}`} />
 
 	<Container>
 		<div style="display: grid; gap: 1rem; grid-template-columns: 200px 1fr;">
@@ -31,8 +32,8 @@
 		</div>
 	</Container>
 {:else}
-	<Header title="Reviews" />
+	<Header title={m.reviews()} />
 	<Container>
-		<p>No reviews for this card</p>
+		<p>{m.no_reviews_for_this_card()}</p>
 	</Container>
 {/if}

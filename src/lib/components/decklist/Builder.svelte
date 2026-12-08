@@ -47,9 +47,16 @@
 	}: Props = $props();
 
 	let search_input = $state('');
-	let active_tab = $state<'Build' | 'Notes' | 'Check' | 'History' | 'Collection' | 'Settings'>(
-		'Build'
-	);
+	type TabId = 'Build' | 'Notes' | 'Check' | 'History' | 'Collection' | 'Settings';
+	let active_tab = $state<TabId>('Build');
+	const tab_labels: Record<TabId, string> = {
+		Build: m.build(),
+		Notes: m.notes(),
+		Check: m.check(),
+		History: m.history(),
+		Collection: m.collection(),
+		Settings: m.settings()
+	};
 	let notes_tags = $state('');
 	let notes_body = $state('');
 
@@ -156,7 +163,7 @@
 		{
 			type: 'multiple',
 			options: faction_toggles,
-			label: 'Filter by faction',
+			label: m.filter_by_faction(),
 			value: faction_filters,
 			onValueChange: on_faction_toolbar_change,
 			icon_only: true
@@ -164,7 +171,7 @@
 		{
 			type: 'multiple',
 			options: type_toggles,
-			label: 'Filter by type',
+			label: m.filter_by_type(),
 			value: type_filters,
 			onValueChange: on_type_toolbar_change,
 			icon_only: true
@@ -257,13 +264,13 @@
 					on_open_card={open_card_modal}
 				/>
 			{:else}
-				<p class="builder__empty">No cards selected</p>
+				<p class="builder__empty">{m.no_cards_selected()}</p>
 			{/if}
 		</div>
 	</div>
 
 	<div class="builder__search">
-		<div class="builder__tabs" role="tablist" aria-label="Decklist tabs">
+		<div class="builder__tabs" role="tablist" aria-label={m.decklist_tabs()}>
 			{#each ['Build', 'Notes', 'Check', 'History', 'Collection', 'Settings'] as tab (tab)}
 				<Button
 					role="tab"
@@ -273,7 +280,7 @@
 						(active_tab = tab as
 							'Build' | 'Notes' | 'Check' | 'History' | 'Collection' | 'Settings')}
 				>
-					{tab}
+					{tab_labels[tab as TabId]}
 				</Button>
 			{/each}
 		</div>
@@ -281,18 +288,20 @@
 		{#if active_tab === 'Build'}
 			<div class="builder__search-controls">
 				<form class="builder__search-form" onsubmit={on_search_submit}>
-					<label class="builder__visually-hidden" for="deck-search">Find cards</label>
+					<label class="builder__visually-hidden" for="deck-search"
+						>{m.find_cards()}</label
+					>
 					<input
 						id="deck-search"
 						class="builder__input"
 						type="search"
-						placeholder="Find a card or filter the list"
+						placeholder={m.find_card_placeholder()}
 						autocomplete="off"
 						bind:value={search_input}
 					/>
 				</form>
 
-				<Toolbar groups={toolbar_groups} label="Deck builder filters">
+				<Toolbar groups={toolbar_groups} label={m.deck_builder_filters()}>
 					{#snippet option(toolbar_option)}
 						<Icon name={toolbar_option.value} size="sm" label="" />
 					{/snippet}
@@ -308,25 +317,25 @@
 				on_select_identity={select_identity}
 			/>
 			{#if search_results.length === 0}
-				<p class="builder__empty">No cards found</p>
+				<p class="builder__empty">{m.no_cards_found()}</p>
 			{/if}
 		{:else if active_tab === 'Notes'}
 			<div class="builder__notes">
 				<label>
-					<span>Tags</span>
+					<span>{m.tags()}</span>
 					<input type="text" class="builder__input" bind:value={notes_tags} />
 				</label>
 				<small>
-					Tags are for easy filtering in your list of decks, e.g. tournament or glacier.
+					{m.tags_help()}
 				</small>
 				<label>
-					<span>Notes</span>
+					<span>{m.notes()}</span>
 					<textarea class="builder__textarea" bind:value={notes_body}></textarea>
 				</label>
-				<div class="builder__notes-preview">Markdown preview here</div>
+				<div class="builder__notes-preview">{m.markdown_preview_here()}</div>
 			</div>
 		{:else}
-			<p>{active_tab}</p>
+			<p>{tab_labels[active_tab]}</p>
 		{/if}
 	</div>
 </div>

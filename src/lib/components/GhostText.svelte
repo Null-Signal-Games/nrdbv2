@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { getCompletionRemainder, getWordRangeAtCursor } from '$lib/search/completion';
 	import Icon from '$lib/components/Icon.svelte';
+	import { m } from '$lib/paraglide/messages.js';
 
 	let {
 		value = $bindable(''),
@@ -68,7 +69,7 @@
 		autocorrect="off"
 		autocapitalize="off"
 		spellcheck={false}
-		placeholder="Search"
+		placeholder={m.search()}
 		oninput={() => {
 			refreshInputState();
 			onInput?.();

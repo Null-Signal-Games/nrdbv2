@@ -6,13 +6,14 @@
 	import Ghost from '$lib/components/Ghost.svelte';
 	import Meta from '$lib/components/Meta.svelte';
 	import Hint from '$lib/components/ui/Hint.svelte';
+	import { m } from '$lib/paraglide/messages.js';
 
 	let { data }: { data: { rulings: Ruling[] } } = $props();
 </script>
 
-<Meta title="Rulings" />
+<Meta title={m.rulings()} />
 
-<Header title="Rulings" />
+<Header title={m.rulings()} />
 
 <Container>
 	{#await data.rulings}
@@ -28,7 +29,7 @@
 			</ul>
 		</Hint>
 	{:catch error}
-		<p>error loading rulings: {error.message}</p>
+		<p>{m.error_loading()}: {error.message}</p>
 	{/await}
 </Container>
 

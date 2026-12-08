@@ -6,6 +6,7 @@ import { ZAHYA } from '$lib/identities.fixture';
 import { cardModal } from '$lib/store';
 import CardModalHarness from '$lib/test/CardModalHarness.svelte';
 import type { CardGroup } from '$lib/types';
+import { m } from '$lib/paraglide/messages.js';
 import Grid from './Grid.svelte';
 
 const groups: readonly CardGroup[] = [
@@ -32,8 +33,12 @@ describe('Decklist Grid', () => {
 	it('renders every copy as an image without links or visible metadata', async () => {
 		await render(Grid, { groups, cardSlots }, { wrapper: CardModalHarness });
 
-		const eventCard = page.getByRole('button', { name: 'Sure Gamble, 3 copies' });
-		const hardwareCard = page.getByRole('button', { name: 'Carnivore, 2 copies' });
+		const eventCard = page.getByRole('button', {
+			name: `Sure Gamble, 3 ${m.copies()}`
+		});
+		const hardwareCard = page.getByRole('button', {
+			name: `Carnivore, 2 ${m.copies()}`
+		});
 
 		expect(eventCard.element().querySelectorAll('img')).toHaveLength(3);
 		expect(hardwareCard.element().querySelectorAll('img')).toHaveLength(2);
@@ -45,7 +50,9 @@ describe('Decklist Grid', () => {
 	it('opens by click, closes from the dialog, and restores focus', async () => {
 		await render(Grid, { groups, cardSlots }, { wrapper: CardModalHarness });
 
-		const cardButton = page.getByRole('button', { name: 'Sure Gamble, 3 copies' });
+		const cardButton = page.getByRole('button', {
+			name: `Sure Gamble, 3 ${m.copies()}`
+		});
 		await userEvent.click(cardButton);
 
 		await expect.element(page.getByRole('dialog', { name: 'Sure Gamble' })).toBeVisible();
@@ -60,7 +67,9 @@ describe('Decklist Grid', () => {
 		vi.useFakeTimers();
 		await render(Grid, { groups, cardSlots }, { wrapper: CardModalHarness });
 
-		const cardButton = page.getByRole('button', { name: 'Carnivore, 2 copies' });
+		const cardButton = page.getByRole('button', {
+			name: `Carnivore, 2 ${m.copies()}`
+		});
 		cardButton.element().focus();
 		await userEvent.keyboard('{Enter}');
 

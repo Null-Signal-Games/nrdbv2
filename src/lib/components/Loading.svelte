@@ -1,4 +1,8 @@
-<div class="loading" role="status" aria-label="Loading"></div>
+<script lang="ts">
+	import { m } from '$lib/paraglide/messages.js';
+</script>
+
+<div class="loading" role="status" aria-label={m.loading()}></div>
 
 <style>
 	.loading {

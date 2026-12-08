@@ -3,13 +3,14 @@ import { fetch_card_sets } from '$lib/server/card_sets';
 import sanitize from 'sanitize-html';
 import type { PageServerLoad } from './$types';
 import { error } from '@sveltejs/kit';
+import { m } from '$lib/paraglide/messages.js';
 
 export const load: PageServerLoad = async ({ params }) => {
 	const decklist_response = await fetch(`${NRDB_API_URL}/decklists?filter[id]=${params.id}`);
 	const decklist = (await decklist_response.json()).data[0];
 
 	if (!decklist) {
-		throw error(404, 'Decklist not found');
+		throw error(404, m.decklist_not_found());
 	}
 
 	const [identity, cards] = await Promise.all([

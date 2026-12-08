@@ -1,5 +1,6 @@
 import { sql } from '$lib/sqlite';
 import { error } from '@sveltejs/kit';
+import { m } from '$lib/paraglide/messages.js';
 import type { PageLoad } from './$types';
 import type { UnifiedCardRow, UnifiedPrintingRow } from '$lib/types';
 import { adaptCard, adaptPrinting } from '$lib/adapter';
@@ -29,7 +30,7 @@ export const load: PageLoad = async ({ data, params }) => {
 		await sql`SELECT * FROM unified_printings WHERE card_id = ${slug}`;
 
 	if (!card.length) {
-		throw error(404, `Card not found`);
+		throw error(404, m.card_not_found());
 	}
 
 	return {

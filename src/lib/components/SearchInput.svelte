@@ -191,7 +191,7 @@
 			<div class="search-options">
 				<ToggleGroup
 					options={SEARCH_MODE_OPTIONS}
-					label="Search mode"
+					label={m.search_mode()}
 					size="sm"
 					selected={$search_mode}
 					onselect={(next) => ($search_mode = next)}
@@ -207,7 +207,7 @@
 			{#if $search_input.length > 0}
 				<p class="search-count">
 					{filtered_cards.length}
-					{filtered_cards.length === 1 ? 'card' : 'cards'}
+					{filtered_cards.length === 1 ? m.card() : m.cards()}
 				</p>
 				<div class="card-grid">
 					{#each filtered_cards as card (card.id)}

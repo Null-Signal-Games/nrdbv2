@@ -9,6 +9,7 @@
 	import FormatText from './FormatText.svelte';
 	import { localizeHref } from '$lib/paraglide/runtime';
 	import { card_types } from '$lib/i18n';
+	import { m } from '$lib/paraglide/messages.js';
 
 	let tooltip_element: HTMLElement | undefined = $state();
 	let is_over_tooltip = $state(false);
@@ -203,7 +204,7 @@
 	onmouseenter={handle_mouse_enter_tooltip}
 	onmouseleave={handle_mouse_leave_tooltip}
 	role="dialog"
-	aria-label="Card preview"
+	aria-label={m.card_preview()}
 	tabindex="-1"
 >
 	{#if $tooltip?.card}

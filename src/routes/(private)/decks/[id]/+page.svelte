@@ -7,6 +7,7 @@
 	import DeckDetails from '$lib/components/decklist/DeckDetails.svelte';
 	import DeckExportMenu from '$lib/components/decklist/DeckExportMenu.svelte';
 	import { format_date } from '$lib/utils';
+	import { m } from '$lib/paraglide/messages.js';
 
 	let { data }: { data: PageData } = $props();
 
@@ -20,7 +21,7 @@
 	{#if identity}
 		<DeckHeader {identity} name={attributes.name} compact>
 			<p class="deck__byline">
-				Updated <time datetime={attributes.updated_at}
+				{m.updated()} <time datetime={attributes.updated_at}
 					>{format_date(attributes.updated_at)}</time
 				>
 			</p>
@@ -33,12 +34,12 @@
 		<DeckDetails {identity} decklist={data.deck} cards={data.cards} sets={data.sets} />
 	{:else}
 		<h1>{attributes.name}</h1>
-		<p>The identity for this deck could not be found.</p>
+		<p>{m.the_identity_for_this_deck_could_not_be_found()}</p>
 	{/if}
 
 	{#if attributes.notes?.trim()}
-		<section class="deck__notes" aria-label="Notes">
-			<h2>Notes</h2>
+		<section class="deck__notes" aria-label={m.notes()}>
+			<h2>{m.notes()}</h2>
 			<p>{attributes.notes}</p>
 		</section>
 	{/if}

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { m } from '$lib/paraglide/messages.js';
 import { createMockCard } from '$lib/test-helpers';
 import { getCardModalStats } from './modal-stats';
 
@@ -13,7 +14,10 @@ describe('getCardModalStats', () => {
 		expect(getCardModalStats(card.attributes)).toEqual({
 			title: {
 				value: '4 / 2',
-				announcement: 'Advancement requirement: 4 and agenda points: 2',
+				announcement: m.advancement_requirement_and_agenda_points({
+					advancement_requirement: '4',
+					agenda_points: 2
+				}),
 				icon: 'agenda_points'
 			},
 			footer: []
@@ -45,8 +49,11 @@ describe('getCardModalStats', () => {
 		expect(getCardModalStats(card.attributes)).toEqual({
 			title: undefined,
 			footer: [
-				{ value: '1', announcement: 'Memory cost: 1', icon: 'mu' },
-				{ value: '2 strength', announcement: 'Strength: 2' }
+				{ value: '1', announcement: m.memory_cost_value({ cost: '1' }), icon: 'mu' },
+				{
+					value: m.strength_suffix({ strength: '2' }),
+					announcement: m.strength_value({ strength: '2' })
+				}
 			]
 		});
 	});
@@ -63,8 +70,11 @@ describe('getCardModalStats', () => {
 		expect(getCardModalStats(card.attributes)).toEqual({
 			title: undefined,
 			footer: [
-				{ value: '1', announcement: 'Memory cost: 1', icon: 'mu' },
-				{ value: '- strength', announcement: 'Strength: -' }
+				{ value: '1', announcement: m.memory_cost_value({ cost: '1' }), icon: 'mu' },
+				{
+					value: m.strength_suffix({ strength: '-' }),
+					announcement: m.strength_value({ strength: '-' })
+				}
 			]
 		});
 	});
@@ -78,7 +88,7 @@ describe('getCardModalStats', () => {
 
 		expect(getCardModalStats(card.attributes)).toEqual({
 			title: undefined,
-			footer: [{ value: '0', announcement: 'Trash cost: 0', icon: 'trash' }]
+			footer: [{ value: '0', announcement: m.trash_cost_value({ cost: '0' }), icon: 'trash' }]
 		});
 	});
 
@@ -94,7 +104,10 @@ describe('getCardModalStats', () => {
 			footer: [
 				{
 					value: '40 / 15',
-					announcement: 'Minimum deck size: 40 and influence limit: 15'
+					announcement: m.minimum_deck_size_and_influence_limit({
+						deck_size: 40,
+						influence_limit: 15
+					})
 				}
 			]
 		});

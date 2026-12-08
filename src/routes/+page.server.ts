@@ -2,6 +2,7 @@ import { NRDB_API_URL } from '$lib/constants';
 import { cache_guard } from '$lib/server/guard';
 import type { PageServerLoad } from './$types';
 import type { Card, CollectionResponse, Decklist, SingleResponse } from '$lib/types';
+import { m } from '$lib/paraglide/messages.js';
 
 export const load: PageServerLoad = async ({ cookies, fetch }) => {
 	return {
@@ -14,7 +15,7 @@ export const load: PageServerLoad = async ({ cookies, fetch }) => {
 				).then((response) => response.json() as Promise<CollectionResponse<Decklist>>);
 
 				if (!decklists_response.data || decklists_response.data.length === 0) {
-					throw new Error('No decklists found');
+					throw new Error(m.no_decklists_found());
 				}
 
 				const first_decklist = decklists_response.data[0];
@@ -29,7 +30,7 @@ export const load: PageServerLoad = async ({ cookies, fetch }) => {
 				]);
 
 				if (!identity_json.data || !cards_json.data) {
-					throw new Error('Incomplete decklist of the week data');
+					throw new Error(m.incomplete_decklist_of_the_week_data());
 				}
 
 				// await new Promise((resolve) => setTimeout(resolve, 5000));

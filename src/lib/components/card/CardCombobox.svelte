@@ -3,6 +3,7 @@
 	import { searchCards } from '$lib/search';
 	import { rankCards } from '$lib/title_match';
 	import { db_ready } from '$lib/store';
+	import { m } from '$lib/paraglide/messages.js';
 
 	interface Props {
 		value: ComboboxItem[];
@@ -12,13 +13,7 @@
 		disabled?: boolean;
 	}
 
-	let {
-		value,
-		onchange,
-		label,
-		placeholder = 'Add cards...',
-		disabled = false
-	}: Props = $props();
+	let { value, onchange, label, placeholder = m.add_cards(), disabled = false }: Props = $props();
 
 	const search: ComboboxSearch = async (query) => {
 		const { cards } = await searchCards(query);
@@ -34,6 +29,6 @@
 	{onchange}
 	{search}
 	{label}
-	placeholder={$db_ready ? placeholder : 'Loading cards...'}
+	placeholder={$db_ready ? placeholder : m.loading()}
 	disabled={disabled || !$db_ready}
 />

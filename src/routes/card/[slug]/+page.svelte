@@ -19,7 +19,7 @@
 	import FormatText from '$lib/components/FormatText.svelte';
 	import Container from '$lib/components/Container.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
-	import { next, previous } from '$lib/paraglide/messages';
+	import { m, next, previous } from '$lib/paraglide/messages';
 	import HeaderImage from '$lib/components/HeaderImage.svelte';
 
 	interface Props {
@@ -103,15 +103,14 @@
 			<div class="actions">
 				<Button href={localizeHref(`/decklists/search?cards[]=${data.card.id}`)}>
 					<Icon name="subroutine" size="sm" />
-					<!-- TODO(i18n) -->
-					Decklists with this card
+					{m.decklists_with_this_card()}
 				</Button>
 				{#if data.card.attributes.card_type_id.includes('_identity')}
 					<Button
 						href={localizeHref(createHref({ identity: data.card.id }))}
 						color="secondary"
 					>
-						Create deck with this identity
+						{m.create_deck_with_this_identity()}
 					</Button>
 				{/if}
 				<Button
@@ -120,8 +119,7 @@
 					color="secondary"
 				>
 					<Icon name="subroutine" size="sm" />
-					<!-- TODO(i18n) -->
-					View on NetrunnerDB
+					{m.view_on_netrunnerdb()}
 				</Button>
 			</div>
 		</aside>

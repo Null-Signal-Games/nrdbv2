@@ -3,6 +3,7 @@ import { error } from '@sveltejs/kit';
 import type { PageLoad } from './$types';
 import type { CardCycleRow } from '$lib/types';
 import { adaptCardCycle } from '$lib/adapter';
+import { m } from '$lib/paraglide/messages.js';
 
 export const ssr = false;
 
@@ -26,7 +27,7 @@ export const load: PageLoad = async ({ data }) => {
 	`;
 
 	if (!cycles.length) {
-		throw error(404, `Cycles not found`);
+		throw error(404, m.cycles_not_found());
 	}
 
 	return {

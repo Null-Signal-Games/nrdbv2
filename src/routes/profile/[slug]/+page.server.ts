@@ -3,6 +3,7 @@ import type { PageServerLoad } from './$types';
 import { error } from '@sveltejs/kit';
 import type { CollectionResponse, Decklist, FactionIds, Review } from '$lib/types';
 import type { Actions } from './$types';
+import { m } from '$lib/paraglide/messages.js';
 
 export const load: PageServerLoad = async ({ params, fetch }) => {
 	const username = params.slug;
@@ -27,7 +28,7 @@ export const load: PageServerLoad = async ({ params, fetch }) => {
 
 	const apiUser = userResponse.data[0];
 	if (!apiUser) {
-		throw error(404, 'User not found');
+		throw error(404, m.user_not_found());
 	}
 
 	const user = {

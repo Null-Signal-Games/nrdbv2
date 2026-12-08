@@ -5,6 +5,7 @@
 	import { FACTIONS, NRDB_API_URL } from '$lib/constants';
 	import { faction_name } from '$lib/i18n';
 	import type { Decklist } from '$lib/types';
+	import { m } from '$lib/paraglide/messages.js';
 
 	let search_results = $state<Decklist[]>([]);
 	let is_searching = $state<boolean>(false);
@@ -13,8 +14,8 @@
 	let included_cards = $state<ComboboxItem[]>([]);
 	let excluded_cards = $state<ComboboxItem[]>([]);
 
-	const included_cards_label = 'Contains cards';
-	const excluded_cards_label = 'Excludes cards';
+	const included_cards_label = m.contains_cards();
+	const excluded_cards_label = m.excludes_cards();
 
 	const search = async (event: Event) => {
 		event.preventDefault();
@@ -49,13 +50,13 @@
 
 		try {
 			const response = await fetch(`${NRDB_API_URL}/decklists?` + parameters.toString());
-			if (!response.ok) throw new Error(`NetrunnerDB returned ${response.status}.`);
+			if (!response.ok) throw new Error(m.netrunnerdb_returned({ status: response.status }));
 
 			const json = await response.json();
 			search_results = json.data;
 		} catch (error) {
 			search_results = [];
-			search_error = error instanceof Error ? error.message : 'Search failed.';
+			search_error = error instanceof Error ? error.message : m.search_failed();
 		} finally {
 			is_searching = false;
 			has_searched = true;
@@ -65,9 +66,9 @@
 
 <form class="fields" onsubmit={search}>
 	<div class="field">
-		<label for="faction">Faction</label>
+		<label for="faction">{m.faction()}</label>
 		<select name="faction" id="faction">
-			<option value="">Ignore</option>
+			<option value="">{m.ignore()}</option>
 			{#each FACTIONS as faction_id (faction_id)}
 				<option value={faction_id}>{faction_name(faction_id)}</option>
 			{/each}
@@ -75,13 +76,13 @@
 	</div>
 
 	<div class="field">
-		<label for="author">Author name</label>
-		<input type="text" name="author" id="author" placeholder="Enter author name" />
+		<label for="author">{m.author_name()}</label>
+		<input type="text" name="author" id="author" placeholder={m.enter_author_name()} />
 	</div>
 
 	<div class="field">
-		<label for="title">Decklist name</label>
-		<input type="text" name="title" id="title" placeholder="Enter decklist name" />
+		<label for="title">{m.decklist_name()}</label>
+		<input type="text" name="title" id="title" placeholder={m.enter_decklist_name()} />
 	</div>
 
 	<div class="field field--cards">
@@ -102,19 +103,19 @@
 		/>
 	</div>
 
-	<button type="submit" disabled={is_searching}>Search</button>
+	<button type="submit" disabled={is_searching}>{m.search()}</button>
 </form>
 
-<h2>Search Results</h2>
+<h2>{m.search_results()}</h2>
 <section class="search-results">
 	{#if search_error}
 		<p role="alert">{search_error}</p>
 	{:else if is_searching}
-		<div>Searching...</div>
+		<div>{m.searching()}</div>
 	{:else if search_results.length > 0}
 		<DecklistTiles tiles={search_results.map((decklist) => ({ decklist }))} />
 	{:else if has_searched}
-		<div class="no-results">No decklists found matching your criteria.</div>
+		<div class="no-results">{m.no_decklists_found_matching_your_criteria()}</div>
 	{/if}
 </section>
 

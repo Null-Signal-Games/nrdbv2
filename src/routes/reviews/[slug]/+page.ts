@@ -3,6 +3,7 @@ import { sql } from '$lib/sqlite';
 import type { UnifiedCardRow } from '$lib/types';
 import { error } from '@sveltejs/kit';
 import type { PageLoad } from './$types';
+import { m } from '$lib/paraglide/messages.js';
 
 export const ssr = false;
 
@@ -12,7 +13,7 @@ export const load: PageLoad = async ({ data, params }) => {
 	const card = data.card ?? (cards[0] ? adaptCard(cards[0]) : undefined);
 
 	if (!card) {
-		throw error(404, 'Card not found');
+		throw error(404, m.card_not_found());
 	}
 
 	return {

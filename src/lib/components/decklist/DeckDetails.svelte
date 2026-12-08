@@ -11,6 +11,7 @@
 	import Grid from './Grid.svelte';
 	import DeckStats from './DeckStats.svelte';
 	import { computeDeckStats } from './deck_stats';
+	import { m } from '$lib/paraglide/messages.js';
 
 	interface Props {
 		identity: TCard;
@@ -52,12 +53,12 @@
 	);
 
 	const tabs = [
-		{ value: 'classic', label: 'Classic layout' },
-		{ value: 'visual', label: 'Visual layout' },
-		{ value: 'table', label: 'Table layout' },
-		{ value: 'legality', label: 'Legality' },
-		{ value: 'rotation', label: 'Rotation' },
-		{ value: 'packs', label: 'Packs' }
+		{ value: 'classic', label: m.classic_layout() },
+		{ value: 'visual', label: m.visual_layout() },
+		{ value: 'table', label: m.table_layout() },
+		{ value: 'legality', label: m.legality() },
+		{ value: 'rotation', label: m.rotation() },
+		{ value: 'packs', label: m.packs() }
 	] as const;
 
 	type TabId = (typeof tabs)[number]['value'];
@@ -72,7 +73,7 @@
 
 	<ToggleGroup
 		options={[...tabs]}
-		label="Decklist views"
+		label={m.decklist_views()}
 		as_tabs
 		id_prefix="decklist-view"
 		selected={active_tab}
@@ -130,7 +131,7 @@
 		tabindex="0"
 		hidden={active_tab !== 'legality'}
 	>
-		<h2>Legality</h2>
+		<h2>{m.legality()}</h2>
 		<!-- TODO: get decklists legality(s) -->
 	</div>
 
@@ -142,7 +143,7 @@
 		tabindex="0"
 		hidden={active_tab !== 'rotation'}
 	>
-		<h2>Rotation</h2>
+		<h2>{m.rotation()}</h2>
 		<!-- TODO: get decklists rotation(s) -->
 	</div>
 
@@ -154,14 +155,14 @@
 		tabindex="0"
 		hidden={active_tab !== 'packs'}
 	>
-		<h2>Packs</h2>
+		<h2>{m.packs()}</h2>
 		{#if cards_by_pack.length > 0}
 			<div class="packs">
 				{#each cards_by_pack as pack (pack.set.id)}
 					<article class="pack">
 						<a class="pack__heading" href={localizeHref(`/sets/${pack.set.id}`)}>
 							<h3>{pack.set.attributes.name}</h3>
-							<p>{pack.total} cards</p>
+							<p>{pack.total} {m.cards_lower()}</p>
 						</a>
 
 						<div class="pack__cards">
@@ -178,7 +179,7 @@
 				{/each}
 			</div>
 		{:else}
-			<p>No packs found</p>
+			<p>{m.no_packs_found()}</p>
 		{/if}
 	</div>
 </div>
