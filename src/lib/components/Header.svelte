@@ -49,10 +49,12 @@
 	}
 
 	.content {
-		display: flex;
-		align-items: center;
-		justify-items: center;
-		flex-direction: row;
-		gap: var(--space-4);
+		display: grid;
+		gap: var(--space-1);
+	}
+
+	.content p {
+		margin: unset;
+		color: var(--text-muted);
 	}
 </style>
