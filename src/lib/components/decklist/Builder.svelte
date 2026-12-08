@@ -292,7 +292,9 @@
 		{#if active_tab === 'build'}
 			<div class="builder__search-controls">
 				<form class="builder__search-form" onsubmit={on_search_submit}>
-					<label class="builder__visually-hidden" for="deck-search">{m.find_cards()}</label>
+					<label class="builder__visually-hidden" for="deck-search"
+						>{m.find_cards()}</label
+					>
 					<GhostText
 						id="deck-search"
 						type="search"
