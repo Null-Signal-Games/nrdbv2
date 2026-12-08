@@ -10,7 +10,7 @@
 	let { value, defer = true }: Props = $props();
 </script>
 
-<span class={['quantity', defer ? 'hidden' : '']} aria-label={m.quantity({ quantity: value })}>
+<span class={['quantity', defer ? 'hidden' : '']} aria-label={m.quantity_value({ quantity: value })}>
 	&times;{value}
 </span>
 
