@@ -4,14 +4,14 @@
 	interface Props {
 		value: number;
 		// Optionally defer to `prefers-contrast: more` for displaying this quantity component
-		defer?: boolean;
+		visibility?: 'always' | 'high-contrast';
 	}
 
-	let { value, defer = true }: Props = $props();
+	let { value, visibility = 'high-contrast' }: Props = $props();
 </script>
 
 <span
-	class={['quantity', defer ? 'hidden' : '']}
+	class={['quantity', visibility === 'high-contrast' ? 'hidden' : '']}
 	aria-label={m.quantity_value({ quantity: value })}
 >
 	&times;{value}
@@ -32,7 +32,7 @@
 		background: color-mix(in oklab, var(--foreground) 85%, transparent);
 		font-size: var(--font-size-sm);
 		font-weight: var(--font-weight-medium);
-		z-index: 3;
+		z-index: 7;
 		transition: opacity var(--transition);
 
 		&.hidden {
