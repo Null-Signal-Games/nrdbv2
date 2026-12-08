@@ -9,15 +9,15 @@ interface ActiveCardPoolRow {
 }
 
 export const loadBuilderCatalog = async (identity_id: string | null) => {
-	const factions: FactionRow[] = await sql`SELECT * FROM factions`;
-	const identities: UnifiedCardRow[] =
-		await sql`SELECT * FROM unified_cards WHERE card_type_id IN ('corp_identity', 'runner_identity')`;
-
-	const activeCardPoolRows: ActiveCardPoolRow[] = await sql`
-		SELECT f.id AS format_id, s.card_pool_id
-		FROM formats f
-		JOIN snapshots s ON s.id = f.active_snapshot_id
-	`;
+	const [factions, identities, activeCardPoolRows] = await Promise.all([
+		sql<FactionRow>`SELECT * FROM factions`,
+		sql<UnifiedCardRow>`SELECT * FROM unified_cards WHERE card_type_id IN ('corp_identity', 'runner_identity')`,
+		sql<ActiveCardPoolRow>`
+			SELECT f.id AS format_id, s.card_pool_id
+			FROM formats f
+			JOIN snapshots s ON s.id = f.active_snapshot_id
+		`
+	]);
 
 	const active_card_pool_ids: ActiveCardPoolIds = {};
 	for (const row of activeCardPoolRows) {
@@ -28,8 +28,8 @@ export const loadBuilderCatalog = async (identity_id: string | null) => {
 
 	const identity = identity_id ? identities.find((row) => row.id === identity_id) : undefined;
 
-	const sideCards: UnifiedCardRow[] = identity
-		? await sql`SELECT * FROM unified_cards WHERE side_id = ${identity.side_id}`
+	const sideCards = identity
+		? await sql<UnifiedCardRow>`SELECT * FROM unified_cards WHERE side_id = ${identity.side_id}`
 		: [];
 
 	return {

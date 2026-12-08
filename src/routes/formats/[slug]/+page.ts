@@ -7,7 +7,14 @@ import { adaptFormat } from '$lib/adapter';
 export const ssr = false;
 
 export const load: PageLoad = async ({ data, params }) => {
-	const format: FormatRow[] = await sql`
+	if (data.format) {
+		return {
+			...data,
+			format: data.format
+		};
+	}
+
+	const format = await sql<FormatRow>`
 		SELECT
 			f.*,
 			(
@@ -37,7 +44,7 @@ export const load: PageLoad = async ({ data, params }) => {
 	}
 
 	return {
-		format: adaptFormat(format[0]),
-		...data
+		...data,
+		format: adaptFormat(format[0])
 	};
 };

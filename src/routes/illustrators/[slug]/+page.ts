@@ -7,15 +7,22 @@ import { adaptPrinting } from '$lib/adapter';
 export const ssr = false;
 
 export const load: PageLoad = async ({ data, params }) => {
-	const printings: UnifiedPrintingRow[] =
-		await sql`SELECT * FROM unified_printings WHERE illustrator_ids LIKE '%' || '"' || ${params.slug} || '"' || '%'`;
+	if (data.printings) {
+		return {
+			...data,
+			printings: data.printings
+		};
+	}
+
+	const printings =
+		await sql<UnifiedPrintingRow>`SELECT * FROM unified_printings WHERE illustrator_ids LIKE '%' || '"' || ${params.slug} || '"' || '%'`;
 
 	if (!printings.length) {
 		throw error(404, `Illustrator not found`);
 	}
 
 	return {
-		printings: printings.map(adaptPrinting),
-		...data
+		...data,
+		printings: printings.map(adaptPrinting)
 	};
 };

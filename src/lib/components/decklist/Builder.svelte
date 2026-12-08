@@ -25,6 +25,7 @@
 	import DeckStats from './DeckStats.svelte';
 	import { isIdentity, setCardSlot, type CardSlots } from './card_slots';
 	import { computeDeckStats } from './deck_stats';
+	import { BUILDER_TABS, type BuilderTab } from './decklist_tabs';
 
 	interface Props {
 		identity: TCard;
@@ -34,6 +35,7 @@
 		on_select_format: (format: DeckFormat) => void;
 		on_select_identity: (identity: TCard['id']) => void;
 		deck?: CardSlots;
+		active_tab?: BuilderTab;
 	}
 
 	let {
@@ -43,15 +45,16 @@
 		format,
 		on_select_format,
 		on_select_identity,
-		deck = $bindable({})
+		deck = $bindable({}),
+		active_tab = $bindable(BUILDER_TABS[0].value)
 	}: Props = $props();
 
 	let search_input = $state('');
-	let active_tab = $state<'Build' | 'Notes' | 'Check' | 'History' | 'Collection' | 'Settings'>(
-		'Build'
-	);
 	let notes_tags = $state('');
 	let notes_body = $state('');
+	const active_tab_label = $derived(
+		BUILDER_TABS.find(({ value }) => value === active_tab)?.label ?? BUILDER_TABS[0].label
+	);
 
 	let side = $derived<SidesIds>(identity.attributes.side_id);
 
@@ -264,21 +267,19 @@
 
 	<div class="builder__search">
 		<div class="builder__tabs" role="tablist" aria-label="Decklist tabs">
-			{#each ['Build', 'Notes', 'Check', 'History', 'Collection', 'Settings'] as tab (tab)}
+			{#each BUILDER_TABS as { value, label } (value)}
 				<Button
 					role="tab"
-					color={active_tab === tab ? 'primary' : 'ghost'}
-					aria-selected={active_tab === tab}
-					onclick={() =>
-						(active_tab = tab as
-							'Build' | 'Notes' | 'Check' | 'History' | 'Collection' | 'Settings')}
+					color={active_tab === value ? 'primary' : 'ghost'}
+					aria-selected={active_tab === value}
+					onclick={() => (active_tab = value)}
 				>
-					{tab}
+					{label}
 				</Button>
 			{/each}
 		</div>
 
-		{#if active_tab === 'Build'}
+		{#if active_tab === 'build'}
 			<div class="builder__search-controls">
 				<form class="builder__search-form" onsubmit={on_search_submit}>
 					<label class="builder__visually-hidden" for="deck-search">Find cards</label>
@@ -310,7 +311,7 @@
 			{#if search_results.length === 0}
 				<p class="builder__empty">No cards found</p>
 			{/if}
-		{:else if active_tab === 'Notes'}
+		{:else if active_tab === 'notes'}
 			<div class="builder__notes">
 				<label>
 					<span>Tags</span>
@@ -326,7 +327,7 @@
 				<div class="builder__notes-preview">Markdown preview here</div>
 			</div>
 		{:else}
-			<p>{active_tab}</p>
+			<p>{active_tab_label}</p>
 		{/if}
 	</div>
 </div>
