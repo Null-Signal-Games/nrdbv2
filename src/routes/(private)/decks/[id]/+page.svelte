@@ -21,9 +21,8 @@
 	{#if identity}
 		<DeckHeader {identity} name={attributes.name} compact>
 			<p class="deck__byline">
-				{m.updated()} <time datetime={attributes.updated_at}
-					>{format_date(attributes.updated_at)}</time
-				>
+				{m.updated()}
+				<time datetime={attributes.updated_at}>{format_date(attributes.updated_at)}</time>
 			</p>
 
 			{#snippet actions()}
