@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { CardTypeIds } from '$lib/types';
 	import RezCost from './RezCost.svelte';
+	import { m } from '$lib/paraglide/messages.js';
 
 	interface Props {
 		cost: string | number;
@@ -20,7 +21,7 @@
 	{/if}
 	<span class="card-cost__value">{cost}</span>
 </span>
-<span class="visually-hidden">Cost: {cost}</span>
+<span class="visually-hidden">{m.cost_value({ cost })}</span>
 
 <style>
 	.card-cost {

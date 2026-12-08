@@ -13,6 +13,7 @@
 	import { ensure_db_ready } from '$lib/sqlite';
 	import { prepareSearch } from '$lib/search/vocabulary_loader';
 	import { NRDB_CACHE_COOKIE } from '$lib/constants';
+	import { m } from '$lib/paraglide/messages.js';
 
 	interface Props {
 		children?: Snippet;
@@ -69,7 +70,7 @@
 	<Debug />
 {/if}
 
-<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link" href="#main">{m.skip_to_content()}</a>
 
 <Navigation />
 

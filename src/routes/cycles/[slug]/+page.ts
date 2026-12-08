@@ -1,5 +1,6 @@
 import { sql } from '$lib/sqlite';
 import { error } from '@sveltejs/kit';
+import { m } from '$lib/paraglide/messages.js';
 import type { PageLoad } from './$types';
 import type { UnifiedCardRow, CardCycleRow } from '$lib/types';
 import { adaptCard, adaptCardCycle } from '$lib/adapter';
@@ -38,7 +39,7 @@ export const load: PageLoad = async ({ data, params }) => {
 	]);
 
 	if (!cycle.length) {
-		throw error(404, `Cycle not found`);
+		throw error(404, m.cycle_not_found());
 	}
 
 	return {

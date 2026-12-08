@@ -4,6 +4,7 @@
 	import Container from '$lib/components/Container.svelte';
 	import CardImage from '$lib/components/card/CardImage.svelte';
 	import CardMeta from '$lib/components/card/Meta.svelte';
+	import { m } from '$lib/paraglide/messages.js';
 
 	interface Props {
 		data: PageServerData & PageData;
@@ -12,7 +13,7 @@
 	let { data }: Props = $props();
 </script>
 
-<Header title={`Illustrator: ${data.illustrator.attributes.name}`} />
+<Header title={`${m.illustrator()}: ${data.illustrator.attributes.name}`} />
 
 <Container>
 	<ul>

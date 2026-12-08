@@ -6,21 +6,22 @@
 	import Tiles from '$lib/components/decklist/Tiles.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import { localizeHref } from '$lib/paraglide/runtime';
+	import { m } from '$lib/paraglide/messages.js';
 
 	let { data }: { data: PageData } = $props();
 </script>
 
-<Meta title="My decks" />
+<Meta title={m.my_decks()} />
 
-<Header title="My decks">
+<Header title={m.my_decks()}>
 	{#snippet actions()}
-		<Button href={localizeHref('/decklist/create')}>Build a deck</Button>
+		<Button href={localizeHref('/decklist/create')}>{m.build_a_deck()}</Button>
 	{/snippet}
 </Header>
 
 <Container>
 	{#if data.tiles.length === 0}
-		<p class="empty">You have no decks yet.</p>
+		<p class="empty">{m.you_have_no_decks_yet()}</p>
 	{:else}
 		<Tiles tiles={data.tiles} />
 	{/if}

@@ -14,6 +14,7 @@
 	import Grid from './Grid.svelte';
 	import DeckStats from './DeckStats.svelte';
 	import { computeDeckStats } from './deck_stats';
+	import { m } from '$lib/paraglide/messages.js';
 	import { DECK_DETAILS_TABS, type DeckDetailsTabId } from './decklist_tabs';
 
 	const default_tab = DECK_DETAILS_TABS[0].value;
@@ -79,6 +80,21 @@
 			})
 			.filter((pack) => pack.cards.length > 0)
 	);
+
+	const tab_labels: Record<DeckDetailsTabId, string> = {
+		classic: m.classic_layout(),
+		visual: m.visual_layout(),
+		table: m.table_layout(),
+		legality: m.legality(),
+		rotation: m.rotation(),
+		packs: m.packs()
+	};
+
+	// labels are resolved per render, not at module scope, so SSR honours the request locale
+	const tabs = DECK_DETAILS_TABS.map((tab) => ({
+		value: tab.value,
+		label: tab_labels[tab.value]
+	}));
 </script>
 
 <div class="wrapper">
@@ -87,8 +103,8 @@
 	</div>
 
 	<ToggleGroup
-		options={[...DECK_DETAILS_TABS]}
-		label="Decklist views"
+		options={tabs}
+		label={m.decklist_views()}
 		as_tabs
 		id_prefix="decklist-view"
 		selected={active_tab}
@@ -146,7 +162,7 @@
 		tabindex="0"
 		hidden={active_tab !== 'legality'}
 	>
-		<h2>Legality</h2>
+		<h2>{m.legality()}</h2>
 		<!-- TODO: get decklists legality(s) -->
 	</div>
 
@@ -158,7 +174,7 @@
 		tabindex="0"
 		hidden={active_tab !== 'rotation'}
 	>
-		<h2>Rotation</h2>
+		<h2>{m.rotation()}</h2>
 		<!-- TODO: get decklists rotation(s) -->
 	</div>
 
@@ -170,14 +186,14 @@
 		tabindex="0"
 		hidden={active_tab !== 'packs'}
 	>
-		<h2>Packs</h2>
+		<h2>{m.packs()}</h2>
 		{#if cards_by_pack.length > 0}
 			<div class="packs">
 				{#each cards_by_pack as pack (pack.set.id)}
 					<article class="pack">
 						<a class="pack__heading" href={localizeHref(`/sets/${pack.set.id}`)}>
 							<h3>{pack.set.attributes.name}</h3>
-							<p>{pack.total} cards</p>
+							<p>{pack.total} {m.cards()}</p>
 						</a>
 
 						<div class="pack__cards">
@@ -194,7 +210,7 @@
 				{/each}
 			</div>
 		{:else}
-			<p>No packs found</p>
+			<p>{m.no_packs_found()}</p>
 		{/if}
 	</div>
 </div>

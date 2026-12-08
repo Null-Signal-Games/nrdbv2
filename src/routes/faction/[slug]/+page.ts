@@ -3,6 +3,7 @@ import { error } from '@sveltejs/kit';
 import type { PageLoad } from './$types';
 import type { FactionRow, UnifiedCardRow } from '$lib/types';
 import { adaptCard, adaptFaction } from '$lib/adapter';
+import { m } from '$lib/paraglide/messages.js';
 
 export const ssr = false;
 
@@ -25,7 +26,7 @@ export const load: PageLoad = async ({ data, params }) => {
 	]);
 
 	if (!faction.length) {
-		throw error(404, `Faction not found`);
+		throw error(404, m.faction_not_found());
 	}
 
 	return {

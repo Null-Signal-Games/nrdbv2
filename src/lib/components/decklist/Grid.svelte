@@ -6,6 +6,7 @@
 	import GridStack from './GridStack.svelte';
 	import { buildDeckGridModel } from './grid';
 	import type { CardSlots } from './card_slots';
+	import { m } from '$lib/paraglide/messages.js';
 
 	interface Props {
 		readonly groups: readonly CardGroup[];
@@ -18,7 +19,7 @@
 	const model = $derived(buildDeckGridModel({ groups, cardSlots }));
 
 	const accessibleName = (card: Card, copies: number): string =>
-		`${card.attributes.title}, ${copies} ${copies === 1 ? 'copy' : 'copies'}`;
+		`${card.attributes.title}, ${copies} ${copies === 1 ? m.copy() : m.copies()}`;
 </script>
 
 <div class="deck-grid">

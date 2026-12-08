@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { Printing } from '$lib/types';
 	import { getHighResImage } from '$lib/images';
+	import { m } from '$lib/paraglide/messages.js';
 
 	interface Props {
 		printings: Printing[];
@@ -14,7 +15,7 @@
 </script>
 
 <fieldset class="printing-selector">
-	<legend>{printings.length} printings</legend>
+	<legend>{printings.length} {m.printings()}</legend>
 	{#each printings as printing (printing.id)}
 		{@const label = `${printing.attributes.card_set_name} #${printing.attributes.position}`}
 		<label class="printing" title={label}>

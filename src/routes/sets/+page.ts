@@ -3,6 +3,7 @@ import { error } from '@sveltejs/kit';
 import type { PageLoad } from './$types';
 import type { CardSetRow, CardCycleRow } from '$lib/types';
 import { adaptCardCycle, adaptCardSet } from '$lib/adapter';
+import { m } from '$lib/paraglide/messages.js';
 
 export const ssr = false;
 
@@ -48,7 +49,7 @@ export const load: PageLoad = async ({ data }) => {
 	]);
 
 	if (!sets.length) {
-		throw error(404, `Sets not found`);
+		throw error(404, m.sets_not_found());
 	}
 
 	return {

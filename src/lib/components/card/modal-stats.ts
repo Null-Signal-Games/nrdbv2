@@ -1,3 +1,4 @@
+import { m } from '$lib/paraglide/messages.js';
 import type { Card, Printing } from '$lib/types';
 
 export type CardModalAttributes = Card['attributes'] | Printing['attributes'];
@@ -25,19 +26,26 @@ export const getCardModalStats = (attributes: CardModalAttributes): CardModalSta
 	) {
 		title = {
 			value: `${attributes.advancement_requirement} / ${attributes.agenda_points}`,
-			announcement: `Advancement requirement: ${attributes.advancement_requirement} and agenda points: ${attributes.agenda_points}`,
+			// TODO(i18n): review this, as it might be too long, but given the `and`, was unsure
+			announcement: m.advancement_requirement_and_agenda_points({
+				advancement_requirement: attributes.advancement_requirement,
+				agenda_points: attributes.agenda_points
+			}),
 			icon: 'agenda_points'
 		};
 	}
 
 	if (type === 'program' && attributes.memory_cost != null) {
 		const value = String(attributes.memory_cost);
-		footer.push({ value, announcement: `Memory cost: ${value}`, icon: 'mu' });
+		footer.push({ value, announcement: m.memory_cost_value({ cost: value }), icon: 'mu' });
 	}
 
 	if (type === 'program' || attributes.strength != null) {
 		const value = String(attributes.strength ?? '-');
-		footer.push({ value: `${value} strength`, announcement: `Strength: ${value}` });
+		footer.push({
+			value: m.strength_suffix({ strength: value }),
+			announcement: m.strength_value({ strength: value })
+		});
 	}
 
 	if (
@@ -47,13 +55,16 @@ export const getCardModalStats = (attributes: CardModalAttributes): CardModalSta
 	) {
 		footer.push({
 			value: `${attributes.minimum_deck_size} / ${attributes.influence_limit}`,
-			announcement: `Minimum deck size: ${attributes.minimum_deck_size} and influence limit: ${attributes.influence_limit}`
+			announcement: m.minimum_deck_size_and_influence_limit({
+				deck_size: attributes.minimum_deck_size,
+				influence_limit: attributes.influence_limit
+			})
 		});
 	}
 
 	if (attributes.trash_cost != null) {
 		const value = String(attributes.trash_cost);
-		footer.push({ value, announcement: `Trash cost: ${value}`, icon: 'trash' });
+		footer.push({ value, announcement: m.trash_cost_value({ cost: value }), icon: 'trash' });
 	}
 
 	return { title, footer };
