@@ -5,6 +5,9 @@ import { availableLocales, buildLocalePath } from './helpers/i18n';
 test.describe('Locale selector', () => {
 	test.beforeEach(async ({ page }) => {
 		await page.goto('/sets');
+
+		// sets page is client-rendered (ssr=false), so the layout, add timeout to allow for hydration
+		await expect(localeSelect(page)).toBeAttached({ timeout: 10_000 });
 	});
 
 	test('Locale selector is visible', async ({ page }) => {
