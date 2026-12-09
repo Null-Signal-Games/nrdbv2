@@ -6,9 +6,9 @@ export const themeSelect = (page: Page) => page.locator('select:has(option[value
 export const searchInput = (page: Page) => page.locator('input[placeholder="Search"]');
 export const searchDropdown = (page: Page) => page.locator('.search-dropdown');
 export const interpretedSearchToggle = (page: Page) =>
-	searchDropdown(page).getByRole('button', { name: 'Interpreted' });
+	searchDropdown(page).getByRole('radio', { name: 'Interpreted' });
 export const literalSearchToggle = (page: Page) =>
-	searchDropdown(page).getByRole('button', { name: 'Literal' });
+	searchDropdown(page).getByRole('radio', { name: 'Literal' });
 // TODO: abstract this so we're not directly checking OPFS
 export const waitForSearchDatabase = (page: Page) =>
 	page.waitForFunction(

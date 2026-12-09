@@ -66,20 +66,26 @@
 		props.ontoggle(next, value);
 	};
 
-	// Arrow key navigation for `as_tabs` mode
-	const on_tab_keydown = (event: KeyboardEvent) => {
-		if (!as_tabs) return;
+	const roving = $derived(as_tabs || !props.multiple);
 
+	const tab_stop = $derived(
+		options.find(({ value }) => is_on(value))?.value ?? options[0]?.value
+	);
+
+	const on_keydown = (event: KeyboardEvent, value: T) => {
 		const values = options.map((entry) => entry.value);
-		const current = props.multiple ? (props.selection[0] ?? null) : props.selected;
-		const index = current === null ? -1 : values.indexOf(current);
+		const index = values.indexOf(value);
+
+		if (as_tabs && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) return;
 
 		let next: number;
 		switch (event.key) {
 			case 'ArrowRight':
+			case 'ArrowDown':
 				next = (index + 1) % values.length;
 				break;
 			case 'ArrowLeft':
+			case 'ArrowUp':
 				next = (index - 1 + values.length) % values.length;
 				break;
 			default:
@@ -87,14 +93,14 @@
 		}
 
 		event.preventDefault();
-		activate(values[next]);
-		group_element?.querySelectorAll<HTMLButtonElement>('[role="tab"]')[next]?.focus();
+		if (as_tabs) activate(values[next]);
+		group_element?.querySelectorAll<HTMLButtonElement>('.toggle')[next]?.focus();
 	};
 </script>
 
 <div
 	class="toggle-group"
-	role={as_tabs ? 'tablist' : 'group'}
+	role={as_tabs ? 'tablist' : props.multiple ? 'group' : 'radiogroup'}
 	aria-label={label}
 	bind:this={group_element}
 >
@@ -107,16 +113,17 @@
 			class:toggle--plain={variant === 'plain'}
 			class:toggle--icon={icon_only}
 			style={color ? `--color: ${color}` : undefined}
-			role={as_tabs ? 'tab' : undefined}
+			role={as_tabs ? 'tab' : props.multiple ? undefined : 'radio'}
 			id={as_tabs && id_prefix ? `${id_prefix}-tab-${value}` : undefined}
-			aria-pressed={as_tabs ? undefined : is_on(value)}
+			aria-pressed={roving ? undefined : is_on(value)}
+			aria-checked={roving && !as_tabs ? is_on(value) : undefined}
 			aria-selected={as_tabs ? is_on(value) : undefined}
 			aria-controls={as_tabs && id_prefix ? `${id_prefix}-panel-${value}` : undefined}
-			tabindex={as_tabs ? (is_on(value) ? 0 : -1) : undefined}
+			tabindex={roving ? (value === tab_stop ? 0 : -1) : undefined}
 			title={icon_only ? label : undefined}
 			aria-label={icon_only ? label : undefined}
 			onclick={() => activate(value)}
-			onkeydown={as_tabs ? on_tab_keydown : undefined}
+			onkeydown={roving ? (event) => on_keydown(event, value) : undefined}
 			data-id={`toggle-${value}`}
 		>
 			{#if option}
