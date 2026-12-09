@@ -13,6 +13,7 @@
 		options: ToggleOption<T>[];
 		label: string;
 		size?: 'sm' | 'md';
+		variant?: 'outline' | 'plain';
 		icon_only?: boolean;
 		option?: Snippet<[ToggleOption<T>]>;
 		/** Render as an accessible tablist, instead of toggle buttons */
@@ -40,6 +41,7 @@
 		options,
 		label,
 		size = 'md',
+		variant = 'outline',
 		icon_only = false,
 		option,
 		as_tabs = false,
@@ -102,6 +104,7 @@
 			class="toggle"
 			class:toggle--on={is_on(value)}
 			class:toggle--sm={size === 'sm'}
+			class:toggle--plain={variant === 'plain'}
 			class:toggle--icon={icon_only}
 			style={color ? `--color: ${color}` : undefined}
 			role={as_tabs ? 'tab' : undefined}
@@ -173,6 +176,24 @@
 		&.toggle--icon {
 			padding: 0.375rem 0.5rem;
 			color: var(--color, var(--text-muted));
+		}
+
+		&.toggle--plain {
+			min-width: 1.75rem;
+			min-height: 1.625rem;
+			padding: 0 0.25rem;
+			border: 0;
+
+			&:hover {
+				color: var(--text);
+				background: var(--field);
+			}
+
+			&.toggle--on {
+				color: var(--foreground);
+				background: var(--text);
+				font-weight: var(--font-weight-bold);
+			}
 		}
 	}
 
