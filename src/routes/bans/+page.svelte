@@ -1,234 +1,222 @@
 <script lang="ts">
-	import Header from '$lib/components/Header.svelte';
+	import { SvelteSet } from 'svelte/reactivity';
+	import { afterNavigate, replaceState } from '$app/navigation';
+	import { page } from '$app/state';
+	import Badge from '$lib/components/Badge.svelte';
 	import Container from '$lib/components/Container.svelte';
+	import Ghost from '$lib/components/Ghost.svelte';
+	import Header from '$lib/components/Header.svelte';
 	import Meta from '$lib/components/Meta.svelte';
-	import { localizeHref } from '$lib/paraglide/runtime';
-	import type { Printing } from '$lib/types';
-	import type { ProcessedFormat, ProcessedRestriction, BanCardGroup } from './+page.server';
-	import { m } from '$lib/paraglide/messages.js';
+	import RestrictionContent from '$lib/components/restrictions/Content.svelte';
+	import Accordion from '$lib/components/ui/Accordion.svelte';
+	import Button from '$lib/components/ui/Button.svelte';
+	import ToggleGroup, { type ToggleOption } from '$lib/components/ui/ToggleGroup.svelte';
+	import { m } from '$lib/paraglide/messages';
+	import { getLocale, localizeHref } from '$lib/paraglide/runtime';
+	import { normalizeQueryParams, readQueryParams, setQueryParams } from '$lib/query_params';
+	import { get_listed_cards, restriction_heading, type CardView } from '$lib/restrictions';
+	import type { PageProps } from './$types';
 
-	interface Props {
-		data: { formats: ProcessedFormat[] | null };
-	}
+	type RestrictionFormat = 'all' | 'startup' | 'standard' | 'eternal';
 
-	let { data }: Props = $props();
+	const format_options: ToggleOption<RestrictionFormat>[] = [
+		{ value: 'all', label: 'All' },
+		{ value: 'startup', label: m.startup() },
+		{ value: 'standard', label: m.standard() },
+		{ value: 'eternal', label: m.eternal() }
+	];
+	const DEFAULT_FORMAT: RestrictionFormat = 'standard';
+	const VIEW_OPTIONS: ToggleOption<CardView>[] = [
+		{ value: 'list', label: 'List' },
+		{ value: 'grid', label: 'Grid' }
+	];
+	const DEFAULT_VIEW = VIEW_OPTIONS[0].value;
+	const month_format = new Intl.DateTimeFormat(getLocale(), {
+		month: 'long',
+		year: 'numeric',
+		timeZone: 'UTC'
+	});
 
-	let formats = $derived(data.formats ?? []);
+	let { data }: PageProps = $props();
+	let selected_format = $state<RestrictionFormat>(DEFAULT_FORMAT);
+	let view = $state<CardView>(
+		readQueryParams(page.url.searchParams, VIEW_OPTIONS, 'view') ?? DEFAULT_VIEW
+	);
+	const expanded = new SvelteSet<string>();
 
-	function format_date(date_start: string): string {
-		return new Date(date_start).toLocaleDateString(undefined, {
-			year: 'numeric',
-			month: 'long',
-			day: 'numeric'
-		});
-	}
+	const select_view = (next: CardView) => {
+		const url = new URL(location.href);
+		setQueryParams(url.searchParams, next, DEFAULT_VIEW, 'view');
+		if (url.href !== location.href) replaceState(url, page.state);
+		view = next;
+	};
 
-	function card_href(card: Printing): string {
-		return localizeHref(`/card/${card.attributes.card_id}`);
+	afterNavigate(async ({ complete }) => {
+		await complete;
+		const url = new URL(location.href);
+		view = readQueryParams(url.searchParams, VIEW_OPTIONS, 'view') ?? DEFAULT_VIEW;
+		if (normalizeQueryParams(url.searchParams, VIEW_OPTIONS, 'view')) {
+			replaceState(url, page.state);
+		}
+	});
+
+	function set_expanded(id: string, open: boolean) {
+		if (open) expanded.add(id);
+		else expanded.delete(id);
 	}
 </script>
 
-<Meta title={m.ban_lists()} />
+<Meta title={m.bans()} />
 
-formats.length: {formats.length}
+<Header title={m.bans()}>
+	{#snippet actions()}
+		<ToggleGroup
+			options={VIEW_OPTIONS}
+			label="Card view"
+			size="sm"
+			selected={view}
+			onselect={select_view}
+		/>
+	{/snippet}
 
-{#if formats.length > 0}
-	<Header title={m.ban_lists()} />
+	<div class="format-filters">
+		<ToggleGroup
+			options={format_options}
+			label={m.format()}
+			size="sm"
+			selected={selected_format}
+			onselect={(format) => (selected_format = format)}
+		/>
+	</div>
+</Header>
 
-	<Container>
-		{#each formats as format (format.id)}
-			<section class="format">
-				<h2>{format.name}</h2>
+<Container>
+	<!-- TODO: move/restructure elsewhere potentially, and update wording? -->
+	<section class="intro" aria-labelledby="restriction-explanation">
+		<p>{m['pages.restrictions.intro']()}</p>
+		<h2 id="restriction-explanation">{m['pages.restrictions.explanation_heading']()}</h2>
+		<ul>
+			<li>
+				<strong>{m['pages.restrictions.banned_label']()}</strong>
+				{m['pages.restrictions.banned_description']()}
+			</li>
+			<li>
+				<strong>{m['pages.restrictions.points_label']()}</strong>
+				{m['pages.restrictions.points_description']()}
+			</li>
+			<li>
+				<strong>{m['pages.restrictions.restricted_label']()}</strong>
+				{m['pages.restrictions.restricted_description']()}
+			</li>
+			<li>
+				<strong>{m['pages.restrictions.universal_influence_label']()}</strong>
+				{m['pages.restrictions.universal_influence_description']()}
+			</li>
+			<li>
+				<strong>{m['pages.restrictions.identity_influence_label']()}</strong>
+				{m['pages.restrictions.identity_influence_description']()}
+			</li>
+		</ul>
+		<p>
+			{m['pages.restrictions.format_guide_prefix']()}
+			<a
+				href={localizeHref(
+					selected_format === 'all' ? '/formats' : `/formats/${selected_format}`
+				)}>{m['pages.restrictions.format_guide_link']()}</a
+			>
+			{m['pages.restrictions.format_guide_suffix']()}
+		</p>
+	</section>
 
-				{#each format.restrictions as restriction (restriction.id)}
-					<section class="restriction">
-						<h3>
-							{restriction.name}
-							<span class="date">{format_date(restriction.date_start)}</span>
-						</h3>
-
-						{#snippet card_list(cards: Printing[])}
-							<ul class="card-list">
-								{#each cards as card (card.id)}
-									<li>
-										<a href={card_href(card)}>
-											{card.attributes.title}
-										</a>
-									</li>
-								{/each}
-							</ul>
+	{#await data.restrictions}
+		<div class="lists">
+			{#each Array(5) as _}
+				<Ghost aspect="14/1" />
+			{/each}
+		</div>
+	{:then { restrictions, cards_by_id }}
+		{@const lists = restrictions
+			.filter((list) => selected_format === 'all' || list.format_id === selected_format)
+			.sort((a, b) => b.date_start.localeCompare(a.date_start))}
+		{#if lists.length === 0}
+			<p role="status" class="status">No ban lists are available for this format.</p>
+		{:else}
+			<div class="lists">
+				{#each lists as list (list.id)}
+					{@const heading = restriction_heading(list)}
+					<Accordion
+						open={expanded.has(list.id)}
+						ontoggle={(open) => set_expanded(list.id, open)}
+					>
+						{#snippet header()}
+							<span class="list-name">{heading.title}</span>
+							{#if heading.month}
+								<time class="list-date" datetime={heading.month}>
+									{month_format.format(new Date(`${heading.month}-01`))}
+								</time>
+							{/if}
+							{#if list.active}
+								<Badge color="ghost" size="small">Active</Badge>
+							{/if}
 						{/snippet}
-
-						{#snippet side_section(
-							label: string,
-							group: BanCardGroup,
-							has_points: boolean,
-							has_universal_influence: boolean,
-							banned_subtype: string | null,
-							formatted_banned_subtype: string | null
-						)}
-							<div class="side">
-								<h4>{label}</h4>
-
-								{#if group.banned.length > 0}
-									<div class="verdict-group">
-										<h5>{m.banned()}</h5>
-										{@render card_list(group.banned)}
-									</div>
-								{/if}
-
-								{#if banned_subtype}
-									<div class="verdict-group">
-										<h5>
-											{formatted_banned_subtype} ({m.banned_subtype()})
-										</h5>
-									</div>
-								{/if}
-
-								{#if group.restricted.length > 0}
-									<div class="verdict-group">
-										<h5>{m.restricted()}</h5>
-										{@render card_list(group.restricted)}
-									</div>
-								{/if}
-
-								{#if group.global_penalty.length > 0}
-									<div class="verdict-group">
-										<h5>{m.global_penalty()}</h5>
-										{@render card_list(group.global_penalty)}
-									</div>
-								{/if}
-
-								{#if has_points}
-									{#if group.threePoints.length > 0}
-										<div class="verdict-group">
-											<h5>{m.points_3()}</h5>
-											{@render card_list(group.threePoints)}
-										</div>
-									{/if}
-									{#if group.twoPoints.length > 0}
-										<div class="verdict-group">
-											<h5>{m.points_2()}</h5>
-											{@render card_list(group.twoPoints)}
-										</div>
-									{/if}
-									{#if group.onePoint.length > 0}
-										<div class="verdict-group">
-											<h5>{m.points_1()}</h5>
-											{@render card_list(group.onePoint)}
-										</div>
-									{/if}
-								{/if}
-
-								{#if has_universal_influence}
-									{#if group.threeUniversalInfluence.length > 0}
-										<div class="verdict-group">
-											<h5>{m.universal_influence_3()}</h5>
-											{@render card_list(group.threeUniversalInfluence)}
-										</div>
-									{/if}
-									{#if group.oneUniversalInfluence.length > 0}
-										<div class="verdict-group">
-											<h5>{m.universal_influence_1()}</h5>
-											{@render card_list(group.oneUniversalInfluence)}
-										</div>
-									{/if}
-								{/if}
-							</div>
-						{/snippet}
-
-						<div class="sides">
-							{@render side_section(
-								m.corp(),
-								restriction.corp,
-								restriction.has_points,
-								restriction.has_universal_influence,
-								restriction.banned_subtype,
-								restriction.formatted_banned_subtype
-							)}
-							{@render side_section(
-								m.runner(),
-								restriction.runner,
-								restriction.has_points,
-								restriction.has_universal_influence,
-								restriction.banned_subtype,
-								restriction.formatted_banned_subtype
-							)}
-						</div>
-					</section>
+						<RestrictionContent
+							restriction={list}
+							cards={get_listed_cards(list, cards_by_id)}
+							{view}
+						>
+							{#snippet actions()}
+								<Button
+									href={localizeHref(`/restrictions/${list.slug}`)}
+									color="secondary"
+									size="sm"
+								>
+									View full list
+								</Button>
+							{/snippet}
+						</RestrictionContent>
+					</Accordion>
 				{/each}
-			</section>
-		{/each}
-	</Container>
-{/if}
+			</div>
+		{/if}
+	{:catch error}
+		<p role="status" class="status">Error loading restrictions: {error.message}</p>
+	{/await}
+</Container>
 
 <style>
-	.format {
-		margin-bottom: 3rem;
+	.intro {
+		margin-bottom: var(--space-6);
 	}
 
-	h2 {
-		text-transform: capitalize;
-		margin-bottom: 1rem;
+	.intro h2 {
+		margin-block: var(--space-4) var(--space-2);
 	}
 
-	.restriction {
-		border-top: 1px solid var(--color-border, #ccc);
-		padding-top: 1rem;
-		margin-bottom: 2rem;
+	.intro ul {
+		margin-block: 0 var(--space-2);
+		padding-inline-start: var(--space-6);
 	}
 
-	h3 {
-		margin-bottom: 0.75rem;
-		display: flex;
-		align-items: baseline;
-		gap: 0.75rem;
+	.format-filters {
+		margin-block: var(--space-4) 0;
 	}
 
-	.date {
-		font-size: var(--font-size-sm);
-		font-weight: var(--font-weight-normal);
-		color: var(--text-muted);
-	}
-
-	.sides {
+	.lists {
 		display: grid;
-		grid-template-columns: 1fr 1fr;
-		gap: 2rem;
+		gap: var(--space-3);
 	}
 
-	h4 {
-		font-size: var(--font-size-base);
-		font-weight: var(--font-weight-bold);
-		margin-bottom: 0.5rem;
-		text-transform: uppercase;
-		letter-spacing: var(--tracking-caps);
+	.list-name {
+		font-size: var(--font-size-lg);
+		font-weight: var(--font-weight-medium);
 	}
 
-	.verdict-group {
-		margin-bottom: 1rem;
-	}
-
-	h5 {
-		font-size: var(--font-size-sm);
-		margin-bottom: 0.25rem;
+	.list-date {
 		color: var(--text-muted);
 	}
 
-	.card-list {
-		list-style: none;
-		padding: 0;
-		margin: 0;
-		display: flex;
-		flex-direction: column;
-		gap: 0.2rem;
-	}
-
-	.card-list a {
-		text-decoration: none;
-
-		&:hover {
-			text-decoration: underline;
-		}
+	.status {
+		padding-block: var(--space-4);
+		color: var(--text-muted);
 	}
 </style>
