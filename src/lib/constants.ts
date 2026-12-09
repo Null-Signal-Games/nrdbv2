@@ -43,8 +43,8 @@ export const NAVIGATION_GROUPS = [
 				url: localizeHref('/formats')
 			},
 			{
-				title: m.restrictions(),
-				url: localizeHref('/restrictions')
+				title: m.bans(),
+				url: localizeHref('/bans')
 			},
 			{
 				title: m.illustrators(),

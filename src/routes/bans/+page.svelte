@@ -66,9 +66,9 @@
 	}
 </script>
 
-<Meta title={m.restrictions()} />
+<Meta title={m.bans()} />
 
-<Header title={m.restrictions()}>
+<Header title={m.bans()}>
 	{#snippet actions()}
 		<ToggleGroup
 			options={VIEW_OPTIONS}

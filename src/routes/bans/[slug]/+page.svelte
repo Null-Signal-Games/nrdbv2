@@ -59,9 +59,9 @@
 {/snippet}
 
 {#await data.restriction}
-	<Meta title={m.restrictions()} />
+	<Meta title={m.bans()} />
 
-	<Header title={m.restrictions()}>
+	<Header title={m.bans()}>
 		{#snippet actions()}
 			{@render view_toggle()}
 		{/snippet}
@@ -103,8 +103,8 @@
 		</div>
 	</Container>
 {:catch error}
-	<Meta title={m.restrictions()} />
-	<Header title={m.restrictions()} />
+	<Meta title={m.bans()} />
+	<Header title={m.bans()} />
 
 	<Container>
 		<p role="status" class="status">Error loading restriction: {error.message}</p>
