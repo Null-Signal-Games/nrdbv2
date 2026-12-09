@@ -18,13 +18,13 @@ export const NRDB_CACHE_COOKIE = 'nrdb_cache';
 export const SEARCH_LIMIT = 20;
 
 export const SEARCH_MODE_OPTIONS: { value: SearchMode; label: string }[] = [
-	{ value: 'interpreted', label: m.interpreted() },
-	{ value: 'literal', label: m.literal() }
+	{ value: 'interpreted', label: 'Interpreted' },
+	{ value: 'literal', label: 'Literal' }
 ];
 
 export const NAVIGATION_GROUPS = [
 	{
-		title: m.browse(),
+		title: 'Browse',
 		items: [
 			{
 				title: m.sets(),
@@ -53,7 +53,7 @@ export const NAVIGATION_GROUPS = [
 		]
 	},
 	{
-		title: m.community(),
+		title: 'Community',
 		items: [
 			{
 				title: m.decklists(),
@@ -70,7 +70,7 @@ export const NAVIGATION_GROUPS = [
 		]
 	},
 	{
-		title: m.you(),
+		title: 'You',
 		items: [
 			{
 				title: m.my_decks(),
@@ -86,11 +86,11 @@ export const PRIMARY_NAVIGATION = [
 		url: localizeHref('/search')
 	},
 	{
-		title: m.decks(),
+		title: 'Decks',
 		url: localizeHref('/decklists')
 	},
 	{
-		title: m.build(),
+		title: 'Build',
 		url: localizeHref('/decklist/create')
 	}
 ];
