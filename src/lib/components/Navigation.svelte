@@ -36,7 +36,7 @@
 				<span class="navigation__wordmark">{APP_NAME}</span>
 			</a>
 
-			<nav class="navigation__lower" aria-label="Primary">
+			<nav class="navigation__lower" aria-label={m.primary()}>
 				<ul class="navigation__nav-list">
 					{#each PRIMARY_NAVIGATION as item (item.url)}
 						<li>

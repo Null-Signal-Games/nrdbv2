@@ -14,7 +14,7 @@
 {#if page.data.session}
 	<Dropdown>
 		{#snippet trigger({ props })}
-			<Button {...props} aria-label="Account" color="ghost" size="sm">
+			<Button {...props} aria-label={m.account()} color="ghost" size="sm">
 				<span class="account-menu__trigger">
 					{#if page.data.session?.user?.image}
 						<img
@@ -31,7 +31,7 @@
 		{/snippet}
 
 		<div class="account-menu__name">
-			{page.data.session.user?.name ?? 'Account'}
+			{page.data.session.user?.name ?? m.account()}
 		</div>
 		<DropdownSeparator />
 		<DropdownItem href={localizeHref('/decks')}>{m.my_decks()}</DropdownItem>

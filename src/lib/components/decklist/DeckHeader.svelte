@@ -27,7 +27,7 @@
 		aria-label={identity.attributes.title}
 		onclick={() => openCardModal(identity)}
 	>
-		<CardImage card={identity} loading="eager" href={null} />
+		<CardImage card={identity} href={null} />
 	</button>
 
 	<div class="deck-header__info">

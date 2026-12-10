@@ -148,7 +148,7 @@ test.describe('Search input', () => {
 
 		await expect(searchDropdown(page)).toBeVisible();
 		await expect(interpretedSearchToggle(page)).toBeVisible();
-		await expect(interpretedSearchToggle(page)).toHaveAttribute('aria-pressed', 'true');
+		await expect(interpretedSearchToggle(page)).toHaveAttribute('aria-checked', 'true');
 	});
 
 	test('Dropdown shows card results', async ({ page }) => {
@@ -168,7 +168,7 @@ test.describe('Search input', () => {
 
 		await literalSearchToggle(page).click();
 
-		await expect(literalSearchToggle(page)).toHaveAttribute('aria-pressed', 'true');
+		await expect(literalSearchToggle(page)).toHaveAttribute('aria-checked', 'true');
 		await expect(searchDropdown(page).locator('.card-grid')).toHaveCount(1);
 		await expect(searchDropdown(page).locator('.card-grid-item a').first()).toBeVisible();
 	});
@@ -272,7 +272,7 @@ test.describe('Search input', () => {
 		await literalSearchToggle(page).click();
 		await searchInput(page).fill('zzz:foo');
 
-		await expect(literalSearchToggle(page)).toHaveAttribute('aria-pressed', 'true');
+		await expect(literalSearchToggle(page)).toHaveAttribute('aria-checked', 'true');
 		await expect(searchDropdown(page).locator('.card-grid-item')).toHaveCount(0);
 		await expect(searchDropdown(page)).not.toContainText(/Unknown keyword|Failed to load/i);
 	});

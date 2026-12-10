@@ -1,8 +1,11 @@
 <script lang="ts">
+	import { afterNavigate, replaceState } from '$app/navigation';
+	import { page } from '$app/state';
 	import type { Card as TCard, CardGroup, Decklist, Set as TSet } from '$lib/types';
 	import { card_quantity, group_cards_by_type } from '$lib/utils';
 	import { card_types } from '$lib/i18n';
 	import { localizeHref } from '$lib/paraglide/runtime';
+	import { normalizeQueryParams, readQueryParams, setQueryParams } from '$lib/query_params';
 	import Table from '$lib/components/Table.svelte';
 	import Icon from '$lib/components/Icon.svelte';
 	import CardImage from '$lib/components/card/CardImage.svelte';
@@ -11,15 +14,42 @@
 	import Grid from './Grid.svelte';
 	import DeckStats from './DeckStats.svelte';
 	import { computeDeckStats } from './deck_stats';
+	import { m } from '$lib/paraglide/messages.js';
+	import { DECK_DETAILS_TABS, type DeckDetailsTabId } from './decklist_tabs';
+
+	const default_tab = DECK_DETAILS_TABS[0].value;
 
 	interface Props {
 		identity: TCard;
 		decklist: Decklist;
 		cards: TCard[];
 		sets: TSet[];
+		active_tab?: DeckDetailsTabId;
 	}
 
-	let { identity, decklist, cards, sets }: Props = $props();
+	let {
+		identity,
+		decklist,
+		cards,
+		sets,
+		active_tab = $bindable<DeckDetailsTabId>(default_tab)
+	}: Props = $props();
+
+	const select_tab = (value: DeckDetailsTabId) => {
+		const url = new URL(location.href);
+		setQueryParams(url.searchParams, value, default_tab);
+		if (url.href !== location.href) replaceState(url, page.state);
+		active_tab = value;
+	};
+
+	afterNavigate(async ({ complete }) => {
+		// On hydration, the callback can run before the router is ready to write URLs.
+		await complete;
+		const url = new URL(location.href);
+		active_tab = readQueryParams(url.searchParams, DECK_DETAILS_TABS) ?? default_tab;
+		if (normalizeQueryParams(url.searchParams, DECK_DETAILS_TABS))
+			replaceState(url, page.state);
+	});
 
 	const grouped_cards: CardGroup[] = $derived(group_cards_by_type(cards));
 	const count = $derived(card_quantity(decklist, grouped_cards));
@@ -51,18 +81,20 @@
 			.filter((pack) => pack.cards.length > 0)
 	);
 
-	const tabs = [
-		{ value: 'classic', label: 'Classic layout' },
-		{ value: 'visual', label: 'Visual layout' },
-		{ value: 'table', label: 'Table layout' },
-		{ value: 'legality', label: 'Legality' },
-		{ value: 'rotation', label: 'Rotation' },
-		{ value: 'packs', label: 'Packs' }
-	] as const;
+	const tab_labels: Record<DeckDetailsTabId, string> = {
+		classic: m.classic_layout(),
+		visual: m.visual_layout(),
+		table: m.table_layout(),
+		legality: m.legality(),
+		rotation: m.rotation(),
+		packs: m.packs()
+	};
 
-	type TabId = (typeof tabs)[number]['value'];
-
-	let active_tab: TabId = $state('classic');
+	// labels are resolved per render, not at module scope, so SSR honours the request locale
+	const tabs = DECK_DETAILS_TABS.map((tab) => ({
+		value: tab.value,
+		label: tab_labels[tab.value]
+	}));
 </script>
 
 <div class="wrapper">
@@ -71,12 +103,12 @@
 	</div>
 
 	<ToggleGroup
-		options={[...tabs]}
-		label="Decklist views"
+		options={tabs}
+		label={m.decklist_views()}
 		as_tabs
 		id_prefix="decklist-view"
 		selected={active_tab}
-		onselect={(value) => (active_tab = value)}
+		onselect={select_tab}
 	/>
 
 	<div
@@ -130,7 +162,7 @@
 		tabindex="0"
 		hidden={active_tab !== 'legality'}
 	>
-		<h2>Legality</h2>
+		<h2>{m.legality()}</h2>
 		<!-- TODO: get decklists legality(s) -->
 	</div>
 
@@ -142,7 +174,7 @@
 		tabindex="0"
 		hidden={active_tab !== 'rotation'}
 	>
-		<h2>Rotation</h2>
+		<h2>{m.rotation()}</h2>
 		<!-- TODO: get decklists rotation(s) -->
 	</div>
 
@@ -154,14 +186,14 @@
 		tabindex="0"
 		hidden={active_tab !== 'packs'}
 	>
-		<h2>Packs</h2>
+		<h2>{m.packs()}</h2>
 		{#if cards_by_pack.length > 0}
 			<div class="packs">
 				{#each cards_by_pack as pack (pack.set.id)}
 					<article class="pack">
 						<a class="pack__heading" href={localizeHref(`/sets/${pack.set.id}`)}>
 							<h3>{pack.set.attributes.name}</h3>
-							<p>{pack.total} cards</p>
+							<p>{pack.total} {m.cards()}</p>
 						</a>
 
 						<div class="pack__cards">
@@ -178,7 +210,7 @@
 				{/each}
 			</div>
 		{:else}
-			<p>No packs found</p>
+			<p>{m.no_packs_found()}</p>
 		{/if}
 	</div>
 </div>

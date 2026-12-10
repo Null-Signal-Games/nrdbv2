@@ -1,4 +1,6 @@
+import type { ComparisonOperator } from './intents';
 import {
+	RE_COMPARISON,
 	RE_NUMBER,
 	RE_OPERATOR,
 	RE_QUOTED_GROUP,
@@ -7,16 +9,45 @@ import {
 } from './patterns';
 import { COMPARISON_PREFIX_MAP, COMPARISON_SUFFIX_MAP, maxWordsIn } from './vocabulary';
 
-export interface Token {
+interface TokenSpan {
 	text: string;
 	start: number;
 	end: number;
-	negated: boolean;
-	verbatim: boolean;
 }
+
+export interface WordToken extends TokenSpan {
+	kind: 'word';
+	negated: boolean;
+}
+
+export interface NumberToken extends TokenSpan {
+	kind: 'number';
+	value: number;
+	negated: boolean;
+}
+
+export interface ComparisonToken extends TokenSpan {
+	kind: 'comparison';
+	operator: ComparisonOperator;
+	value: number;
+}
+
+export interface PunctuationToken extends TokenSpan {
+	kind: 'punctuation';
+}
+
+export interface VerbatimToken extends TokenSpan {
+	kind: 'verbatim';
+}
+
+export type Token = WordToken | NumberToken | ComparisonToken | PunctuationToken | VerbatimToken;
 
 export function tokenize(input: string): Token[] {
 	return applyNegation(mergeComparisons(scan(input)));
+}
+
+function isPhraseToken(token: Token): token is WordToken | NumberToken {
+	return token.kind === 'word' || token.kind === 'number';
 }
 
 export function findLongestPhrase<V>(
@@ -27,11 +58,29 @@ export function findLongestPhrase<V>(
 ): { value: V; run: Token[] } | null {
 	for (let length = Math.min(maxWords, tokens.length - startIndex); length >= 1; length--) {
 		const run = tokens.slice(startIndex, startIndex + length);
-		if (run.some((token, index) => token.verbatim || (index > 0 && token.negated))) continue;
+		if (run.some((token, index) => !isPhraseToken(token) || (index > 0 && token.negated)))
+			continue;
 		const value = lookupPhrase(run.map((token) => token.text).join(' '));
 		if (value !== undefined) return { value, run };
 	}
 	return null;
+}
+
+function makeToken(
+	text: string,
+	start: number,
+	end: number
+): WordToken | NumberToken | ComparisonToken {
+	if (RE_NUMBER.test(text)) {
+		return { kind: 'number', text, value: Number(text), start, end, negated: false };
+	}
+	const comparison = RE_COMPARISON.exec(text);
+	if (comparison) {
+		const operator = comparison[1] as ComparisonOperator;
+		const value = Number(comparison[2]);
+		return { kind: 'comparison', text: `${operator}${value}`, operator, value, start, end };
+	}
+	return { kind: 'word', text: text.toLowerCase(), start, end, negated: false };
 }
 
 function scan(input: string): Token[] {
@@ -40,11 +89,10 @@ function scan(input: string): Token[] {
 	const takeVerbatim = (pattern: RegExp, textOf: (match: RegExpExecArray) => string) => {
 		for (const match of rest.matchAll(pattern)) {
 			tokens.push({
+				kind: 'verbatim',
 				text: textOf(match),
 				start: match.index,
-				end: match.index + match[0].length,
-				negated: false,
-				verbatim: true
+				end: match.index + match[0].length
 			});
 		}
 		rest = rest.replace(pattern, (match) => ' '.repeat(match.length));
@@ -58,21 +106,14 @@ function scan(input: string): Token[] {
 	for (const match of rest.matchAll(/\S+/g)) {
 		const [text] = match;
 		const start = match.index;
-		const body = text.replace(RE_TRAILING_PUNCTUATION, '') || text;
-		tokens.push({
-			text: body.toLowerCase(),
-			start,
-			end: start + body.length,
-			negated: false,
-			verbatim: false
-		});
+		const body = text.replace(RE_TRAILING_PUNCTUATION, '');
+		if (body) tokens.push(makeToken(body, start, start + body.length));
 		if (body !== text) {
 			tokens.push({
+				kind: 'punctuation',
 				text: text.slice(body.length),
 				start: start + body.length,
-				end: start + text.length,
-				negated: false,
-				verbatim: false
+				end: start + text.length
 			});
 		}
 	}
@@ -103,7 +144,7 @@ function findPrefixOperator(tokens: Token[], i: number): RunReplacement | null {
 
 function findSuffixedComparison(tokens: Token[], i: number): RunReplacement | null {
 	const number = tokens[i];
-	if (!isNumber(number)) return null;
+	if (number.kind !== 'number') return null;
 	const suffix = findLongestPhrase(tokens, i + 1, MAX_COMPARISON_SUFFIX_WORDS, (text) =>
 		COMPARISON_SUFFIX_MAP.get(text)
 	);
@@ -113,7 +154,7 @@ function findSuffixedComparison(tokens: Token[], i: number): RunReplacement | nu
 function findPrefixedComparison(tokens: Token[], i: number): RunReplacement | null {
 	const operator = tokens[i];
 	const number = tokens[i + 1];
-	if (!isOperator(operator) || !number || !isNumber(number)) return null;
+	if (!RE_OPERATOR.test(operator.text) || number?.kind !== 'number') return null;
 	return { run: [operator, number], text: `${operator.text}${number.text}` };
 }
 
@@ -126,13 +167,7 @@ function mergeRuns(
 		const found = findRun(tokens, i);
 		if (found) {
 			const { run, text } = found;
-			merged.push({
-				text,
-				start: run[0].start,
-				end: run[run.length - 1].end,
-				negated: false,
-				verbatim: false
-			});
+			merged.push(makeToken(text, run[0].start, run[run.length - 1].end));
 			i += run.length;
 		} else {
 			merged.push(tokens[i++]);
@@ -141,16 +176,8 @@ function mergeRuns(
 	return merged;
 }
 
-function isOperator(token: Token): boolean {
-	return !token.verbatim && RE_OPERATOR.test(token.text);
-}
-
-function isNumber(token: Token): boolean {
-	return !token.verbatim && RE_NUMBER.test(token.text);
-}
-
-function isNegatable(token: Token): boolean {
-	return !token.verbatim && /^\w/.test(token.text);
+function isNegatable(token: Token): token is WordToken | NumberToken {
+	return isPhraseToken(token) && /^\w/.test(token.text);
 }
 
 function applyNegation(tokens: Token[]): Token[] {
@@ -158,7 +185,7 @@ function applyNegation(tokens: Token[]): Token[] {
 	for (let i = 0; i < tokens.length; i++) {
 		const token = tokens[i];
 		const next = tokens[i + 1];
-		if (!token.verbatim && token.text === 'not' && next && isNegatable(next)) {
+		if (token.kind === 'word' && token.text === 'not' && next && isNegatable(next)) {
 			result.push({ ...next, start: token.start, negated: true });
 			i++;
 		} else {
@@ -169,6 +196,6 @@ function applyNegation(tokens: Token[]): Token[] {
 }
 
 function stripNonPrefix(token: Token): Token {
-	if (token.verbatim || !/^non-\w/.test(token.text)) return token;
+	if (token.kind !== 'word' || !/^non-\w/.test(token.text)) return token;
 	return { ...token, text: token.text.slice('non-'.length), negated: true };
 }

@@ -3,11 +3,19 @@ import { error } from '@sveltejs/kit';
 import type { PageLoad } from './$types';
 import type { FormatRow } from '$lib/types';
 import { adaptFormat } from '$lib/adapter';
+import { m } from '$lib/paraglide/messages.js';
 
 export const ssr = false;
 
 export const load: PageLoad = async ({ data }) => {
-	const formats: FormatRow[] = await sql`
+	if (data.formats) {
+		return {
+			...data,
+			formats: data.formats
+		};
+	}
+
+	const formats = await sql<FormatRow>`
 		SELECT
 			f.*,
 			(
@@ -32,11 +40,11 @@ export const load: PageLoad = async ({ data }) => {
 	`;
 
 	if (!formats.length) {
-		throw error(404, `formats not found`);
+		throw error(404, m.formats_not_found());
 	}
 
 	return {
-		formats: formats.map(adaptFormat),
-		...data
+		...data,
+		formats: formats.map(adaptFormat)
 	};
 };

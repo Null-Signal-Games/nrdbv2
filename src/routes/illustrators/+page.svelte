@@ -5,6 +5,7 @@
 	import Container from '$lib/components/Container.svelte';
 	import CardImage from '$lib/components/card/CardImage.svelte';
 	import Meta from '$lib/components/Meta.svelte';
+	import { m } from '$lib/paraglide/messages.js';
 
 	interface Props {
 		data: PageServerData & PageData;
@@ -13,9 +14,9 @@
 	let { data }: Props = $props();
 </script>
 
-<Meta title="Illustrators" />
+<Meta title={m.illustrators()} />
 
-<Header title="Illustrators" />
+<Header title={m.illustrators()} />
 
 <Container>
 	<div class="illustrators">
@@ -28,7 +29,7 @@
 					href={localizeHref(`/illustrators/${illustrator.id}`)}
 				>
 					<h2>{illustrator.attributes.name}</h2>
-					<p>{illustrator.attributes.num_printings} cards</p>
+					<p>{illustrator.attributes.num_printings} {m.cards()}</p>
 				</a>
 
 				<div class="illustrator-card__printings">

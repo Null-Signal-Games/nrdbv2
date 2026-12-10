@@ -6,6 +6,7 @@
 	import { theme as current_theme } from '$lib/store';
 	import { page } from '$app/state';
 	import { isCurrentPath } from '$lib/utils';
+	import { m } from '$lib/paraglide/messages.js';
 
 	// TODO(theme): review, as currently we utilise `light-dark` in CSS, which us purely based on user preference
 	const set_theme = (theme: 'light' | 'dark') => {
@@ -25,7 +26,7 @@
 
 			<div class="site-footer__settings">
 				<select
-					aria-label="Language"
+					aria-label={m.language()}
 					onchange={(e: Event) =>
 						setLocale(
 							(e.target as HTMLSelectElement).value as (typeof locales)[number]
@@ -37,7 +38,7 @@
 				</select>
 
 				<select
-					aria-label="Theme"
+					aria-label={m.theme_label()}
 					onchange={(e: Event) =>
 						set_theme((e.target as HTMLSelectElement).value as 'light' | 'dark')}
 				>
@@ -50,7 +51,7 @@
 			</div>
 		</div>
 
-		<nav class="site-footer__nav" aria-label="Main">
+		<nav class="site-footer__nav" aria-label={m.main()}>
 			{#each NAVIGATION_GROUPS as group (group.title)}
 				<div class="site-footer__group">
 					<h2 class="site-footer__heading">{group.title}</h2>

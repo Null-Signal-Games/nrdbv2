@@ -1,6 +1,8 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
+import { goto } from '$app/navigation';
 import {
 	createHref,
+	decklistNav,
 	DEFAULT_FORMAT,
 	DEFAULT_SIDE,
 	readParams,
@@ -10,6 +12,8 @@ import {
 import { APEX, ESA, PRECISION_DESIGN, RESTORING_HUMANITY, ZAHYA } from './identities.fixture';
 import { createMockCard } from './test-helpers';
 import type { Faction, FactionIds } from './types';
+
+vi.mock('$app/navigation', () => ({ goto: vi.fn() }));
 
 const faction = (id: string): Faction => ({ id }) as unknown as Faction;
 
@@ -170,5 +174,20 @@ describe('createHref', () => {
 		const params = new URLSearchParams('side=runner&identity=esa_afontov_eco_insurrectionist');
 
 		expect(createHref({ identity: null }, params)).toBe('/decklist/create?side=runner');
+	});
+});
+
+describe('decklistNav', () => {
+	it('keeps params set with replaceState, such as the view', () => {
+		vi.stubGlobal('location', {
+			href: 'http://localhost/decklist/create?side=corp&view=table'
+		});
+
+		decklistNav.selectFormat('eternal');
+
+		expect(vi.mocked(goto).mock.lastCall?.[0].toString()).toBe(
+			'http://localhost/decklist/create?side=corp&view=table&format=eternal'
+		);
+		vi.unstubAllGlobals();
 	});
 });

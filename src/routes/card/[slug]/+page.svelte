@@ -1,5 +1,7 @@
 <script lang="ts">
 	import type { PageServerData, PageData } from './$types';
+	import { afterNavigate, replaceState } from '$app/navigation';
+	import { page } from '$app/state';
 	import { NRDB_API_URL } from '$lib/constants';
 	import Meta from '$lib/components/Meta.svelte';
 	import CardImage from '$lib/components/card/CardImage.svelte';
@@ -15,12 +17,15 @@
 	import { card_types, card_sub_types } from '$lib/i18n';
 	import { localizeHref } from '$lib/paraglide/runtime';
 	import { createHref } from '$lib/decklist_params';
+	import { setQueryParams } from '$lib/query_params';
 	import { getHighResImage } from '$lib/images';
 	import FormatText from '$lib/components/FormatText.svelte';
 	import Container from '$lib/components/Container.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
-	import { next, previous } from '$lib/paraglide/messages';
+	import { m, next, previous } from '$lib/paraglide/messages';
 	import HeaderImage from '$lib/components/HeaderImage.svelte';
+	import { getCardNeighbors } from '$lib/cards';
+	import { db_ready } from '$lib/store';
 
 	interface Props {
 		data: PageServerData & PageData;
@@ -40,39 +45,53 @@
 		)
 	);
 
-	let selection: { card_id: string; printing_id: string } | null = $state(null);
+	let selected_printing_id = $state(page.url.searchParams.get('printing'));
 
-	const printing = $derived.by(() => {
-		const id =
-			selection?.card_id === data.card.id
-				? selection.printing_id
-				: data.card.attributes.latest_printing_id;
-		return printings.find((item) => item.id === id) ?? printings[0];
+	const default_printing = $derived(
+		printings.find((item) => item.id === data.card.attributes.latest_printing_id) ??
+			printings[0]
+	);
+	const printing = $derived(
+		printings.find((item) => item.id === selected_printing_id) ?? default_printing
+	);
+
+	afterNavigate(async ({ complete }) => {
+		await complete;
+		const url = new URL(location.href);
+		selected_printing_id = url.searchParams.get('printing');
+
+		if (selected_printing_id !== null && selected_printing_id !== printing?.id) {
+			selected_printing_id = null;
+			url.searchParams.delete('printing');
+			replaceState(url, page.state);
+		}
 	});
 
 	const select_printing = (printing_id: string) => {
-		selection = { card_id: data.card.id, printing_id };
+		if (!default_printing) return;
+		const url = new URL(location.href);
+		setQueryParams(url.searchParams, printing_id, default_printing.id, 'printing');
+		if (url.href !== location.href) replaceState(url, page.state);
+		selected_printing_id = url.searchParams.get('printing');
 	};
+
+	const neighbors = $derived(
+		data.card_prev || data.card_next || !$db_ready
+			? { prev: data.card_prev, next: data.card_next }
+			: getCardNeighbors(data.card.id)
+	);
 </script>
 
 <Meta title={data.card.attributes.title}>
-	{#if data?.card_prev}
-		<link
-			rel="preload"
-			href={getHighResImage(data.card_prev)}
-			as="image"
-			fetchpriority="high"
-		/>
-	{/if}
+	{#await neighbors then { prev: card_prev, next: card_next }}
+		{#if card_prev}
+			<link rel="preload" href={getHighResImage(card_prev)} as="image" fetchpriority="high" />
+		{/if}
 
-	{#if data?.card_next}
-		<link
-			rel="preload"
-			href={getHighResImage(data.card_next)}
-			as="image"
-			fetchpriority="high"
-		/>
-	{/if}
+		{#if card_next}
+			<link rel="preload" href={getHighResImage(card_next)} as="image" fetchpriority="high" />
+		{/if}
+	{/await}
 </Meta>
 
 <Container>
@@ -103,15 +122,14 @@
 			<div class="actions">
 				<Button href={localizeHref(`/decklists/search?cards[]=${data.card.id}`)}>
 					<Icon name="subroutine" size="sm" />
-					<!-- TODO(i18n) -->
-					Decklists with this card
+					{m.decklists_with_this_card()}
 				</Button>
 				{#if data.card.attributes.card_type_id.includes('_identity')}
 					<Button
 						href={localizeHref(createHref({ identity: data.card.id }))}
 						color="secondary"
 					>
-						Create deck with this identity
+						{m.create_deck_with_this_identity()}
 					</Button>
 				{/if}
 				<Button
@@ -120,8 +138,7 @@
 					color="secondary"
 				>
 					<Icon name="subroutine" size="sm" />
-					<!-- TODO(i18n) -->
-					View on NetrunnerDB
+					{m.view_on_netrunnerdb()}
 				</Button>
 			</div>
 		</aside>
@@ -140,22 +157,24 @@
 							{data.card.attributes.is_unique ? '◆ ' : ''}{data.card.attributes.title}
 						</h1>
 
-						{#if data.card_prev}
-							<Button
-								href={localizeHref(`/card/${data.card_prev.id}`)}
-								color="secondary"
-							>
-								{previous()}
-							</Button>
-						{/if}
-						{#if data.card_next}
-							<Button
-								href={localizeHref(`/card/${data.card_next.id}`)}
-								color="secondary"
-							>
-								{next()}
-							</Button>
-						{/if}
+						{#await neighbors then { prev: card_prev, next: card_next }}
+							{#if card_prev}
+								<Button
+									href={localizeHref(`/card/${card_prev.id}`)}
+									color="secondary"
+								>
+									{previous()}
+								</Button>
+							{/if}
+							{#if card_next}
+								<Button
+									href={localizeHref(`/card/${card_next.id}`)}
+									color="secondary"
+								>
+									{next()}
+								</Button>
+							{/if}
+						{/await}
 					</div>
 
 					<hr />

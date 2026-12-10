@@ -12,7 +12,6 @@
 	import { localizeHref } from '$lib/paraglide/runtime';
 	import { onMount } from 'svelte';
 	import type { Card } from '$lib/api.types';
-	import { searchCards } from '$lib/search';
 	import GhostText from '$lib/components/GhostText.svelte';
 	import { SEARCH_MODE_OPTIONS } from '$lib/constants';
 	import ToggleGroup from '$lib/components/ui/ToggleGroup.svelte';
@@ -48,6 +47,7 @@
 
 		(async () => {
 			try {
+				const { searchCards } = await import('$lib/search');
 				const { cards, error } = await searchCards(input, {
 					mode,
 					format
@@ -191,7 +191,7 @@
 			<div class="search-options">
 				<ToggleGroup
 					options={SEARCH_MODE_OPTIONS}
-					label="Search mode"
+					label={m.search_mode()}
 					size="sm"
 					selected={$search_mode}
 					onselect={(next) => ($search_mode = next)}
@@ -207,7 +207,7 @@
 			{#if $search_input.length > 0}
 				<p class="search-count">
 					{filtered_cards.length}
-					{filtered_cards.length === 1 ? 'card' : 'cards'}
+					{filtered_cards.length === 1 ? m.card() : m.cards()}
 				</p>
 				<div class="card-grid">
 					{#each filtered_cards as card (card.id)}

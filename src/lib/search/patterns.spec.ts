@@ -19,6 +19,7 @@ import {
 	RE_SINGLE_FIELD_AT_END,
 	RE_SINGLE_FIELD_AT_START,
 	RE_BARE_NUMBER_FIELD,
+	RE_COMPARISON,
 	RE_OPERATOR,
 	RE_QUOTED_GROUP,
 	RE_QUOTED_TERM
@@ -390,5 +391,11 @@ describe('token shapes', () => {
 		}
 		expect(matches(RE_OPERATOR, '==')).toBe(false);
 		expect(matches(RE_OPERATOR, '>3')).toBe(false);
+	});
+
+	it('RE_COMPARISON captures the operator and number', () => {
+		expect(match(RE_COMPARISON, '>=3')?.slice(1)).toEqual(['>=', '3']);
+		expect(matches(RE_COMPARISON, '==3')).toBe(false);
+		expect(matches(RE_COMPARISON, '>=')).toBe(false);
 	});
 });

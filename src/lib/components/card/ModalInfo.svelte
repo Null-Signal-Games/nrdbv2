@@ -11,6 +11,7 @@
 	import Icon from '$lib/components/Icon.svelte';
 	import { card_types } from '$lib/i18n';
 	import { localizeHref } from '$lib/paraglide/runtime';
+	import { m } from '$lib/paraglide/messages.js';
 
 	interface Props {
 		card: Card;
@@ -73,7 +74,7 @@
 		<hr />
 		<p class="card-modal__credits">
 			{#if illustrators.length}
-				Illustrated by
+				{m.illustrated_by()}
 				{#each illustrators as illustrator, index (illustrator.id ?? illustrator.name)}
 					{#if index > 0},
 					{/if}

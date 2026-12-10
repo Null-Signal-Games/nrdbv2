@@ -9,6 +9,7 @@
 	import Button from '$lib/components/ui/Button.svelte';
 	import { localizeHref } from '$lib/paraglide/runtime';
 	import './card-modal.css';
+	import { m } from '$lib/paraglide/messages.js';
 
 	interface Props {
 		card: Card;
@@ -78,7 +79,7 @@
 
 				<Dialog.Close class="card-modal__close">
 					<XIcon size={16} />
-					<span class="visually-hidden">Close</span>
+					<span class="visually-hidden">{m.close()}</span>
 				</Dialog.Close>
 			</div>
 
@@ -90,9 +91,9 @@
 					color="secondary"
 					href={localizeHref(`/decklists/search?cards[]=${card.id}`)}
 				>
-					Decklists with this card
+					{m.decklists_with_this_card()}
 				</Button>
-				<Button href={localizeHref(`/card/${card.id}`)}>View full card page</Button>
+				<Button href={localizeHref(`/card/${card.id}`)}>{m.view_full_card_page()}</Button>
 			</div>
 		</Dialog.Content>
 	</Dialog.Portal>

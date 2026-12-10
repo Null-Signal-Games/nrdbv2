@@ -45,7 +45,7 @@
 	<div class="picker__controls">
 		<ToggleGroup
 			options={sideToggles}
-			label="Side"
+			label={m.side()}
 			size="sm"
 			selected={side}
 			onselect={decklistNav.selectSide}
@@ -78,14 +78,14 @@
 		<input
 			class="picker__filter"
 			type="search"
-			placeholder="Filter by name"
-			aria-label="Filter by name"
+			placeholder={m.filter_by_name()}
+			aria-label={m.filter_by_name()}
 			bind:value={nameFilter}
 		/>
 	</div>
 
 	{#if visibleFactions.length === 0}
-		<p class="picker__status">No identities found.</p>
+		<p class="picker__status">{m.no_identities_found()}</p>
 	{:else}
 		<div class="picker__groups">
 			{#each visibleFactions as group (group.faction_id)}

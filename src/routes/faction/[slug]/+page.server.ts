@@ -11,6 +11,7 @@ import type {
 	SingleResponse
 } from '$lib/types';
 import { cache_guard } from '$lib/server/guard';
+import { m } from '$lib/paraglide/messages.js';
 
 export const load: PageServerLoad = async ({ params, cookies, fetch }) => {
 	const cold_data = await cache_guard(cookies, async () => {
@@ -24,7 +25,7 @@ export const load: PageServerLoad = async ({ params, cookies, fetch }) => {
 		]);
 
 		if (!faction) {
-			throw error(404, 'Faction not found');
+			throw error(404, m.faction_not_found());
 		}
 
 		return { faction, cards };

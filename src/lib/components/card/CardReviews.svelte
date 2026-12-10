@@ -12,7 +12,7 @@
 </script>
 
 {#await reviews}
-	Loading reviews...
+	{m.loading()}
 {:then reviews}
 	<section class="card-section">
 		<header class="reviews-header">
@@ -20,7 +20,7 @@
 				{m.reviews()}
 				{#if reviews.length > 0}<span class="count">{reviews.length}</span>{/if}
 			</h2>
-			<Button color="secondary" size="sm">Write a review</Button>
+			<Button color="secondary" size="sm">{m.write_a_review()}</Button>
 		</header>
 		{#if reviews.length > 0}
 			<div class="reviews">
@@ -29,11 +29,11 @@
 				{/each}
 			</div>
 		{:else}
-			<p>No reviews yet.</p>
+			<p>{m.no_reviews_yet()}</p>
 		{/if}
 	</section>
 {:catch error}
-	<p>error loading reviews: {error.message}</p>
+	<p>{m.error_loading()}: {error.message}</p>
 {/await}
 
 <style>

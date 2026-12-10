@@ -51,15 +51,15 @@
 					aria-controls="{id}-list"
 					onclick={toggle}
 				>
-					{show_all ? 'Show fewer' : `Show all ${items.length} rulings`}
+					{show_all ? m.show_fewer() : m.show_all_rulings({ count: items.length })}
 				</Button>
 			{/if}
 		{:else}
-			<p class="empty">No rulings found for this card.</p>
+			<p class="empty">{m.no_rulings_found()}</p>
 		{/if}
 	</section>
 {:catch error}
-	<p>error loading rulings: {error.message}</p>
+	<p>{m.error_loading()}: {error.message}</p>
 {/await}
 
 <style>

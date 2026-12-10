@@ -5,6 +5,7 @@
 	import { format_date } from '$lib/utils';
 	import Badge from '$lib/components/Badge.svelte';
 	import { localizeHref } from '$lib/paraglide/runtime';
+	import { m } from '$lib/paraglide/messages.js';
 
 	interface Props {
 		decklist: Decklist;
@@ -50,15 +51,15 @@
 	<div>
 		<p>{format_date(decklist.attributes.created_at)}</p>
 		<div>
-			<div aria-label="[value] Likes">
+			<div aria-label="[value] {m.likes()}">
 				<Icon name="heart" size="sm" />
 				19
 			</div>
-			<div aria-label="[value] Favorites">
+			<div aria-label="[value] {m.favorites()}">
 				<Icon name="star" size="sm" />
 				8
 			</div>
-			<div aria-label="[value] Comments">
+			<div aria-label="[value] {m.comments()}">
 				<Icon name="comment" size="sm" />
 				5
 			</div>
