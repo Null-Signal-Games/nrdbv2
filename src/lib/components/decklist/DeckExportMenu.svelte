@@ -14,7 +14,7 @@
 	const export_formats: { format: FileFormat; label: string }[] = [
 		{ format: 'md', label: 'Markdown' },
 		{ format: 'json', label: 'JSON' },
-		{ format: 'txt', label: m.text() },
+		{ format: 'txt', label: 'TXT' },
 		{ format: 'otcgn', label: 'OCTGN' },
 		{ format: 'bbcode', label: 'BBCode' },
 		{ format: 'jinteki.net', label: 'Jinteki.net' }
