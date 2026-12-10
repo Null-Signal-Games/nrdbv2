@@ -108,8 +108,6 @@ export const share = async (config: ShareData) => {
 export const content_type: Record<FileFormat, string> = {
 	json: 'application/json',
 	txt: 'text/plain',
-	otcgn: 'application/x-otcgn',
-	bbcode: 'text/plain',
 	md: 'text/markdown',
 	'jinteki.net': 'text/plain'
 };
