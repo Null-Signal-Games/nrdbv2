@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Card, Decklist, FileFormat } from '$lib/types';
+	import type { Card, Decklist, FileFormat, Set as CardSet } from '$lib/types';
 	import { download_file, export_format, print } from '$lib/utils';
 	import { Dropdown, DropdownItem, DropdownSeparator } from '$lib/components/ui/dropdown';
 	import { m } from '$lib/paraglide/messages.js';
@@ -7,9 +7,10 @@
 	interface Props {
 		decklist: Decklist;
 		cards: Card[];
+		sets?: CardSet[];
 	}
 
-	let { decklist, cards }: Props = $props();
+	let { decklist, cards, sets = [] }: Props = $props();
 
 	const export_formats: { format: FileFormat; label: string }[] = [
 		{ format: 'md', label: 'Markdown' },
@@ -21,7 +22,7 @@
 	];
 
 	const export_and_download = (format: FileFormat) => {
-		const formatted = export_format(decklist, format, cards);
+		const formatted = export_format(decklist, format, cards, sets);
 		const data = typeof formatted === 'string' ? formatted : JSON.stringify(formatted, null, 2);
 		download_file(data, decklist.attributes.name, format);
 	};

@@ -7,7 +7,7 @@ import {
 import { CARNIVORE, CONDUIT, COOKBOOK, SURE_GAMBLE } from './cards.fixture';
 import { createMockCard, create_mock_deck } from './test-helpers';
 // import { APP_URL } from '$lib/constants';
-import type { FileFormat } from './types';
+import type { FileFormat, Set as CardSet } from './types';
 // import { format } from './paraglide/messages';
 
 describe('group_cards_by_type', () => {
@@ -41,21 +41,36 @@ describe('export_format', async () => {
 		const identity = createMockCard('identity-1', 'Test Identity', ['core'], {
 			card_type_id: 'corp_identity',
 			faction_id: 'jinteki',
+			influence_limit: 15,
+			minimum_deck_size: 45,
+			card_set_ids: ['honor_and_profit'],
 			card_set_names: ['Honor and Profit']
 		});
 
 		const agenda = createMockCard('agenda-1', 'Test Agenda', ['core'], {
 			card_type_id: 'agenda',
 			faction_id: 'jinteki',
-			card_set_names: ['Core Set']
+			agenda_points: 2,
+			card_set_ids: ['system_gateway', 'core_set'],
+			card_set_names: ['System Gateway', 'Core Set']
 		});
 
 		const ice = createMockCard('ice-1', 'Test Ice', ['core'], {
 			card_type_id: 'ice',
 			faction_id: 'weyland_consortium',
 			influence_cost: 1,
+			card_set_ids: ['double_time'],
 			card_set_names: ['Double Time']
 		});
+
+		const set = (id: string, name: string, date_release: string) =>
+			({ id, type: 'card_sets', attributes: { name, date_release } }) as CardSet;
+		const sets = [
+			set('core_set', 'Core Set', '2012-09-06'),
+			set('double_time', 'Double Time', '2013-12-06'),
+			set('honor_and_profit', 'Honor and Profit', '2014-05-02'),
+			set('system_gateway', 'System Gateway', '2021-03-15')
+		];
 
 		const decklist = {
 			id: 'deck-1',
@@ -69,7 +84,7 @@ describe('export_format', async () => {
 			}
 		};
 
-		const result = export_format(decklist, 'txt', [identity, agenda, ice]);
+		const result = export_format(decklist, 'txt', [identity, agenda, ice], sets);
 
 		expect(result).toBe(
 			[
@@ -81,7 +96,12 @@ describe('export_format', async () => {
 				'3x Test Agenda (Core Set)',
 				'',
 				'Ice (2)',
-				'2x Test Ice (Double Time) ••'
+				'2x Test Ice (Double Time) ••',
+				'',
+				'2 influence spent (max 15, available 13)',
+				'6 agenda points (between 20 and 21)',
+				'5 cards (min 45)',
+				'Cards up to Honor and Profit'
 			].join('\n')
 		);
 	});

@@ -26,7 +26,7 @@
 			</p>
 
 			{#snippet actions()}
-				<DeckExportMenu decklist={data.deck} cards={data.cards} />
+				<DeckExportMenu decklist={data.deck} cards={data.cards} sets={data.sets} />
 			{/snippet}
 		</DeckHeader>
 

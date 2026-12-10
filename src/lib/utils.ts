@@ -1,8 +1,8 @@
-import type { Card, CardGroup, Decklist, FileFormat } from '$lib/types';
+import type { Card, CardGroup, Decklist, FileFormat, Set as CardSet } from '$lib/types';
 
 import { CARD_TYPE_ORDER, NRDB_API_URL } from '$lib/constants';
 import { card_types } from '$lib/i18n';
-import { influenceFor } from '$lib/components/decklist/deck_stats';
+import { computeDeckStats, influenceFor } from '$lib/components/decklist/deck_stats';
 
 export const isCurrentPath = (pathname: string, url: string): boolean => {
 	const normalize = (path: string) => path.replace(/\/$/, '') || '/';
@@ -253,7 +253,12 @@ const format_to_markdown = (data: Decklist, allCards: Card[]) => {
 		.join('\n');
 };
 
-const format_to_text = (decklist: Decklist, groups: CardGroup[]) => {
+const format_to_text = (
+	decklist: Decklist,
+	groups: CardGroup[],
+	cards: Card[] = [],
+	sets: CardSet[] = []
+) => {
 	if (!decklist || !decklist.attributes) {
 		return 'Invalid decklist data';
 	}
@@ -287,19 +292,63 @@ const format_to_text = (decklist: Decklist, groups: CardGroup[]) => {
 		}
 	}
 
+	// Summary footer: influence, agenda points (corp), card count and legality
+	if (identity) {
+		const stats = computeDeckStats(identity, cards, decklist.attributes.card_slots);
+
+		lines.push(
+			'',
+			stats.influence_limit === null
+				? `${stats.influence_spent} influence spent`
+				: `${stats.influence_spent} influence spent (max ${stats.influence_limit}, available ${stats.influence_limit - stats.influence_spent})`
+		);
+
+		if (stats.agenda_point_range) {
+			const { min, max } = stats.agenda_point_range;
+			lines.push(`${stats.agenda_points} agenda points (between ${min} and ${max})`);
+		}
+
+		lines.push(
+			stats.minimum_deck_size === null
+				? `${stats.card_count} cards`
+				: `${stats.card_count} cards (min ${stats.minimum_deck_size})`
+		);
+
+		// `card_set_ids` is ordered to newest printing first, so the last array item is the original set
+		const original_set_ids = new Set(
+			cards
+				.filter(
+					(card) => card.id === identity.id || decklist.attributes.card_slots[card.id] > 0
+				)
+				.map((card) => card.attributes.card_set_ids?.at(-1))
+				.filter(Boolean)
+		);
+
+		const latest_set = sets
+			.filter((set) => original_set_ids.has(set.id))
+			.sort((left, right) =>
+				right.attributes.date_release.localeCompare(left.attributes.date_release)
+			)[0];
+
+		if (latest_set) {
+			lines.push(`Cards up to ${latest_set.attributes.name}`);
+		}
+	}
+
 	return lines.join('\n');
 };
 
 export const export_format = (
 	data: object | object[],
 	format: FileFormat,
-	cards: Card[] = []
+	cards: Card[] = [],
+	sets: CardSet[] = []
 ): unknown => {
 	switch (format) {
 		case 'json':
 			return data;
 		case 'txt':
-			return format_to_text(data as Decklist, group_cards_by_type(cards));
+			return format_to_text(data as Decklist, group_cards_by_type(cards), cards, sets);
 		// TODO: implement formatting logic
 		case 'otcgn':
 			return data;
