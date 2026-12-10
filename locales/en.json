@@ -368,7 +368,7 @@
 	"copy": "copy",
 	"copies": "copies",
 	"download": "Download",
-	"downloading": "Downloading...",
+	"downloading": "Downloading",
 	"copied": "Copied",
 	"copy_to_clipboard": "Copy to clipboard",
 	"export_format": "Export {format}"
