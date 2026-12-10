@@ -122,6 +122,10 @@
 </Button>
 
 <style>
+	:global(.button-state-root[aria-disabled='true']) {
+		cursor: progress;
+	}
+
 	.button-state {
 		display: inline-grid;
 	}
