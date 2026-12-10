@@ -4,7 +4,12 @@
 	import { afterNavigate, replaceState } from '$app/navigation';
 	import { signIn } from '@auth/sveltekit/client';
 	import Button from '$lib/components/ui/Button.svelte';
-	import { BUILDER_TABS, type BuilderTab } from '$lib/components/decklist/decklist_tabs';
+	import {
+		BUILDER_TABS,
+		BUILDER_VIEWS,
+		type BuilderTab,
+		type BuilderView
+	} from '$lib/components/decklist/decklist_tabs';
 	import type { CardSlots } from '$lib/components/decklist/card_slots';
 	import Container from '$lib/components/Container.svelte';
 	import Header from '$lib/components/Header.svelte';
@@ -31,6 +36,17 @@
 		readQueryParams(page.url.searchParams, BUILDER_TABS) ?? BUILDER_TABS[0].value
 	);
 
+	let view = $state<BuilderView>(
+		readQueryParams(page.url.searchParams, BUILDER_VIEWS, 'view') ?? BUILDER_VIEWS[0].value
+	);
+
+	const select_view = (next: BuilderView) => {
+		const url = new URL(location.href);
+		setQueryParams(url.searchParams, next, BUILDER_VIEWS[0].value, 'view');
+		if (url.href !== location.href) replaceState(url, page.state);
+		view = next;
+	};
+
 	const select_tab = (tab: BuilderTab) => {
 		const url = new URL(location.href);
 		setQueryParams(url.searchParams, tab, BUILDER_TABS[0].value);
@@ -42,7 +58,10 @@
 		await complete;
 		const url = new URL(location.href);
 		active_tab = readQueryParams(url.searchParams, BUILDER_TABS) ?? BUILDER_TABS[0].value;
-		if (normalizeQueryParams(url.searchParams, BUILDER_TABS)) replaceState(url, page.state);
+		view = readQueryParams(url.searchParams, BUILDER_VIEWS, 'view') ?? BUILDER_VIEWS[0].value;
+		const tab_changed = normalizeQueryParams(url.searchParams, BUILDER_TABS);
+		const view_changed = normalizeQueryParams(url.searchParams, BUILDER_VIEWS, 'view');
+		if (tab_changed || view_changed) replaceState(url, page.state);
 	});
 
 	let catalog = $derived({
@@ -92,6 +111,7 @@
 			on_select_format={decklistNav.selectFormat}
 			on_select_identity={decklistNav.selectIdentity}
 			bind:active_tab={() => active_tab, select_tab}
+			bind:view={() => view, select_view}
 			bind:deck
 		/>
 	{:else}

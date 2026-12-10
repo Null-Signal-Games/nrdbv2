@@ -15,18 +15,25 @@
 	import GhostText from '$lib/components/GhostText.svelte';
 	import CardImage from '../card/CardImage.svelte';
 	import Button from '../ui/Button.svelte';
+	import ToggleGroup, { type ToggleOption } from '../ui/ToggleGroup.svelte';
 	import Toolbar, {
 		type TGroup as ToolbarGroup,
 		type Option as ToolbarOption
 	} from '../ui/Toolbar.svelte';
 	import DeckBuilderSearchResults from './DeckBuilderSearchResults.svelte';
+	import DeckBuilderCardGrid from './DeckBuilderCardGrid.svelte';
 	import CardQuantity from './CardQuantity.svelte';
 	import IdentitySelect from './IdentitySelect.svelte';
 	import Grid from './Grid.svelte';
 	import DeckStats from './DeckStats.svelte';
 	import { isIdentity, setCardSlot, type CardSlots } from './card_slots';
 	import { computeDeckStats } from './deck_stats';
-	import { BUILDER_TABS, type BuilderTab } from './decklist_tabs';
+	import {
+		BUILDER_TABS,
+		BUILDER_VIEWS,
+		type BuilderTab,
+		type BuilderView
+	} from './decklist_tabs';
 
 	interface Props {
 		identity: TCard;
@@ -37,6 +44,7 @@
 		on_select_identity: (identity: TCard['id']) => void;
 		deck?: CardSlots;
 		active_tab?: BuilderTab;
+		view?: BuilderView;
 	}
 
 	let {
@@ -47,8 +55,16 @@
 		on_select_format,
 		on_select_identity,
 		deck = $bindable({}),
-		active_tab = $bindable(BUILDER_TABS[0].value)
+		active_tab = $bindable(BUILDER_TABS[0].value),
+		view = $bindable(BUILDER_VIEWS[0].value)
 	}: Props = $props();
+
+	const view_options: ToggleOption<BuilderView>[] = [
+		{ value: 'grid', label: m.grid() },
+		{ value: 'table', label: m.table() }
+	];
+
+	let status_message = $state('');
 
 	let search_input = $state('');
 	const tab_labels: Record<BuilderTab, string> = {
@@ -186,6 +202,10 @@
 
 	const update_card_quantity = (card: TCard, quantity: number) => {
 		deck = setCardSlot(deck, card, quantity);
+		status_message = m.card_copies_status({
+			title: card.attributes.title,
+			count: deck[card.id] ?? 0
+		});
 	};
 
 	const set_card_quantity = (card: TCard, quantity: number) => {
@@ -291,17 +311,27 @@
 
 		{#if active_tab === 'build'}
 			<div class="builder__search-controls">
-				<form class="builder__search-form" onsubmit={on_search_submit}>
-					<label class="builder__visually-hidden" for="deck-search"
-						>{m.find_cards()}</label
-					>
-					<GhostText
-						id="deck-search"
-						type="search"
-						placeholder={m.find_card_placeholder()}
-						bind:value={search_input}
+				<div class="builder__search-row">
+					<form class="builder__search-form" onsubmit={on_search_submit}>
+						<label class="builder__visually-hidden" for="deck-search"
+							>{m.find_cards()}</label
+						>
+						<GhostText
+							id="deck-search"
+							type="search"
+							placeholder={m.find_card_placeholder()}
+							bind:value={search_input}
+						/>
+					</form>
+
+					<ToggleGroup
+						options={view_options}
+						label={m.search_results()}
+						size="sm"
+						selected={view}
+						onselect={(next) => (view = next)}
 					/>
-				</form>
+				</div>
 
 				<Toolbar groups={toolbar_groups} label={m.deck_builder_filters()}>
 					{#snippet option(toolbar_option)}
@@ -310,7 +340,8 @@
 				</Toolbar>
 			</div>
 
-			<DeckBuilderSearchResults
+			{@const Results = view === 'grid' ? DeckBuilderCardGrid : DeckBuilderSearchResults}
+			<Results
 				cards={search_results}
 				{deck}
 				identity={identity.id}
@@ -339,6 +370,8 @@
 		{:else}
 			<p>{active_tab_label}</p>
 		{/if}
+
+		<p class="builder__visually-hidden" role="status">{status_message}</p>
 	</div>
 </div>
 
@@ -411,6 +444,7 @@
 
 	.builder__search-form {
 		display: grid;
+		flex: 1;
 		gap: var(--space-4);
 	}
 
@@ -427,6 +461,12 @@
 
 	.builder__input {
 		width: 100%;
+	}
+
+	.builder__search-row {
+		display: flex;
+		align-items: center;
+		gap: var(--space-4);
 	}
 
 	.builder__visually-hidden {

@@ -14,8 +14,8 @@
 	{#each Array.from({ length: copies }) as _, copyIndex (`${card.id}-${copyIndex}`)}
 		<span
 			class="deck-grid-stack__copy"
-			style:--rotation-index={Math.min(copies - copyIndex - 1, 5)}
-			style:--stack-index={copyIndex + 1}
+			style:--rotation-index={Math.min(copyIndex, 5)}
+			style:--stack-index={copies - copyIndex}
 		>
 			<CardImage {card} href={null} />
 		</span>
