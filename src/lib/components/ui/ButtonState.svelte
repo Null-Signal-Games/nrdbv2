@@ -52,16 +52,12 @@
 	};
 
 	const handle_click = async (event: MouseEvent) => {
-		// While busy the button stays focusable (aria-disabled rather than disabled), so clicks
-		// and Enter/Space still arrive: ignore them, and stop a submit button resubmitting its form
-		if (busy || running) {
+		// ignore all clicks until the button action has completed (idle state)
+		if (status !== 'idle' || running) {
 			event.preventDefault();
 			return;
 		}
 		if (!onclick) return;
-
-		clearTimeout(feedback_timer);
-		showing_feedback = false;
 
 		const result = onclick(event);
 		if (!is_promise(result)) {
