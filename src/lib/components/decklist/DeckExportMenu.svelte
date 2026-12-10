@@ -22,7 +22,8 @@
 
 	const export_and_download = (format: FileFormat) => {
 		const formatted = export_format(decklist, format, cards);
-		download_file(JSON.stringify(formatted, null, 2), decklist.attributes.name, format);
+		const data = typeof formatted === 'string' ? formatted : JSON.stringify(formatted, null, 2);
+		download_file(data, decklist.attributes.name, format);
 	};
 </script>
 
