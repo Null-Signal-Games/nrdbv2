@@ -296,12 +296,12 @@
 
 	.tooltip::before {
 		border-width: calc(var(--spacing) * 3);
-		border-color: black transparent transparent transparent;
+		border-color: var(--border) transparent transparent transparent;
 	}
 
 	.tooltip::after {
 		border-width: calc(var(--spacing) * 2.5);
-		border-color: black transparent transparent transparent;
+		border-color: var(--border) transparent transparent transparent;
 	}
 
 	.tooltip__image {
