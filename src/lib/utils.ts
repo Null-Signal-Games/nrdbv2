@@ -1,6 +1,8 @@
 import type { Card, CardGroup, Decklist, FileFormat } from '$lib/types';
 
 import { CARD_TYPE_ORDER, NRDB_API_URL } from '$lib/constants';
+import { card_types } from '$lib/i18n';
+import { influenceFor } from '$lib/components/decklist/deck_stats';
 
 export const isCurrentPath = (pathname: string, url: string): boolean => {
 	const normalize = (path: string) => path.replace(/\/$/, '') || '/';
@@ -251,6 +253,43 @@ const format_to_markdown = (data: Decklist, allCards: Card[]) => {
 		.join('\n');
 };
 
+const format_to_text = (decklist: Decklist, groups: CardGroup[]) => {
+	if (!decklist || !decklist.attributes) {
+		return 'Invalid decklist data';
+	}
+
+	function get_set_name(card: Card) {
+		if (!card.attributes.card_set_names || !card.attributes.card_set_names.length) return '';
+
+		return card.attributes.card_set_names[card.attributes.card_set_names.length - 1];
+	}
+
+	const count = card_quantity(decklist, groups);
+	const identity = groups.find((group) => group.type.endsWith('_identity'))?.data[0];
+	const lines = [
+		// `${APP_URL}decklist/${decklist.id}`, // If we wanted to add the decklist URL at some point
+		decklist.attributes.name
+	];
+
+	if (identity) {
+		lines.push(`Identity: ${identity.attributes.title} (${get_set_name(identity)})`);
+	}
+
+	for (const group of groups) {
+		if (group.type.endsWith('_identity')) continue;
+		lines.push('', `${card_types[group.type]} (${count[group.type]})`);
+
+		for (const card of group.data) {
+			const quantity = decklist.attributes.card_slots[card.id] || 0;
+			const influence = identity ? influenceFor(identity, card) * quantity : 0;
+			const dots = influence > 0 ? ` ${'•'.repeat(influence)}` : '';
+			lines.push(`${quantity}x ${card.attributes.title} (${get_set_name(card)})${dots}`);
+		}
+	}
+
+	return lines.join('\n');
+};
+
 export const export_format = (
 	data: object | object[],
 	format: FileFormat,
@@ -259,16 +298,17 @@ export const export_format = (
 	switch (format) {
 		case 'json':
 			return data;
-
-		// TODO: Implement logic for other formats
 		case 'txt':
-			return data;
+			return format_to_text(data as Decklist, group_cards_by_type(cards));
+		// TODO: implement formatting logic
 		case 'otcgn':
 			return data;
+		// TODO: implement formatting logic
 		case 'bbcode':
 			return data;
 		case 'md':
 			return format_to_markdown(data as Decklist, cards);
+		// TODO: implement formatting logic
 		case 'jinteki.net':
 			return data;
 	}
