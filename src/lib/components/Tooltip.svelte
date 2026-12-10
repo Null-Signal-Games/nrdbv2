@@ -301,7 +301,7 @@
 
 	.tooltip::after {
 		border-width: calc(var(--spacing) * 2.5);
-		border-color: var(--border) transparent transparent transparent;
+		border-color: var(--foreground) transparent transparent transparent;
 	}
 
 	.tooltip__image {
