@@ -11,33 +11,39 @@
 	let signout_form = $state<HTMLFormElement | null>(null);
 </script>
 
-{#if page.data.session}
-	<Dropdown>
-		{#snippet trigger({ props })}
-			<Button {...props} aria-label={m.account()} color="ghost" size="sm">
-				<span class="account-menu__trigger">
-					{#if page.data.session?.user?.image}
-						<img
-							class="account-menu__avatar"
-							src={page.data.session.user.image}
-							alt=""
-						/>
-					{:else}
-						<UserRoundIcon size={20} />
-					{/if}
-					<ChevronDownIcon size={16} />
-				</span>
-			</Button>
-		{/snippet}
+{#snippet avatar()}
+	{#if page.data.session?.user?.image}
+		<img class="account-menu__avatar" src={page.data.session.user.image} alt="" />
+	{:else}
+		<UserRoundIcon size={20} />
+	{/if}
+{/snippet}
 
-		<div class="account-menu__name">
-			{page.data.session.user?.name ?? m.account()}
-		</div>
-		<DropdownSeparator />
-		<DropdownItem href={localizeHref('/decks')}>{m.my_decks()}</DropdownItem>
-		<DropdownSeparator />
-		<DropdownItem onSelect={() => signout_form?.requestSubmit()}>{m.logout()}</DropdownItem>
-	</Dropdown>
+{#if page.data.session}
+	<div class="account-menu__dropdown">
+		<Dropdown>
+			{#snippet trigger({ props })}
+				<Button {...props} aria-label={m.account()} color="ghost" size="sm">
+					<span class="account-menu__trigger">
+						{@render avatar()}
+						<ChevronDownIcon size={16} />
+					</span>
+				</Button>
+			{/snippet}
+
+			<div class="account-menu__name">
+				{page.data.session.user?.name ?? m.account()}
+			</div>
+			<DropdownSeparator />
+			<DropdownItem href={localizeHref('/decks')}>{m.my_decks()}</DropdownItem>
+			<DropdownSeparator />
+			<DropdownItem onSelect={() => signout_form?.requestSubmit()}>{m.logout()}</DropdownItem>
+		</Dropdown>
+	</div>
+
+	<span class="account-menu__user" aria-hidden="true">
+		{@render avatar()}
+	</span>
 
 	<form
 		bind:this={signout_form}
@@ -46,9 +52,10 @@
 		class="account-menu__signout-form"
 	></form>
 {:else}
-	<Button color="secondary" onclick={() => signIn('nsg-keycloak')}
-		>{m.login()}/{m.register()}</Button
-	>
+	<Button color="secondary" onclick={() => signIn('nsg-keycloak')}>
+		<span class="account-menu__label--wide">{m.login()}/{m.register()}</span>
+		<span class="account-menu__label--narrow">{m.sign_in()}</span>
+	</Button>
 {/if}
 
 <style>
@@ -72,5 +79,33 @@
 
 	.account-menu__signout-form {
 		display: none;
+	}
+
+	.account-menu__dropdown {
+		display: contents;
+	}
+
+	.account-menu__user {
+		display: none;
+		place-items: center;
+		width: 2.25rem;
+		height: 2.25rem;
+	}
+
+	@media (width < 60rem) {
+		.account-menu__dropdown,
+		.account-menu__label--wide {
+			display: none;
+		}
+
+		.account-menu__user {
+			display: grid;
+		}
+	}
+
+	@media (width >= 60rem) {
+		.account-menu__label--narrow {
+			display: none;
+		}
 	}
 </style>
