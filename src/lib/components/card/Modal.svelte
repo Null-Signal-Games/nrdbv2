@@ -9,6 +9,7 @@
 	import Button from '$lib/components/ui/Button.svelte';
 	import { localizeHref } from '$lib/paraglide/runtime';
 	import './card-modal.css';
+	import '$lib/components/ui/modal/modal.css';
 	import { m } from '$lib/paraglide/messages.js';
 
 	interface Props {
@@ -50,9 +51,9 @@
 
 <Dialog.Root {open} {onOpenChange}>
 	<Dialog.Portal>
-		<Dialog.Overlay class="card-modal__overlay" />
+		<Dialog.Overlay class="modal__overlay" />
 		<Dialog.Content
-			class="card-modal"
+			class="modal card-modal"
 			data-id="card-modal"
 			style="--faction: var(--{attributes.faction_id}); --faction-contrast: var(--{attributes.faction_id}-contrast)"
 		>
@@ -63,7 +64,7 @@
 			<div class="card-modal__info">
 				<ModalInfo {card} {printing} />
 
-				<Dialog.Close class="card-modal__close">
+				<Dialog.Close class="modal__close">
 					<XIcon size={16} />
 					<span class="sr-only">{m.close()}</span>
 				</Dialog.Close>
