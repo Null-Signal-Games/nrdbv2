@@ -10,6 +10,7 @@
 		duration?: number;
 		pending?: boolean;
 		disabled?: boolean;
+		class?: string;
 		onclick?: (event: MouseEvent) => unknown;
 		[key: string]: unknown;
 	}
@@ -20,6 +21,7 @@
 		duration = 2000,
 		pending = $bindable(false),
 		disabled = false,
+		class: class_list = '',
 		onclick,
 		...rest
 	}: Props = $props();
@@ -28,6 +30,8 @@
 	const SPINNER_DELAY = 150;
 
 	let loading = $state(false);
+	// True from the moment an async action starts, before the delayed spinner shows
+	let running = false;
 	let showing_feedback = $state(false);
 	let spinner_timer: ReturnType<typeof setTimeout> | undefined;
 	let feedback_timer: ReturnType<typeof setTimeout> | undefined;
@@ -35,6 +39,7 @@
 	const status = $derived(
 		pending || loading ? 'loading' : showing_feedback ? 'feedback' : 'idle'
 	);
+	const busy = $derived(status === 'loading');
 
 	const is_promise = (value: unknown): value is PromiseLike<unknown> =>
 		typeof (value as PromiseLike<unknown>)?.then === 'function';
@@ -47,7 +52,13 @@
 	};
 
 	const handle_click = async (event: MouseEvent) => {
-		if (!onclick || pending || loading) return;
+		// While busy the button stays focusable (aria-disabled rather than disabled), so clicks
+		// and Enter/Space still arrive: ignore them, and stop a submit button resubmitting its form
+		if (busy || running) {
+			event.preventDefault();
+			return;
+		}
+		if (!onclick) return;
 
 		clearTimeout(feedback_timer);
 		showing_feedback = false;
@@ -58,6 +69,7 @@
 			return;
 		}
 
+		running = true;
 		spinner_timer = setTimeout(() => (loading = true), SPINNER_DELAY);
 		try {
 			await result;
@@ -66,6 +78,7 @@
 			console.error('ButtonState action failed:', error);
 		} finally {
 			clearTimeout(spinner_timer);
+			running = false;
 			loading = false;
 		}
 	};
@@ -76,11 +89,17 @@
 	});
 </script>
 
+<!--
+	Loading uses aria-disabled instead of disabled: disabling the focused button would drop
+	keyboard focus to <body>. The `disabled` prop still sets the real attribute.
+-->
 <Button
 	{...rest}
+	class="button-state-root {class_list}"
 	onclick={handle_click}
-	disabled={disabled || status === 'loading'}
-	aria-busy={status === 'loading'}
+	{disabled}
+	aria-disabled={busy || undefined}
+	aria-busy={busy}
 	data-state={status}
 >
 	<span class="button-state" aria-live="polite">
