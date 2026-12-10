@@ -6,7 +6,7 @@ import {
 } from './utils';
 import { CARNIVORE, CONDUIT, COOKBOOK, SURE_GAMBLE } from './cards.fixture';
 import { createMockCard, create_mock_deck } from './test-helpers';
-// import { APP_URL } from '$lib/constants';
+import { APP_URL } from '$lib/constants';
 import type { FileFormat, Set as CardSet } from './types';
 // import { format } from './paraglide/messages';
 
@@ -102,6 +102,46 @@ describe('export_format', async () => {
 				'6 agenda points (between 20 and 21)',
 				'5 cards (min 45)',
 				'Cards up to Honor and Profit'
+			].join('\n')
+		);
+	});
+
+	it('should export decklist in Jinteki.net format', () => {
+		const identity = createMockCard('identity-1', 'Test Identity', ['core'], {
+			card_type_id: 'corp_identity',
+			latest_printing_id: '05003'
+		});
+
+		const agenda = createMockCard('agenda-1', 'Test Agenda', ['core'], {
+			card_type_id: 'agenda'
+		});
+
+		const ice = createMockCard('ice-1', 'Test Ice', ['core'], {
+			card_type_id: 'ice'
+		});
+
+		const decklist = {
+			id: 'deck-1',
+			type: 'decklists',
+			attributes: {
+				name: 'Test Deck',
+				identity_card_id: 'identity-1',
+				card_slots: { 'agenda-1': 3, 'ice-1': 2 },
+				num_cards: 5,
+				influence_spent: 0
+			}
+		};
+
+		const result = export_format(decklist, 'jinteki.net', [identity, agenda, ice]);
+
+		expect(result).toBe(
+			[
+				';; identity-code: 05003',
+				';; title: Test Deck',
+				`;; notes: ${APP_URL}decklist/deck-1`,
+				'',
+				'3 Test Agenda',
+				'2 Test Ice'
 			].join('\n')
 		);
 	});
