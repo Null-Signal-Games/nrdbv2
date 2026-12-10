@@ -5,7 +5,8 @@ import {
 	/* print, download_file, */ validate_markdown
 } from './utils';
 import { CARNIVORE, CONDUIT, COOKBOOK, SURE_GAMBLE } from './cards.fixture';
-import { create_mock_deck } from './test-helpers';
+import { createMockCard, create_mock_deck } from './test-helpers';
+// import { APP_URL } from '$lib/constants';
 import type { FileFormat } from './types';
 // import { format } from './paraglide/messages';
 
@@ -34,6 +35,55 @@ describe('export_format', async () => {
 	it('should export decklist in Markdown format', () => {
 		const result = data_formatted('md');
 		expect(validate_markdown(result as string)).toBe(true);
+	});
+
+	it('should export decklist in plain text format', () => {
+		const identity = createMockCard('identity-1', 'Test Identity', ['core'], {
+			card_type_id: 'corp_identity',
+			faction_id: 'jinteki',
+			card_set_names: ['Honor and Profit']
+		});
+
+		const agenda = createMockCard('agenda-1', 'Test Agenda', ['core'], {
+			card_type_id: 'agenda',
+			faction_id: 'jinteki',
+			card_set_names: ['Core Set']
+		});
+
+		const ice = createMockCard('ice-1', 'Test Ice', ['core'], {
+			card_type_id: 'ice',
+			faction_id: 'weyland_consortium',
+			influence_cost: 1,
+			card_set_names: ['Double Time']
+		});
+
+		const decklist = {
+			id: 'deck-1',
+			type: 'decklists',
+			attributes: {
+				name: 'Test Deck',
+				identity_card_id: 'identity-1',
+				card_slots: { 'agenda-1': 3, 'ice-1': 2 },
+				num_cards: 5,
+				influence_spent: 0
+			}
+		};
+
+		const result = export_format(decklist, 'txt', [identity, agenda, ice]);
+
+		expect(result).toBe(
+			[
+				// `${APP_URL}decklist/deck-1`,
+				'Test Deck',
+				'Identity: Test Identity (Honor and Profit)',
+				'',
+				'Agenda (3)',
+				'3x Test Agenda (Core Set)',
+				'',
+				'Ice (2)',
+				'2x Test Ice (Double Time) ••'
+			].join('\n')
+		);
 	});
 });
 
