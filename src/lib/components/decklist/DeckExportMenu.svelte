@@ -16,8 +16,6 @@
 		{ format: 'md', label: 'Markdown' },
 		{ format: 'json', label: 'JSON' },
 		{ format: 'txt', label: 'TXT' },
-		{ format: 'otcgn', label: 'OCTGN' },
-		{ format: 'bbcode', label: 'BBCode' },
 		{ format: 'jinteki.net', label: 'Jinteki.net' }
 	];
 
