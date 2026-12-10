@@ -1,6 +1,6 @@
 import type { Card, CardGroup, Decklist, FileFormat, Set as CardSet } from '$lib/types';
 
-import { CARD_TYPE_ORDER, NRDB_API_URL } from '$lib/constants';
+import { APP_URL, CARD_TYPE_ORDER, NRDB_API_URL } from '$lib/constants';
 import { card_types } from '$lib/i18n';
 import { computeDeckStats, influenceFor } from '$lib/components/decklist/deck_stats';
 
@@ -338,6 +338,30 @@ const format_to_text = (
 	return lines.join('\n');
 };
 
+const format_to_jintekinet = (decklist: Decklist, groups: CardGroup[]) => {
+	if (!decklist || !decklist.attributes) {
+		return 'Invalid decklist data';
+	}
+
+	const identity = groups.find((group) => group.type.endsWith('_identity'))?.data[0];
+	const lines = [
+		`;; identity-code: ${identity?.attributes.latest_printing_id ?? ''}`,
+		`;; title: ${decklist.attributes.name}`,
+		`;; notes: ${APP_URL}decklist/${decklist.id}`,
+		''
+	];
+
+	for (const group of groups) {
+		if (group.type.endsWith('_identity')) continue;
+
+		for (const card of group.data) {
+			lines.push(`${decklist.attributes.card_slots[card.id] || 0} ${card.attributes.title}`);
+		}
+	}
+
+	return lines.join('\n');
+};
+
 export const export_format = (
 	data: object | object[],
 	format: FileFormat,
@@ -357,9 +381,8 @@ export const export_format = (
 			return data;
 		case 'md':
 			return format_to_markdown(data as Decklist, cards);
-		// TODO: implement formatting logic
 		case 'jinteki.net':
-			return data;
+			return format_to_jintekinet(data as Decklist, group_cards_by_type(cards));
 	}
 };
 
