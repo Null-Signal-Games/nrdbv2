@@ -373,12 +373,6 @@ export const export_format = (
 			return data;
 		case 'txt':
 			return format_to_text(data as Decklist, group_cards_by_type(cards), cards, sets);
-		// TODO: implement formatting logic
-		case 'otcgn':
-			return data;
-		// TODO: implement formatting logic
-		case 'bbcode':
-			return data;
 		case 'md':
 			return format_to_markdown(data as Decklist, cards);
 		case 'jinteki.net':
