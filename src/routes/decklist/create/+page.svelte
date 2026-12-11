@@ -49,8 +49,11 @@
 </script>
 
 {#if identity}
-	<DeckBar bind:name on_change_identity={decklistNav.clearIdentity}>
+	<DeckBar bind:name>
 		{#snippet actions()}
+			<Button color="ghost" size="sm" onclick={decklistNav.clearIdentity}>
+				{m.change_identity()}
+			</Button>
 			<DeckSaveForm
 				draft={{
 					name,
