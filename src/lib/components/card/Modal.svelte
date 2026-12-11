@@ -65,7 +65,7 @@
 
 				<Dialog.Close class="card-modal__close">
 					<XIcon size={16} />
-					<span class="visually-hidden">{m.close()}</span>
+					<span class="sr-only">{m.close()}</span>
 				</Dialog.Close>
 			</div>
 
