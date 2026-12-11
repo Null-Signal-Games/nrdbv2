@@ -28,7 +28,9 @@
 		--card-radius: 4.55% / 3.5%;
 		--card-aspect-ratio: 0.718;
 
-		--font-sans: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+		--font-sans: 'Atkinson Hyperlegible Next',
+		system-ui,
+		sans-serif;
 
 		--font-size-sm: 0.875rem;
 		--font-size-base: 1rem;
@@ -330,7 +332,7 @@
 		}
 	}
 
-	.printer > div {
+	.printer>div {
 		text-align: center;
 		background-size: cover;
 		border-radius: 2.5mm;
@@ -344,7 +346,7 @@
 		overflow: hidden;
 	}
 
-	.printer > div::after {
+	.printer>div::after {
 		width: 100%;
 		height: 100%;
 		inset: 0;
@@ -359,7 +361,7 @@
 		gap: var(--space-2);
 	}
 
-	.root:has(header[data-id='page-header'] + article) > article {
+	.root:has(header[data-id='page-header'] + article)>article {
 		margin-block: var(--page-top) var(--page-bottom);
 	}
 
@@ -413,5 +415,15 @@
 		white-space: nowrap;
 		-webkit-line-clamp: 1;
 		line-clamp: 1;
+	}
+
+	.sr-only {
+		clip: rect(0 0 0 0);
+		clip-path: inset(50%);
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		position: absolute;
+		white-space: nowrap;
 	}
 }
