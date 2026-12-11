@@ -19,11 +19,14 @@ test.describe('Navigation', () => {
 		await expect(navigationLogo(page)).toHaveAttribute('href', '/');
 
 		await navigationLogo(page).click();
-		await page.waitForURL('/');
+		await page.waitForURL('/', { waitUntil: 'commit' });
 	});
 
 	test('Logo href reflects selected locale', async ({ page }) => {
 		await page.goto('/');
+
+		// Changing locale fully reloads the page, and the assertions below need the new document
+		// (and the locale select to be hydrated), so wait for `load` rather than `commit`
 
 		// Check `de` locale
 		await localeSelect(page).selectOption('de');
