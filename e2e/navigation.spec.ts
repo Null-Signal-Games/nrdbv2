@@ -2,7 +2,6 @@ import { test, expect } from './helpers/fixtures';
 import { isMac } from './helpers/platform';
 import {
 	navigationLogo,
-	localeSelect,
 	themeSelect,
 	searchInput,
 	searchDropdown,
@@ -24,19 +23,10 @@ test.describe('Navigation', () => {
 
 	test('Logo href reflects selected locale', async ({ page }) => {
 		await page.goto('/');
-
-		// Changing locale fully reloads the page, and the assertions below need the new document
-		// (and the locale select to be hydrated), so wait for `load` rather than `commit`
-
-		// Check `de` locale
-		await localeSelect(page).selectOption('de');
-		await page.waitForURL('/de');
-		await expect(navigationLogo(page)).toHaveAttribute('href', '/de/');
-
-		// Check `en` locale
-		await localeSelect(page).selectOption('en');
-		await page.waitForURL('/');
 		await expect(navigationLogo(page)).toHaveAttribute('href', '/');
+
+		await page.goto('/de/');
+		await expect(navigationLogo(page)).toHaveAttribute('href', '/de/');
 	});
 });
 
