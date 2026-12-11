@@ -28,7 +28,7 @@
 			style="--color: var(--{faction}); --aspect: {icon_aspect[faction] ?? 1}"
 		>
 			<Icon name={faction} label="" />
-			<span class="factions__label">{factions[faction]}</span>
+			<span class="sr-only">{factions[faction]}</span>
 		</a>
 	{/each}
 </div>
@@ -64,14 +64,5 @@
 		--icon-size: 1.5rem;
 
 		width: calc(var(--icon-size) * var(--aspect));
-	}
-
-	.factions__label {
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		overflow: hidden;
-		clip-path: inset(50%);
-		white-space: nowrap;
 	}
 </style>
