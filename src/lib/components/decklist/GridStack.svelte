@@ -1,6 +1,7 @@
 <script lang="ts">
 	import CardImage from '$lib/components/card/CardImage.svelte';
 	import type { Card } from '$lib/types';
+	import Quantity from '../card/Quantity.svelte';
 
 	interface Props {
 		readonly card: Card;
@@ -20,6 +21,7 @@
 			<CardImage {card} href={null} />
 		</span>
 	{/each}
+	<Quantity value={copies} />
 </span>
 
 <style>

@@ -26,6 +26,7 @@
 	"publisher": "Publisher",
 	"legality": "Legality",
 	"quantity": "Quantity",
+	"quantity_value": "Quantity: {quantity}",
 	"influence": "Influence",
 	"faction": "Faction",
 	"factions": "Factions",
