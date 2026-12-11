@@ -9,6 +9,7 @@ vi.mock('$lib/printings', () => ({ getPrintingById: vi.fn().mockResolvedValue(nu
 
 const render_edit = () =>
 	render(EditDeck, {
+		form: null,
 		data: {
 			locale: 'en' as const,
 			session: null,
@@ -30,5 +31,6 @@ describe('edit deck', () => {
 		await expect
 			.element(page.getByRole('button', { name: 'Hedge Fund, 3 copies' }))
 			.toBeVisible();
+		await expect.element(page.getByRole('button', { name: 'Sign in to save' })).toBeVisible();
 	});
 });
