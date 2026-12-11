@@ -69,7 +69,7 @@
 			>
 				{m.share()}
 			</Button>
-			<DeckExportMenu decklist={data.decklist} cards={data.cards} />
+			<DeckExportMenu decklist={data.decklist} cards={data.cards} sets={data.sets} />
 		{/snippet}
 	</DeckHeader>
 
