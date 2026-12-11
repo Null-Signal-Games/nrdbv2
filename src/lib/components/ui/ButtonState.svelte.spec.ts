@@ -46,17 +46,19 @@ describe('ButtonState', () => {
 
 	it('ignores clicks while its feedback is showing', async () => {
 		const onclick = vi.fn();
-		await render(ButtonState, { children: label, feedback, onclick, duration: 300 });
+		await render(ButtonState, { children: label, feedback, onclick, duration: 1000 });
 
 		await userEvent.click(button());
 		await expect.element(button()).toHaveAttribute('data-state', 'feedback');
 
-		await userEvent.click(button());
-		await userEvent.click(button());
+		const element = button().element() as HTMLButtonElement;
+		element.click();
+		element.click();
 		expect(onclick).toHaveBeenCalledOnce();
+		await expect.element(button()).toHaveAttribute('data-state', 'feedback');
 
 		// Clickable again once the feedback reverts
-		await expect.element(button()).toHaveAttribute('data-state', 'idle');
+		await expect.element(button(), { timeout: 3000 }).toHaveAttribute('data-state', 'idle');
 		await userEvent.click(button());
 		expect(onclick).toHaveBeenCalledTimes(2);
 	});
