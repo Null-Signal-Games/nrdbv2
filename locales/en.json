@@ -283,6 +283,7 @@
 	"the_identity_for_this_deck_could_not_be_found": "The identity for this deck could not be found.",
 	"the_card_database_is_still_loading": "The card database is still loading. Try again.",
 	"edit_deck": "Edit deck [id]",
+	"cancel": "Cancel",
 	"ban_lists": "Ban Lists",
 	"banned": "Banned",
 	"restricted": "Restricted",
