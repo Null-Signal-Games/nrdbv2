@@ -61,7 +61,7 @@
 			</Dialog.Title>
 			<Dialog.Close class="modal__close">
 				<XIcon size={16} />
-				<span class="visually-hidden">{m.close()}</span>
+				<span class="sr-only">{m.close()}</span>
 			</Dialog.Close>
 			<textarea
 				class="deck-export-modal__textarea"
