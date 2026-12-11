@@ -5,6 +5,7 @@
 	import { localizeHref } from '$lib/paraglide/runtime';
 	import {
 		db_ready,
+		openCardModal,
 		search_input,
 		search_mode,
 		search_format,
@@ -137,6 +138,25 @@
 		return () => clearTimeout(error_timer);
 	});
 
+	const open_grid_card = (
+		event: MouseEvent & { currentTarget: HTMLAnchorElement },
+		card: Card
+	) => {
+		if (
+			event.defaultPrevented ||
+			event.button !== 0 ||
+			event.ctrlKey ||
+			event.metaKey ||
+			event.shiftKey ||
+			event.altKey
+		) {
+			return;
+		}
+
+		event.preventDefault();
+		openCardModal(card, { returnFocusTo: event.currentTarget });
+	};
+
 	const on_key_down = (event: KeyboardEvent) => {
 		if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
 			event.preventDefault();
@@ -215,6 +235,8 @@
 					loading="lazy"
 					hasTransition={true}
 					href={localizeHref(`/card/${card.id}`)}
+					aria-haspopup="dialog"
+					onclick={(event) => open_grid_card(event, card)}
 				/>
 			{/each}
 		</div>
