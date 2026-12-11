@@ -2,10 +2,12 @@
 	import type { PageData } from './$types';
 	import Container from '$lib/components/Container.svelte';
 	import Meta from '$lib/components/Meta.svelte';
+	import Button from '$lib/components/ui/Button.svelte';
 	import Printer from '$lib/components/Printer.svelte';
 	import DeckHeader from '$lib/components/decklist/DeckHeader.svelte';
 	import DeckDetails from '$lib/components/decklist/DeckDetails.svelte';
 	import DeckExportMenu from '$lib/components/decklist/DeckExportMenu.svelte';
+	import { localizeHref } from '$lib/paraglide/runtime';
 	import { format_date } from '$lib/utils';
 	import { m } from '$lib/paraglide/messages.js';
 
@@ -26,6 +28,12 @@
 			</p>
 
 			{#snippet actions()}
+				<Button
+					size="sm"
+					href={localizeHref(`/decks/${encodeURIComponent(data.deck.id)}/edit`)}
+				>
+					{m.edit()}
+				</Button>
 				<DeckExportMenu decklist={data.deck} cards={data.cards} sets={data.sets} />
 			{/snippet}
 		</DeckHeader>

@@ -31,5 +31,8 @@ describe('saved deck detail', () => {
 			.toBeVisible();
 		await expect.element(page.getByRole('tab', { name: 'Visual layout' })).toBeVisible();
 		await expect.element(page.getByText(/^Updated [^·]+$/)).toBeVisible();
+		await expect
+			.element(page.getByRole('link', { name: 'Edit' }))
+			.toHaveAttribute('href', `/decks/${deck.id}/edit`);
 	});
 });

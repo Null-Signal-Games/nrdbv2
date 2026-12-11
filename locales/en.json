@@ -284,6 +284,7 @@
 	"the_cards_in_your_deck_could_not_be_loaded": "The cards in your deck could not be loaded. Try again.",
 	"the_identity_for_this_deck_could_not_be_found": "The identity for this deck could not be found.",
 	"the_card_database_is_still_loading": "The card database is still loading. Try again.",
+	"edit": "Edit",
 	"cancel": "Cancel",
 	"ban_lists": "Ban Lists",
 	"banned": "Banned",
