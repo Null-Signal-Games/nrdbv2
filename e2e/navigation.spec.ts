@@ -19,7 +19,7 @@ test.describe('Navigation', () => {
 		await expect(navigationLogo(page)).toHaveAttribute('href', '/');
 
 		await navigationLogo(page).click();
-		await page.waitForURL('/');
+		await page.waitForURL('/', { waitUntil: 'commit' });
 	});
 
 	test('Logo href reflects selected locale', async ({ page }) => {
@@ -27,12 +27,12 @@ test.describe('Navigation', () => {
 
 		// Check `de` locale
 		await localeSelect(page).selectOption('de');
-		await page.waitForURL('/de');
+		await page.waitForURL('/de', { waitUntil: 'commit' });
 		await expect(navigationLogo(page)).toHaveAttribute('href', '/de/');
 
 		// Check `en` locale
 		await localeSelect(page).selectOption('en');
-		await page.waitForURL('/');
+		await page.waitForURL('/', { waitUntil: 'commit' });
 		await expect(navigationLogo(page)).toHaveAttribute('href', '/');
 	});
 });
