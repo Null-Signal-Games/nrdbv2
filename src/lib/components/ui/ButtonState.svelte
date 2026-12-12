@@ -8,6 +8,7 @@
 		children?: Snippet;
 		feedback?: Snippet;
 		duration?: number;
+		spinnerDelay?: number;
 		pending?: boolean;
 		disabled?: boolean;
 		class?: string;
@@ -19,6 +20,7 @@
 		children,
 		feedback,
 		duration = 2000,
+		spinnerDelay = 100,
 		pending = $bindable(false),
 		disabled = false,
 		class: class_list = '',
@@ -26,11 +28,7 @@
 		...rest
 	}: Props = $props();
 
-	// Promises that settle faster than this never show the spinner, avoiding flicker
-	const SPINNER_DELAY = 150;
-
 	let loading = $state(false);
-	// True from the moment an async action starts, before the delayed spinner shows
 	let running = false;
 	let showing_feedback = $state(false);
 	let spinner_timer: ReturnType<typeof setTimeout> | undefined;
@@ -52,7 +50,7 @@
 	};
 
 	const handle_click = async (event: MouseEvent) => {
-		// ignore all clicks until the button action has completed (idle state)
+		// ignore all clicks until the button action completes (from idle)
 		if (status !== 'idle' || running) {
 			event.preventDefault();
 			return;
@@ -66,7 +64,8 @@
 		}
 
 		running = true;
-		spinner_timer = setTimeout(() => (loading = true), SPINNER_DELAY);
+		spinner_timer = setTimeout(() => (loading = true), spinnerDelay);
+
 		try {
 			await result;
 			show_feedback();
@@ -85,10 +84,6 @@
 	});
 </script>
 
-<!--
-	Loading uses aria-disabled instead of disabled: disabling the focused button would drop
-	keyboard focus to <body>. The `disabled` prop still sets the real attribute.
--->
 <Button
 	{...rest}
 	class="button-state-root {class_list}"
