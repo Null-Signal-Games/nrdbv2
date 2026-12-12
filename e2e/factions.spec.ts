@@ -11,12 +11,12 @@ test.describe('/factions', () => {
 		}
 	});
 
-	test('Navigate to each faction', async ({ page }) => {
-		for (const faction of FACTIONS) {
+	for (const faction of FACTIONS) {
+		test(`Navigate to ${faction}`, async ({ page }) => {
 			await page.goto(`/factions`);
 			const faction_link = page.locator(`#main a[href="/faction/${faction}"]`);
 			await faction_link.click();
-			await page.waitForURL(`/faction/${faction}`);
-		}
-	});
+			await page.waitForURL(`/faction/${faction}`, { waitUntil: 'commit' });
+		});
+	}
 });

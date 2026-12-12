@@ -11,7 +11,7 @@ test.describe('Factions', () => {
 
 		await expect(faction).toBeVisible();
 		await faction.click();
-		await page.waitForURL(/\/faction\/\w+/);
+		await page.waitForURL(/\/faction\/\w+/, { waitUntil: 'commit' });
 	});
 });
 

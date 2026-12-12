@@ -21,7 +21,7 @@
 		<label class="printing" title={label}>
 			<input
 				type="radio"
-				class="visually-hidden"
+				class="sr-only"
 				{name}
 				value={printing.id}
 				checked={printing.id === selected_id}
@@ -100,14 +100,5 @@
 		width: 100%;
 		aspect-ratio: var(--card-aspect-ratio);
 		border-radius: 2px;
-	}
-
-	.visually-hidden {
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		overflow: hidden;
-		clip-path: inset(50%);
-		white-space: nowrap;
 	}
 </style>

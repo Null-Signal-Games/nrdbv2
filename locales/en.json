@@ -26,6 +26,7 @@
 	"publisher": "Publisher",
 	"legality": "Legality",
 	"quantity": "Quantity",
+	"quantity_value": "Quantity: {quantity}",
 	"influence": "Influence",
 	"faction": "Faction",
 	"factions": "Factions",
@@ -366,5 +367,10 @@
 	"published_reviews": "Published reviews",
 	"min": "min",
 	"copy": "copy",
-	"copies": "copies"
+	"copies": "copies",
+	"download": "Download",
+	"downloading": "Downloading",
+	"copied": "Copied",
+	"copy_to_clipboard": "Copy to clipboard",
+	"export_format": "Export {format}"
 }

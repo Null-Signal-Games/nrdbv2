@@ -21,7 +21,7 @@
 	{/if}
 	<span class="card-cost__value">{cost}</span>
 </span>
-<span class="visually-hidden">{m.cost_value({ cost })}</span>
+<span class="sr-only">{m.cost_value({ cost })}</span>
 
 <style>
 	.card-cost {
@@ -52,14 +52,5 @@
 		font-size: var(--font-size-base);
 		font-weight: var(--font-weight-bold);
 		line-height: 1;
-	}
-
-	.visually-hidden {
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		overflow: hidden;
-		clip-path: inset(50%);
-		white-space: nowrap;
 	}
 </style>

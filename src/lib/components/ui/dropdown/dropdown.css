@@ -48,6 +48,18 @@
 	}
 }
 
+@media (pointer: coarse) {
+	.dropdown {
+		--dropdown-item-padding: 0.75rem 1rem;
+
+		font-size: var(--font-size-base);
+	}
+
+	.dropdown__heading {
+		padding: 0.5rem 1rem 0.25rem;
+	}
+}
+
 @media (prefers-contrast: more), (forced-colors: active) {
 	.dropdown__item[data-highlighted] {
 		outline: 2px solid var(--text);

@@ -4,7 +4,7 @@ export type Publishers = 'null_signal_games' | 'fantasy_flight_games';
 
 export type Formats = 'eternal' | 'ram' | 'snapshot' | 'standard' | 'startup' | 'system_gateway';
 
-export type FileFormat = 'json' | 'txt' | 'otcgn' | 'bbcode' | 'md' | 'jinteki.net';
+export type FileFormat = 'json' | 'txt' | 'md' | 'jinteki.net';
 
 export type CardTypeIds =
 	| 'agenda'

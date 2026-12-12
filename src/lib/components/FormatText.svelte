@@ -49,7 +49,7 @@
 					<abbr class="icon-a11y" title={value}>
 						<Icon name={value} size="sm" />
 						<!-- TODO: i18n visually hidden text -->
-						<span class="visually-hidden">{segment}</span>
+						<span class="sr-only">{segment}</span>
 					</abbr>
 				{:else}
 					<span>{@html segment}</span>
@@ -58,15 +58,3 @@
 		</p>
 	{/each}
 </div>
-
-<style>
-	.visually-hidden {
-		clip: rect(0 0 0 0);
-		clip-path: inset(50%);
-		height: 1px;
-		overflow: hidden;
-		position: absolute;
-		white-space: nowrap;
-		width: 1px;
-	}
-</style>

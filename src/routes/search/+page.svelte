@@ -195,7 +195,7 @@
 
 <Container class="search-results" data-id="search-results">
 	{#if is_first_load}
-		<p class="visually-hidden" aria-live="polite">{m.searching()}</p>
+		<p class="sr-only" aria-live="polite">{m.searching()}</p>
 		<div class="card-grid" aria-hidden="true">
 			{#each Array(12) as _, index (index)}
 				<Ghost aspect="5/7" card />
@@ -253,14 +253,5 @@
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
 		gap: var(--space-4);
-	}
-
-	.visually-hidden {
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		overflow: hidden;
-		clip-path: inset(50%);
-		white-space: nowrap;
 	}
 </style>
