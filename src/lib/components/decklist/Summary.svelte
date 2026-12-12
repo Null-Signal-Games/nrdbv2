@@ -45,6 +45,7 @@
 		grid-template-columns: 1fr 3fr;
 		gap: var(--space-6);
 		align-items: start;
+		margin-block-end: var(--space-6);
 	}
 
 	.summary__details {
