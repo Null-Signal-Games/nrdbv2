@@ -4,6 +4,7 @@ import { APP_URL, CARD_TYPE_ORDER, NRDB_API_URL } from '$lib/constants';
 import { card_types } from '$lib/i18n';
 import { localizeHref } from '$lib/paraglide/runtime';
 import { computeDeckStats, influenceFor } from '$lib/components/decklist/deck_stats';
+import { APP_NAME } from '$lib/constants';
 
 export const isCurrentPath = (pathname: string, url: string): boolean => {
 	const normalize = (path: string) => path.replace(/\/$/, '') || '/';
@@ -117,7 +118,7 @@ export const share = async (config: ShareData): Promise<boolean> => {
 
 	try {
 		await navigator.share({
-			title: config.title,
+			title: `${config.title} - ${APP_NAME}`,
 			text: config.text,
 			url: config.url
 		});
