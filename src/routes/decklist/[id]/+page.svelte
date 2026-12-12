@@ -61,7 +61,7 @@
 				</Button>
 			{/each}
 			<Share
-				title={attributes.name}
+				title={`"${attributes.name}" ${m.decklist_by({ user: attributes.user_id })}`}
 				text={m.decklist_by({ user: attributes.user_id })}
 				url={public_url}
 				label={m.share()}
