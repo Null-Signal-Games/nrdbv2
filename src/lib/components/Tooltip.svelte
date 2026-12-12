@@ -1,15 +1,15 @@
 <script lang="ts">
 	import { tooltip, tooltip_hover } from '$lib/store';
-	import { onMount, tick } from 'svelte';
-	import CardImage from '$lib/components/card/CardImage.svelte';
+	import { onMount, tick, type Snippet } from 'svelte';
 	import { page } from '$app/state';
 	import { dev } from '$app/environment';
-	import Icon from './Icon.svelte';
-	import Influence from './Influence.svelte';
-	import FormatText from './FormatText.svelte';
-	import { localizeHref } from '$lib/paraglide/runtime';
-	import { card_types } from '$lib/i18n';
-	import { m } from '$lib/paraglide/messages.js';
+
+	interface Props {
+		label: string;
+		children?: Snippet;
+	}
+
+	let { label, children }: Props = $props();
 
 	let tooltip_element: HTMLElement | undefined = $state();
 	let is_over_tooltip = $state(false);
@@ -137,7 +137,7 @@
 		tooltip.set({
 			element: null,
 			visible: false,
-			card: null,
+			content: null,
 			position: { x: 0, y: 0 }
 		});
 		bridge_points = '';
@@ -187,9 +187,18 @@
 		};
 		window.addEventListener('keydown', on_key_down);
 
+		const resize_observer = new ResizeObserver(() => {
+			if ($tooltip.visible) {
+				adjusted_position = calculate_adjusted_position();
+				update_bridge();
+			}
+		});
+		if (tooltip_element) resize_observer.observe(tooltip_element);
+
 		return () => {
 			window.removeEventListener('scroll', hide_tooltip);
 			window.removeEventListener('keydown', on_key_down);
+			resize_observer.disconnect();
 		};
 	});
 </script>
@@ -204,39 +213,11 @@
 	onmouseenter={handle_mouse_enter_tooltip}
 	onmouseleave={handle_mouse_leave_tooltip}
 	role="dialog"
-	aria-label={m.card_preview()}
+	aria-label={label}
 	tabindex="-1"
 >
-	{#if $tooltip?.card}
-		<div class="tooltip__image">
-			<CardImage card={$tooltip.card} />
-		</div>
-		<div class="tooltip__meta">
-			<div>
-				<p>
-					<a href={localizeHref(`/card/${$tooltip.card?.id}`)}
-						>{$tooltip.card?.attributes.title}</a
-					>
-				</p>
-				<span>
-					<Icon name={$tooltip.card.attributes.card_type_id} size="sm" />
-					{card_types[$tooltip.card.attributes.card_type_id]}
-				</span>
-				{#if $tooltip.card.attributes.influence_cost}
-					<Influence
-						text={true}
-						count={$tooltip.card.attributes.influence_cost}
-						theme={$tooltip.card.attributes.faction_id}
-						total={true}
-					/>
-				{/if}
-			</div>
-			{#if $tooltip.card.attributes.text}
-				<div data-faction-theme={$tooltip.card.attributes.faction_id}>
-					<FormatText text={$tooltip.card.attributes.text} />
-				</div>
-			{/if}
-		</div>
+	{#if $tooltip.visible}
+		{@render children?.()}
 	{/if}
 
 	{#if $tooltip.visible && bridge_points}
@@ -253,7 +234,6 @@
 </div>
 
 <style>
-	/* Temporary styles */
 	.tooltip {
 		--spacing: 0.25rem;
 		--caret: calc(var(--spacing) * 2);
@@ -302,10 +282,6 @@
 	.tooltip::after {
 		border-width: calc(var(--spacing) * 2.5);
 		border-color: var(--foreground) transparent transparent transparent;
-	}
-
-	.tooltip__image {
-		max-width: 140px;
 	}
 
 	.tooltip-bridge {
