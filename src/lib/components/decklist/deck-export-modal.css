@@ -1,0 +1,62 @@
+/* Export-modal-specific styles; shared modal shell lives in ui/modal/modal.css */
+
+.deck-export-modal {
+	display: grid;
+	gap: var(--space-3);
+	box-sizing: border-box;
+	width: calc(100% - 2rem);
+	max-width: 48rem;
+	padding: 1.5rem;
+	background-color: var(--foreground);
+	border: 1px solid var(--border);
+}
+
+.deck-export-modal__title {
+	margin: 0;
+	font-size: var(--font-size-xl);
+	font-weight: var(--font-weight-bold);
+	line-height: var(--leading-tight);
+}
+
+.deck-export-modal__textarea {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 24rem;
+	max-height: 60vh;
+	padding: var(--space-2);
+	resize: vertical;
+	overflow: auto;
+	color: var(--text);
+	background-color: var(--background);
+	border: 1px solid var(--border);
+	font-family: monospace;
+	font-size: var(--font-size-sm);
+}
+
+.deck-export-modal__actions {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: var(--space-2);
+}
+
+/* Stack both button labels in one grid cell so the button keeps a constant width */
+.deck-export-modal__stacked-labels {
+	display: inline-grid;
+}
+
+.deck-export-modal__stacked-label {
+	grid-area: 1 / 1;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--space-1);
+	transition:
+		opacity var(--transition),
+		visibility var(--transition);
+}
+
+.deck-export-modal__stacked-label--hidden {
+	opacity: 0;
+	visibility: hidden;
+}

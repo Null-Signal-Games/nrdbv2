@@ -2,16 +2,13 @@ import { error } from '@sveltejs/kit';
 import { NRDB_API_URL } from '$lib/constants';
 import { fetch_card_sets } from '$lib/server/card_sets';
 import { cache_guard } from '$lib/server/guard';
-import { fetch_private } from '$lib/server/private_api';
+import { fetchDeck } from '$lib/server/decks';
 import type { PageServerLoad } from './$types';
-import type { Card, CollectionResponse, Decklist, SingleResponse } from '$lib/types';
+import type { Card, CollectionResponse, Decklist } from '$lib/types';
 import { m } from '$lib/paraglide/messages.js';
 
 export const load: PageServerLoad = async (event) => {
-	const response = await fetch_private(event, `/decks/${encodeURIComponent(event.params.id)}`);
-	if (!response.ok) error(response.status, m.your_deck_could_not_be_loaded());
-
-	const { data: deck }: SingleResponse<Decklist> = await response.json();
+	const deck = await fetchDeck(event, event.params.id);
 
 	const deck_cards = await cache_guard(event.cookies, () => fetch_deck_cards(event.fetch, deck));
 

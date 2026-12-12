@@ -313,9 +313,7 @@
 			<div class="builder__search-controls">
 				<div class="builder__search-row">
 					<form class="builder__search-form" onsubmit={on_search_submit}>
-						<label class="builder__visually-hidden" for="deck-search"
-							>{m.find_cards()}</label
-						>
+						<label class="sr-only" for="deck-search">{m.find_cards()}</label>
 						<GhostText
 							id="deck-search"
 							type="search"
@@ -371,7 +369,7 @@
 			<p>{active_tab_label}</p>
 		{/if}
 
-		<p class="builder__visually-hidden" role="status">{status_message}</p>
+		<p class="sr-only" role="status">{status_message}</p>
 	</div>
 </div>
 
@@ -467,15 +465,6 @@
 		display: flex;
 		align-items: center;
 		gap: var(--space-4);
-	}
-
-	.builder__visually-hidden {
-		position: absolute;
-		inline-size: 1px;
-		block-size: 1px;
-		overflow: hidden;
-		clip-path: inset(50%);
-		white-space: nowrap;
 	}
 
 	.builder__tabs {

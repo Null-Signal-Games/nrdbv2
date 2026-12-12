@@ -98,6 +98,12 @@
 		cursor: pointer;
 	}
 
+	@media (prefers-contrast: no-preference) {
+		.deck-grid__card:where(:hover, :focus) :global(.quantity) {
+			opacity: 0;
+		}
+	}
+
 	.deck-grid__card:focus-visible {
 		outline: 3px solid currentColor;
 		outline-offset: 4px;

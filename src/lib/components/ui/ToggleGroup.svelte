@@ -8,6 +8,7 @@
 
 <script lang="ts" generics="T extends string">
 	import { type Snippet } from 'svelte';
+	import './toggle-group.css';
 
 	interface BaseProps {
 		options: ToggleOption<T>[];
@@ -134,83 +135,3 @@
 		</button>
 	{/each}
 </div>
-
-<style>
-	.toggle-group {
-		display: inline-flex;
-	}
-
-	.toggle {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		gap: var(--space-2);
-		box-sizing: border-box;
-		min-height: 2.25rem;
-		padding: 0.375rem 1rem;
-		font-family: inherit;
-		font-size: var(--font-size-sm);
-		font-weight: var(--font-weight-medium);
-		line-height: var(--leading-tight);
-		color: var(--text-muted);
-		background: transparent;
-		border: 1px solid var(--border);
-		cursor: pointer;
-		transition:
-			background-color 120ms ease,
-			border-color 120ms ease,
-			color 120ms ease;
-
-		&:hover {
-			color: var(--text);
-		}
-
-		&:focus-visible {
-			outline: 2px solid var(--text);
-			outline-offset: 2px;
-		}
-
-		&.toggle--sm {
-			min-height: 2rem;
-			padding: 0.25rem 0.75rem;
-		}
-
-		&.toggle--on {
-			color: var(--text);
-			background: color-mix(in srgb, var(--color, var(--text)) 15%, transparent);
-		}
-
-		&.toggle--icon {
-			padding: 0.375rem 0.5rem;
-			color: var(--color, var(--text-muted));
-		}
-
-		&.toggle--plain {
-			min-width: 1.75rem;
-			min-height: 1.625rem;
-			padding: 0 0.25rem;
-			border: 0;
-
-			&:hover {
-				color: var(--text);
-				background: var(--field);
-			}
-
-			&.toggle--on {
-				color: var(--foreground);
-				background: var(--text);
-				font-weight: var(--font-weight-bold);
-			}
-		}
-	}
-
-	@media (prefers-reduced-motion) {
-		.toggle {
-			transition: none;
-		}
-	}
-
-	.toggle-group .toggle + .toggle {
-		border-left: none;
-	}
-</style>

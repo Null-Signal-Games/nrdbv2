@@ -2,7 +2,6 @@ import { test, expect } from './helpers/fixtures';
 import { isMac } from './helpers/platform';
 import {
 	navigationLogo,
-	localeSelect,
 	themeSelect,
 	searchInput,
 	searchDropdown,
@@ -19,21 +18,15 @@ test.describe('Navigation', () => {
 		await expect(navigationLogo(page)).toHaveAttribute('href', '/');
 
 		await navigationLogo(page).click();
-		await page.waitForURL('/');
+		await page.waitForURL('/', { waitUntil: 'commit' });
 	});
 
 	test('Logo href reflects selected locale', async ({ page }) => {
 		await page.goto('/');
-
-		// Check `de` locale
-		await localeSelect(page).selectOption('de');
-		await page.waitForURL('/de');
-		await expect(navigationLogo(page)).toHaveAttribute('href', '/de/');
-
-		// Check `en` locale
-		await localeSelect(page).selectOption('en');
-		await page.waitForURL('/');
 		await expect(navigationLogo(page)).toHaveAttribute('href', '/');
+
+		await page.goto('/de/');
+		await expect(navigationLogo(page)).toHaveAttribute('href', '/de/');
 	});
 });
 

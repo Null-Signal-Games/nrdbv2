@@ -43,7 +43,7 @@ describe('Decklist Grid', () => {
 		expect(eventCard.element().querySelectorAll('img')).toHaveLength(3);
 		expect(hardwareCard.element().querySelectorAll('img')).toHaveLength(2);
 		expect(document.querySelectorAll('.deck-grid a')).toHaveLength(0);
-		expect(eventCard.element().textContent?.trim()).toBe('');
+		expect((eventCard.element() as HTMLElement).innerText.trim()).toBe('');
 		expect(page.getByRole('button', { name: /Zahya/ }).query()).toBeNull();
 	});
 
