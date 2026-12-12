@@ -1,18 +1,5 @@
-<script lang="ts">
-	import type { FactionIds, CardTypeIds } from '$lib/types';
-
-	interface Props {
-		// TODO(types): refactor `string` to specific icon names later
-		name: FactionIds | CardTypeIds | string;
-		size?: 'inline' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'fill' | 'none';
-		class?: string;
-		label?: string;
-		theme?: FactionIds;
-	}
-
-	let { name, size = 'md', class: class_list = '', label = name, theme }: Props = $props();
-
-	const icons: Record<Props['name'], string> = {
+<script module lang="ts">
+	const icons: Record<string, string> = {
 		adam: 'faction-adam',
 		anarch: 'faction-anarch',
 		apex: 'faction-apex',
@@ -93,6 +80,23 @@
 		system_core_2019: 'set-system_core_2019',
 		system_update_2021: 'set-system_update_2021'
 	};
+
+	export const icon_names = Object.keys(icons);
+</script>
+
+<script lang="ts">
+	import type { FactionIds, CardTypeIds } from '$lib/types';
+
+	interface Props {
+		// TODO(types): refactor `string` to specific icon names later
+		name: FactionIds | CardTypeIds | string;
+		size?: 'inline' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'fill' | 'none';
+		class?: string;
+		label?: string;
+		theme?: FactionIds;
+	}
+
+	let { name, size = 'md', class: class_list = '', label = name, theme }: Props = $props();
 </script>
 
 {#snippet svg_path(value: string)}
