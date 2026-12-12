@@ -14,10 +14,14 @@ export const DEFAULT_SEARCH_FORMAT: DeckFormat = 'standard';
 
 export const search_format = writable<DeckFormat>(DEFAULT_SEARCH_FORMAT);
 
+export type TooltipContent =
+	| { kind: 'card'; card: Card | Printing }
+	| { kind: 'decklist'; decklist_id: string };
+
 export const tooltip = writable<{
 	element: HTMLElement | null;
 	visible: boolean;
-	card: Card | Printing | null;
+	content: TooltipContent | null;
 	position: {
 		x: number;
 		y: number;
@@ -25,7 +29,7 @@ export const tooltip = writable<{
 }>({
 	element: null,
 	visible: false,
-	card: null,
+	content: null,
 	position: {
 		x: 0,
 		y: 0
