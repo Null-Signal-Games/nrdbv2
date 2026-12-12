@@ -8,7 +8,7 @@ interface ActiveCardPoolRow {
 	card_pool_id: string;
 }
 
-export const loadBuilderCatalog = async (identity_id: string | null) => {
+const loadBuilderCatalog = async (identity_id: string | null) => {
 	const [factions, identities, activeCardPoolRows] = await Promise.all([
 		sql<FactionRow>`SELECT * FROM factions`,
 		sql<UnifiedCardRow>`SELECT * FROM unified_cards WHERE card_type_id IN ('corp_identity', 'runner_identity')`,
@@ -39,3 +39,13 @@ export const loadBuilderCatalog = async (identity_id: string | null) => {
 		active_card_pool_ids
 	};
 };
+
+type BuilderCatalog = NonNullable<Awaited<ReturnType<typeof loadBuilderCatalog>>>;
+
+export const resolveBuilderCatalog = async <T extends Partial<BuilderCatalog>>(
+	data: T,
+	identity_id: string | null
+) =>
+	data.factions && data.cards && data.side_cards && data.active_card_pool_ids
+		? data
+		: { ...data, ...(await loadBuilderCatalog(identity_id)) };
