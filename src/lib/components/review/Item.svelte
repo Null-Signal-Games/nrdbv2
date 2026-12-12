@@ -4,6 +4,7 @@
 	import Icon from '$lib/components/Icon.svelte';
 	import type { Review } from '$lib/types';
 	import { localizeHref } from '$lib/paraglide/runtime';
+	import { m } from '$lib/paraglide/messages.js';
 
 	interface Props {
 		review: Review;
@@ -34,12 +35,12 @@
 			type="button"
 			class="review__action"
 			aria-pressed="false"
-			aria-label="Like ({review.attributes.votes})"
+			aria-label={m.like_value({ votes: review.attributes.votes })}
 		>
 			<Icon name="heart" size="sm" label="" />
 			{review.attributes.votes}
 		</button>
-		<button type="button" class="review__action">Reply</button>
+		<button type="button" class="review__action">{m.reply()}</button>
 	</div>
 
 	{#if review.attributes.comments.length > 0}

@@ -5,6 +5,7 @@
 	import { localizeHref } from '$lib/paraglide/runtime';
 	import Container from '$lib/components/Container.svelte';
 	import Meta from '$lib/components/Meta.svelte';
+	import { m } from '$lib/paraglide/messages.js';
 
 	interface Props {
 		data: PageServerData & PageData;
@@ -13,9 +14,9 @@
 	let { data }: Props = $props();
 </script>
 
-<Meta title="Formats" />
+<Meta title={m.formats()} />
 
-<Header title="Formats" />
+<Header title={m.formats()} />
 
 <Container>
 	<ul>

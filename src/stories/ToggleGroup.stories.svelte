@@ -16,6 +16,13 @@
 		{ value: 'shaper', label: 'Shaper', color: 'var(--shaper)' }
 	];
 
+	const quantity_options: ToggleOption[] = [
+		{ value: '0', label: '0' },
+		{ value: '1', label: '1' },
+		{ value: '2', label: '2' },
+		{ value: '3', label: '3' }
+	];
+
 	const { Story } = defineMeta({
 		title: 'Components/ToggleGroup',
 		component: ToggleGroup,
@@ -34,6 +41,10 @@
 				control: { type: 'inline-radio' },
 				options: ['sm', 'md']
 			},
+			variant: {
+				control: { type: 'inline-radio' },
+				options: ['outline', 'plain']
+			},
 			icon_only: {
 				control: { type: 'boolean' }
 			},
@@ -45,6 +56,7 @@
 			options: type_options,
 			label: 'Card type',
 			size: 'md',
+			variant: 'outline',
 			icon_only: false,
 			multiple: false
 		}
@@ -57,6 +69,7 @@
 	let colored_selected = $state<string | null>('anarch');
 	let icon_selected = $state<string | null>('anarch');
 	let selection = $state<string[]>(['hardware', 'program']);
+	let quantity = $state<string | null>('2');
 </script>
 
 <Story name="Default">
@@ -108,5 +121,19 @@
 				<Icon name={toggle_option.value} size="sm" label="" />
 			{/snippet}
 		</ToggleGroup>
+	{/snippet}
+</Story>
+
+<Story
+	name="Plain"
+	args={{ label: 'Copies in deck', options: quantity_options, size: 'sm', variant: 'plain' }}
+>
+	{#snippet template(args)}
+		<ToggleGroup
+			{...args}
+			multiple={false}
+			selected={quantity}
+			onselect={(value) => (quantity = value)}
+		/>
 	{/snippet}
 </Story>

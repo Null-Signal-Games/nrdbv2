@@ -11,7 +11,12 @@
 	import DeckExportMenu from '$lib/components/decklist/DeckExportMenu.svelte';
 	import DeckHeader from '$lib/components/decklist/DeckHeader.svelte';
 	import DeckDetails from '$lib/components/decklist/DeckDetails.svelte';
+	import {
+		DECK_DETAILS_TABS,
+		type DeckDetailsTabId
+	} from '$lib/components/decklist/decklist_tabs';
 	import DeckWriteup from '$lib/components/decklist/DeckWriteup.svelte';
+	import { m } from '$lib/paraglide/messages.js';
 
 	interface Props {
 		data: {
@@ -24,11 +29,12 @@
 	}
 
 	let { data }: Props = $props();
+	let active_tab = $state<DeckDetailsTabId>(DECK_DETAILS_TABS[0].value);
 
 	const attributes = $derived(data.decklist.attributes);
 	const social = [
-		{ name: 'heart', label: 'Likes' },
-		{ name: 'star', label: 'Favourites' }
+		{ name: 'heart', label: m.likes() },
+		{ name: 'star', label: m.favourites() }
 	];
 
 	const public_url = $derived(to_public_url(localizeHref(`/decklist/${data.decklist.id}`)));
@@ -39,7 +45,8 @@
 <Container class="decklist">
 	<DeckHeader identity={data.identity} name={attributes.name}>
 		<p class="decklist__byline">
-			by <a href={localizeHref(`/profile/${attributes.user_id}`)}>{attributes.user_id}</a>
+			{m.by()}
+			<a href={localizeHref(`/profile/${attributes.user_id}`)}>{attributes.user_id}</a>
 			&middot;
 			<time datetime={attributes.created_at}>{format_date(attributes.created_at)}</time>
 		</p>
@@ -55,21 +62,28 @@
 			{/each}
 			<Share
 				title={attributes.name}
-				text={`Decklist by ${attributes.user_id}`}
+				text={m.decklist_by({ user: attributes.user_id })}
 				url={public_url}
+				label={m.share()}
 				size="sm"
 			/>
-			<DeckExportMenu decklist={data.decklist} cards={data.cards} />
+			<DeckExportMenu decklist={data.decklist} cards={data.cards} sets={data.sets} />
 		{/snippet}
 	</DeckHeader>
 
-	<div class="decklist__body" class:decklist__body--writeup={data.writeup}>
+	<div
+		class="decklist__body"
+		class:decklist__body--writeup={data.writeup &&
+			active_tab !== 'table' &&
+			active_tab !== 'packs'}
+	>
 		<div class="decklist__deck">
 			<DeckDetails
 				identity={data.identity}
 				decklist={data.decklist}
 				cards={data.cards}
 				sets={data.sets}
+				bind:active_tab
 			/>
 		</div>
 

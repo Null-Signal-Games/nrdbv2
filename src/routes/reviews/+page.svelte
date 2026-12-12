@@ -4,14 +4,15 @@
 	import { localizeHref } from '$lib/paraglide/runtime';
 	import Container from '$lib/components/Container.svelte';
 	import Meta from '$lib/components/Meta.svelte';
+	import { m } from '$lib/paraglide/messages.js';
 
 	let { data }: { data: { reviews: Review[] } } = $props();
 </script>
 
-<Meta title="Reviews" />
+<Meta title={m.reviews()} />
 
 {#if data.reviews}
-	<Header title="Reviews" />
+	<Header title={m.reviews()} />
 
 	<Container>
 		<ul>

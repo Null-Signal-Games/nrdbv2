@@ -1,47 +1,11 @@
-.card-modal__overlay {
-	position: fixed;
-	inset: 0;
-	z-index: 100;
-	background-color: rgba(0, 0, 0, var(--backdrop-transparency));
-	backdrop-filter: blur(4px);
-	animation: fade-in var(--transition);
-}
-
 .card-modal {
 	--card-modal-inset: 1rem;
 	--card-modal-art: 350px;
 
-	position: fixed;
-	top: 50%;
-	left: 50%;
-	translate: -50% -50%;
-	z-index: 101;
 	display: grid;
 	grid-template-columns: var(--card-modal-art) minmax(0, 1fr);
 	width: calc(100% - 2 * var(--card-modal-inset));
 	max-width: calc(2 * var(--card-modal-art) + var(--card-modal-inset));
-	max-height: calc(100dvh - 2 * var(--card-modal-inset));
-	overflow-y: auto;
-	overscroll-behavior: contain;
-	color: var(--text);
-	animation: modal var(--transition);
-}
-
-@keyframes modal {
-	from {
-		scale: 0.95;
-	}
-
-	to {
-		scale: 1;
-	}
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.card-modal__overlay,
-	.card-modal {
-		animation: unset;
-	}
 }
 
 .card-modal__actions {
@@ -159,36 +123,6 @@
 	text-decoration: underline;
 }
 
-.card-modal__close {
-	position: absolute;
-	top: 0.5rem;
-	right: 0.5rem;
-	z-index: 1;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	width: 2rem;
-	height: 2rem;
-	padding: 0;
-	color: var(--text-muted);
-	background: none;
-	border: none;
-	cursor: pointer;
-}
-
-.card-modal__close:hover {
-	color: var(--text);
-}
-
-.card-modal .visually-hidden {
-	position: absolute;
-	width: 1px;
-	height: 1px;
-	overflow: hidden;
-	clip-path: inset(50%);
-	white-space: nowrap;
-}
-
 @media (max-width: 768px) {
 	.card-modal {
 		grid-template-columns: minmax(0, 1fr);
@@ -209,7 +143,7 @@
 		padding-inline-end: 2.75rem;
 	}
 
-	.card-modal__close {
+	.card-modal .modal__close {
 		width: 2.75rem;
 		height: 2.75rem;
 	}

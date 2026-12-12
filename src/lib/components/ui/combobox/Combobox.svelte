@@ -15,6 +15,7 @@
 
 <script lang="ts" generics="T extends ComboboxItem">
 	import { Combobox as BitsCombobox } from 'bits-ui';
+	import { m } from '$lib/paraglide/messages.js';
 	import ComboboxChip from './ComboboxChip.svelte';
 	import ComboboxListbox from './ComboboxListbox.svelte';
 
@@ -33,7 +34,7 @@
 		onchange,
 		search,
 		label,
-		placeholder = 'Search...',
+		placeholder = m.search_placeholder(),
 		disabled = false,
 		max_results = 10
 	}: Props = $props();
@@ -132,7 +133,11 @@
 	</div>
 
 	{#if is_listbox_visible}
-		<ComboboxListbox items={candidates} anchor={field_element} label={`${label} results`} />
+		<ComboboxListbox
+			items={candidates}
+			anchor={field_element}
+			label={m.combobox_results({ label })}
+		/>
 	{/if}
 </BitsCombobox.Root>
 

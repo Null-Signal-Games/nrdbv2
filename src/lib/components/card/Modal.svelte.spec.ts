@@ -2,6 +2,7 @@ import { page } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { CARNIVORE, OFFWORLD_OFFICE, PING, SURE_GAMBLE } from '$lib/cards.fixture';
+import { m } from '$lib/paraglide/messages.js';
 import { SURE_GAMBLE_30030 } from '$lib/printings.fixture';
 import { createMockPrinting } from '$lib/test-helpers';
 import type { Printing } from '$lib/types';
@@ -47,7 +48,7 @@ describe('Card Modal', () => {
 			.toBeInTheDocument();
 		await expect.element(page.getByText('Gain 9')).toBeVisible();
 		await vi.waitFor(() => expect(getPrintingByIdMock).toHaveBeenCalledWith('30030'));
-		expect(document.body.textContent).not.toContain('Illustrated by');
+		expect(document.body.textContent).not.toContain(m.illustrated_by());
 	});
 
 	it('hydrates Printing metadata after rendering the Card', async () => {
@@ -135,7 +136,14 @@ describe('Card Modal', () => {
 
 		await expect.element(page.getByText('4 / 2', { exact: true })).toBeVisible();
 		await expect
-			.element(page.getByText('Advancement requirement: 4 and agenda points: 2'))
+			.element(
+				page.getByText(
+					m.advancement_requirement_and_agenda_points({
+						advancement_requirement: '4',
+						agenda_points: 2
+					})
+				)
+			)
 			.toBeInTheDocument();
 	});
 
@@ -146,9 +154,13 @@ describe('Card Modal', () => {
 			onOpenChange: () => {}
 		});
 
-		await expect.element(page.getByText('1 strength', { exact: true })).toBeVisible();
+		await expect
+			.element(page.getByText(m.strength_suffix({ strength: '1' }), { exact: true }))
+			.toBeVisible();
 		await expect.element(page.getByText('Cost: 2')).toBeInTheDocument();
-		await expect.element(page.getByText('Strength: 1')).toBeInTheDocument();
+		await expect
+			.element(page.getByText(m.strength_value({ strength: '1' })))
+			.toBeInTheDocument();
 	});
 
 	it('renders card text as separate paragraphs', async () => {

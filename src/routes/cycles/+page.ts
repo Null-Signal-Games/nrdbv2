@@ -3,11 +3,19 @@ import { error } from '@sveltejs/kit';
 import type { PageLoad } from './$types';
 import type { CardCycleRow } from '$lib/types';
 import { adaptCardCycle } from '$lib/adapter';
+import { m } from '$lib/paraglide/messages.js';
 
 export const ssr = false;
 
 export const load: PageLoad = async ({ data }) => {
-	const cycles: CardCycleRow[] = await sql`
+	if (data.cycles) {
+		return {
+			...data,
+			cycles: data.cycles
+		};
+	}
+
+	const cycles = await sql<CardCycleRow>`
 		SELECT
 			cc.*,
 			(
@@ -26,11 +34,11 @@ export const load: PageLoad = async ({ data }) => {
 	`;
 
 	if (!cycles.length) {
-		throw error(404, `Cycles not found`);
+		throw error(404, m.cycles_not_found());
 	}
 
 	return {
-		cycles: cycles.map(adaptCardCycle),
-		...data
+		...data,
+		cycles: cycles.map(adaptCardCycle)
 	};
 };

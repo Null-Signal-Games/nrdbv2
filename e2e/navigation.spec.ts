@@ -2,7 +2,6 @@ import { test, expect } from './helpers/fixtures';
 import { isMac } from './helpers/platform';
 import {
 	navigationLogo,
-	localeSelect,
 	themeSelect,
 	searchInput,
 	searchDropdown,
@@ -19,21 +18,15 @@ test.describe('Navigation', () => {
 		await expect(navigationLogo(page)).toHaveAttribute('href', '/');
 
 		await navigationLogo(page).click();
-		await page.waitForURL('/');
+		await page.waitForURL('/', { waitUntil: 'commit' });
 	});
 
 	test('Logo href reflects selected locale', async ({ page }) => {
 		await page.goto('/');
-
-		// Check `de` locale
-		await localeSelect(page).selectOption('de');
-		await page.waitForURL('/de');
-		await expect(navigationLogo(page)).toHaveAttribute('href', '/de/');
-
-		// Check `en` locale
-		await localeSelect(page).selectOption('en');
-		await page.waitForURL('/');
 		await expect(navigationLogo(page)).toHaveAttribute('href', '/');
+
+		await page.goto('/de/');
+		await expect(navigationLogo(page)).toHaveAttribute('href', '/de/');
 	});
 });
 
@@ -148,7 +141,7 @@ test.describe('Search input', () => {
 
 		await expect(searchDropdown(page)).toBeVisible();
 		await expect(interpretedSearchToggle(page)).toBeVisible();
-		await expect(interpretedSearchToggle(page)).toHaveAttribute('aria-pressed', 'true');
+		await expect(interpretedSearchToggle(page)).toHaveAttribute('aria-checked', 'true');
 	});
 
 	test('Dropdown shows card results', async ({ page }) => {
@@ -168,7 +161,7 @@ test.describe('Search input', () => {
 
 		await literalSearchToggle(page).click();
 
-		await expect(literalSearchToggle(page)).toHaveAttribute('aria-pressed', 'true');
+		await expect(literalSearchToggle(page)).toHaveAttribute('aria-checked', 'true');
 		await expect(searchDropdown(page).locator('.card-grid')).toHaveCount(1);
 		await expect(searchDropdown(page).locator('.card-grid-item a').first()).toBeVisible();
 	});
@@ -272,7 +265,7 @@ test.describe('Search input', () => {
 		await literalSearchToggle(page).click();
 		await searchInput(page).fill('zzz:foo');
 
-		await expect(literalSearchToggle(page)).toHaveAttribute('aria-pressed', 'true');
+		await expect(literalSearchToggle(page)).toHaveAttribute('aria-checked', 'true');
 		await expect(searchDropdown(page).locator('.card-grid-item')).toHaveCount(0);
 		await expect(searchDropdown(page)).not.toContainText(/Unknown keyword|Failed to load/i);
 	});

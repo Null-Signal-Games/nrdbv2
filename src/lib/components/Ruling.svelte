@@ -3,6 +3,7 @@
 	import { format_date } from '$lib/utils';
 	import Icon from './Icon.svelte';
 	import HintTrigger from './ui/HintTrigger.svelte';
+	import { m } from '$lib/paraglide/messages.js';
 
 	interface Props {
 		data: Ruling;
@@ -22,29 +23,34 @@
 	{/if}
 	<footer class="ruling__meta">
 		{#if data.attributes.nsg_rules_team_verified}
-			<HintTrigger content="Verified by the NSG rules team">
+			<HintTrigger content={m.verified_by_nsg_rules_team()}>
 				{#snippet child({ props })}
 					<button
 						{...props}
 						type="button"
 						class="ruling__status ruling__verified"
-						aria-label="Verified"
+						aria-label={m.verified()}
 					>
 						<Icon name="check" size="sm" label="" />
 					</button>
 				{/snippet}
 			</HintTrigger>
 		{:else}
-			<HintTrigger content="Not yet reviewed by the current NSG rules team">
+			<HintTrigger content={m.not_yet_reviewed()}>
 				{#snippet child({ props })}
-					<button {...props} type="button" class="ruling__status" aria-label="Unverified">
+					<button
+						{...props}
+						type="button"
+						class="ruling__status"
+						aria-label={m.unverified()}
+					>
 						<Icon name="question" size="sm" label="" />
 					</button>
 				{/snippet}
 			</HintTrigger>
 		{/if}
 		<span>
-			Updated
+			{m.updated()}
 			<time datetime={data.attributes.updated_at}
 				>{format_date(data.attributes.updated_at)}</time
 			>

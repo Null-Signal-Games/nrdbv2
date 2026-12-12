@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Button from '../ui/Button.svelte';
+	import { m } from '$lib/paraglide/messages.js';
 
 	interface Props {
 		selected: boolean;
@@ -11,5 +12,5 @@
 </script>
 
 <Button size="sm" class={class_list} color="secondary" disabled={selected} onclick={onselect}>
-	{selected ? 'Selected' : 'Select'}
+	{selected ? m.selected() : m.select()}
 </Button>

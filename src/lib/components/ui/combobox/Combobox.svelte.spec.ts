@@ -1,6 +1,7 @@
 import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { m } from '$lib/paraglide/messages.js';
 import Combobox, { type ComboboxItem, type ComboboxSearch } from './Combobox.svelte';
 
 const SURE_GAMBLE = { id: 'sure_gamble', title: 'Sure Gamble' };
@@ -76,8 +77,9 @@ describe('Combobox', () => {
 
 		await expect.element(page.getByText('Sure Gamble')).toBeVisible();
 		await expect.element(page.getByText('Carnivore')).toBeVisible();
-		await expect.element(page.getByRole('button', { name: 'Remove Carnivore' })).toBeVisible();
-		await userEvent.click(page.getByRole('button', { name: 'Remove Carnivore' }));
+		const remove_carnivore = { name: m.remove_item({ item: 'Carnivore' }) };
+		await expect.element(page.getByRole('button', remove_carnivore)).toBeVisible();
+		await userEvent.click(page.getByRole('button', remove_carnivore));
 
 		expect(onchange).toHaveBeenCalledWith([SURE_GAMBLE]);
 	});
@@ -152,7 +154,7 @@ describe('Combobox', () => {
 		await expect.element(page.getByRole('listbox')).not.toBeInTheDocument();
 		await expect.element(input).toBeDisabled();
 		await expect
-			.element(page.getByRole('button', { name: 'Remove Sure Gamble' }))
+			.element(page.getByRole('button', { name: m.remove_item({ item: 'Sure Gamble' }) }))
 			.toBeDisabled();
 	});
 

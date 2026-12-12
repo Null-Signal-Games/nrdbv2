@@ -1,0 +1,59 @@
+.modal__overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 100;
+	background-color: rgba(0, 0, 0, var(--backdrop-transparency));
+	backdrop-filter: blur(4px);
+	animation: fade-in var(--transition);
+}
+
+.modal {
+	position: fixed;
+	top: 50%;
+	left: 50%;
+	translate: -50% -50%;
+	z-index: 101;
+	max-height: calc(100dvh - 2 * var(--card-modal-inset));
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	color: var(--text);
+	animation: modal var(--transition);
+}
+
+@keyframes modal {
+	from {
+		scale: 0.95;
+	}
+
+	to {
+		scale: 1;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.modal__overlay,
+	.modal {
+		animation: unset;
+	}
+}
+
+.modal__close {
+	position: absolute;
+	top: 0.5rem;
+	right: 0.5rem;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 2rem;
+	height: 2rem;
+	padding: 0;
+	color: var(--text-muted);
+	background: none;
+	border: none;
+	cursor: pointer;
+}
+
+.modal__close:hover {
+	color: var(--text);
+}

@@ -6,6 +6,7 @@
 	import Influence from '$lib/components/Influence.svelte';
 	import Button from '../ui/Button.svelte';
 	import IdentitySelect from './IdentitySelect.svelte';
+	import { m } from '$lib/paraglide/messages.js';
 
 	interface Props {
 		readonly cards: readonly Card[];
@@ -39,12 +40,12 @@
 <table>
 	<thead>
 		<tr>
-			<th>Qty</th>
-			<th>Name</th>
-			<th>Type</th>
-			<th>Influence</th>
-			<th>Faction</th>
-			<th>Cost</th>
+			<th>{m.qty()}</th>
+			<th>{m.name()}</th>
+			<th>{m.type()}</th>
+			<th>{m.influence()}</th>
+			<th>{m.faction()}</th>
+			<th>{m.cost()}</th>
 		</tr>
 	</thead>
 	<tbody>

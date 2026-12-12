@@ -1,19 +1,26 @@
 <script lang="ts">
 	import { getCompletionRemainder, getWordRangeAtCursor } from '$lib/search/completion';
 	import Icon from '$lib/components/Icon.svelte';
+	import { m } from '$lib/paraglide/messages.js';
 
 	let {
 		value = $bindable(''),
 		onFocus,
 		onBlur,
 		onInput,
-		inputElement = $bindable(null)
+		inputElement = $bindable(null),
+		id,
+		type = 'text',
+		placeholder = m.search()
 	}: {
 		value?: string;
 		onFocus?: () => void;
 		onBlur?: (event: FocusEvent) => void;
 		onInput?: () => void;
 		inputElement?: HTMLInputElement | null;
+		id?: string;
+		type?: 'text' | 'search';
+		placeholder?: string;
 	} = $props();
 
 	// These copy the input's DOM state and are refreshed in refreshInputState
@@ -62,13 +69,14 @@
 	<input
 		bind:this={inputElement}
 		bind:value
-		type="text"
+		{id}
+		{type}
 		name="q"
 		autocomplete="off"
 		autocorrect="off"
 		autocapitalize="off"
 		spellcheck={false}
-		placeholder="Search"
+		{placeholder}
 		oninput={() => {
 			refreshInputState();
 			onInput?.();

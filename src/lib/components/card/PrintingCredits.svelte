@@ -2,6 +2,7 @@
 	import type { Printing } from '$lib/types';
 	import { localizeHref } from '$lib/paraglide/runtime';
 	import { get_illustrator_credits } from './illustrators';
+	import { m } from '$lib/paraglide/messages.js';
 
 	interface Props {
 		printing: Printing;
@@ -24,12 +25,12 @@
 			<a href={localizeHref(`/cycles/${printing.attributes.card_cycle_id}`)}>
 				{printing.attributes.card_cycle_name}
 			</a>
-			cycle
+			{m.cycle()}
 		</span>
 	{/if}
 	{#if illustrators.length > 0}
 		<span>
-			Illustrated by
+			{m.illustrated_by()}
 			{#each illustrators as illustrator, index (illustrator.id ?? illustrator.name)}
 				{#if index > 0}<span class="sep">,</span>{/if}
 				{#if illustrator.id}

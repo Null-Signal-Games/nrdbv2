@@ -1,5 +1,6 @@
 <script lang="ts">
 	import XIcon from '@lucide/svelte/icons/x';
+	import { m } from '$lib/paraglide/messages.js';
 
 	interface Props {
 		label: string;
@@ -15,7 +16,7 @@
 	<button
 		type="button"
 		class="chip__remove"
-		aria-label={`Remove ${label}`}
+		aria-label={m.remove_item({ item: label })}
 		{disabled}
 		onclick={onremove}
 	>

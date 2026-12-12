@@ -9,6 +9,8 @@ import { cardModal } from '$lib/store';
 import CardModalHarness from '$lib/test/CardModalHarness.svelte';
 import type { Card } from '$lib/types';
 import type { CardSlots } from './card_slots';
+import type { BuilderView } from './decklist_tabs';
+import { m } from '$lib/paraglide/messages.js';
 import Builder from './Builder.svelte';
 
 const { sqlMock, adaptCardMock } = vi.hoisted(() => ({
@@ -45,6 +47,7 @@ function renderBuilder(
 		on_select_format?: (format: DeckFormat) => void;
 		on_select_identity?: (identity: string) => void;
 		deck?: CardSlots;
+		view?: BuilderView;
 	},
 	options?: { wrapper: typeof CardModalHarness }
 ) {
@@ -55,6 +58,7 @@ function renderBuilder(
 			on_select_format: () => {},
 			on_select_identity: () => {},
 			active_card_pool_ids,
+			view: 'table',
 			...props
 		},
 		options
@@ -84,18 +88,22 @@ describe('Decklist Builder', () => {
 			side_cards: [ZAHYA, RED_TEAM]
 		});
 
-		const emptyState = page.getByText('No cards selected');
+		const emptyState = page.getByText(m.no_cards_selected());
 		await expect.element(emptyState).toBeVisible();
 		expect(redTeamRow.getByRole('button', { name: '-' }).query()).toBeNull();
 
 		await userEvent.click(redTeamRow.getByRole('button', { name: '+' }));
-		const oneCopy = page.getByRole('button', { name: 'Red Team, 1 copy' });
+		const oneCopy = page.getByRole('button', {
+			name: `Red Team, 1 ${m.copy()}`
+		});
 		await expect.element(oneCopy).toBeVisible();
 		expect(oneCopy.element().querySelectorAll('img')).toHaveLength(1);
 		expect(emptyState.query()).toBeNull();
 
 		await userEvent.click(redTeamRow.getByRole('button', { name: '+' }));
-		const twoCopies = page.getByRole('button', { name: 'Red Team, 2 copies' });
+		const twoCopies = page.getByRole('button', {
+			name: `Red Team, 2 ${m.copies()}`
+		});
 		await expect.element(twoCopies).toBeVisible();
 		expect(twoCopies.element().querySelectorAll('img')).toHaveLength(2);
 
@@ -115,18 +123,18 @@ describe('Decklist Builder', () => {
 		});
 
 		const summary = page.getByRole('definition');
-		await expect.element(summary.nth(0)).toHaveTextContent('0 / 40 min');
+		await expect.element(summary.nth(0)).toHaveTextContent(`0 / 40 ${m.min()}`);
 		await expect.element(summary.nth(1)).toHaveTextContent('0 / 15');
 
 		const carnivoreRow = page.getByRole('row', { name: /Carnivore/ });
 		await userEvent.click(carnivoreRow.getByRole('button', { name: '+' }));
 
-		await expect.element(summary.nth(0)).toHaveTextContent('1 / 40 min');
+		await expect.element(summary.nth(0)).toHaveTextContent(`1 / 40 ${m.min()}`);
 		await expect.element(summary.nth(1)).toHaveTextContent('3 / 15');
 
 		await rerender({ identity: ESA });
 		await expect.element(summary.nth(1)).toHaveTextContent(/^0/);
-		expect(page.getByText('Agenda points').query()).toBeNull();
+		expect(page.getByText(m.agenda_points()).query()).toBeNull();
 	});
 
 	it('keeps the deck when the identity changes', async () => {
@@ -138,12 +146,16 @@ describe('Decklist Builder', () => {
 			deck: { [RED_TEAM.id]: 1 }
 		});
 
-		await expect.element(page.getByRole('button', { name: 'Red Team, 1 copy' })).toBeVisible();
+		await expect
+			.element(page.getByRole('button', { name: `Red Team, 1 ${m.copy()}` }))
+			.toBeVisible();
 
 		await rerender({ identity: ESA });
 
-		await expect.element(page.getByRole('button', { name: 'Red Team, 1 copy' })).toBeVisible();
-		expect(page.getByText('No cards selected').query()).toBeNull();
+		await expect
+			.element(page.getByRole('button', { name: `Red Team, 1 ${m.copy()}` }))
+			.toBeVisible();
+		expect(page.getByText(m.no_cards_selected()).query()).toBeNull();
 		await expect.element(page.getByRole('button', { name: 'Carnivore' })).toBeVisible();
 	});
 
@@ -158,12 +170,12 @@ describe('Decklist Builder', () => {
 
 		const zahyaRow = page.getByRole('row', { name: /Zahya/ });
 		const esaRow = page.getByRole('row', { name: /Esâ/ });
-		await expect.element(zahyaRow.getByRole('button', { name: 'Selected' })).toBeDisabled();
+		await expect.element(zahyaRow.getByRole('button', { name: m.selected() })).toBeDisabled();
 		expect(zahyaRow.getByRole('spinbutton').query()).toBeNull();
 
-		await userEvent.click(esaRow.getByRole('button', { name: 'Select', exact: true }));
+		await userEvent.click(esaRow.getByRole('button', { name: m.select(), exact: true }));
 		expect(on_select_identity).toHaveBeenCalledExactlyOnceWith(ESA.id);
-		await expect.element(page.getByText('No cards selected')).toBeVisible();
+		await expect.element(page.getByText(m.no_cards_selected())).toBeVisible();
 	});
 
 	it('selects another identity from the card modal', async () => {
@@ -182,9 +194,9 @@ describe('Decklist Builder', () => {
 
 		const dialog = page.getByRole('dialog', { name: /Esâ/ });
 		await expect.element(dialog).toBeVisible();
-		expect(dialog.getByRole('button', { name: '1' }).query()).toBeNull();
+		expect(dialog.getByRole('radio', { name: '1' }).query()).toBeNull();
 
-		await userEvent.click(dialog.getByRole('button', { name: 'Select', exact: true }));
+		await userEvent.click(dialog.getByRole('button', { name: m.select(), exact: true }));
 		expect(on_select_identity).toHaveBeenCalledExactlyOnceWith(ESA.id);
 		expect(page.getByRole('dialog', { name: /Esâ/ }).query()).toBeNull();
 	});
@@ -239,10 +251,37 @@ describe('Decklist Builder', () => {
 		const dialog = page.getByRole('dialog', { name: 'Red Team' });
 		await expect.element(dialog).toBeVisible();
 
-		await userEvent.click(dialog.getByRole('button', { name: '2' }));
+		await userEvent.click(dialog.getByRole('radio', { name: '2' }));
 
 		await expect
-			.element(page.getByRole('button', { name: 'Red Team, 2 copies' }))
+			.element(page.getByRole('button', { name: `Red Team, 2 ${m.copies()}` }))
+			.toBeVisible();
+		expect(page.getByRole('dialog', { name: 'Red Team' }).query()).toBeNull();
+	});
+
+	it('keeps the card modal open while arrowing through quantities', async () => {
+		seedRows(RED_TEAM);
+
+		await renderBuilder(
+			{
+				identity: ZAHYA,
+				side_cards: [ZAHYA, RED_TEAM]
+			},
+			{ wrapper: CardModalHarness }
+		);
+
+		await userEvent.click(page.getByRole('button', { name: 'Red Team' }));
+
+		const dialog = page.getByRole('dialog', { name: 'Red Team' });
+		(dialog.getByRole('radio', { name: '0' }).element() as HTMLElement).focus();
+		await userEvent.keyboard('{ArrowRight}{ArrowRight}');
+		await expect.element(dialog.getByRole('radio', { name: '2' })).toHaveFocus();
+		await expect.element(dialog).toBeVisible();
+		expect(page.getByText(m.no_cards_selected()).query()).not.toBeNull();
+
+		await userEvent.keyboard('{Enter}');
+		await expect
+			.element(page.getByRole('button', { name: `Red Team, 2 ${m.copies()}` }))
 			.toBeVisible();
 		expect(page.getByRole('dialog', { name: 'Red Team' }).query()).toBeNull();
 	});
@@ -265,6 +304,23 @@ describe('Decklist Builder', () => {
 		await userEvent.keyboard('{Enter}');
 
 		await expect.element(page.getByRole('dialog', { name: 'Red Team' })).toBeVisible();
+	});
+
+	it('completes a search keyword with Tab', async () => {
+		seedRows(RED_TEAM);
+
+		await renderBuilder({
+			identity: ZAHYA,
+			side_cards: [ZAHYA, RED_TEAM]
+		});
+
+		const search = page.getByRole('searchbox');
+		await userEvent.type(search, 'eve');
+		await expect.element(page.getByText('nt', { exact: true })).toBeInTheDocument();
+
+		await userEvent.keyboard('{Tab}');
+
+		await expect.element(search).toHaveValue('event');
 	});
 
 	it('does not open a stale first result while a newer query is pending', async () => {
@@ -354,7 +410,7 @@ describe('Decklist Builder', () => {
 		await userEvent.keyboard('2');
 
 		await expect
-			.element(page.getByRole('button', { name: 'Red Team, 2 copies' }))
+			.element(page.getByRole('button', { name: `Red Team, 2 ${m.copies()}` }))
 			.toBeVisible();
 		expect(page.getByRole('dialog', { name: 'Red Team' }).query()).toBeNull();
 	});
@@ -378,10 +434,10 @@ describe('Decklist Builder', () => {
 
 		const dialog = page.getByRole('dialog', { name: 'Red Team' });
 		await expect.element(dialog).toBeVisible();
-		await userEvent.click(dialog.getByRole('button', { name: '2' }));
+		await userEvent.click(dialog.getByRole('radio', { name: '2' }));
 
 		await expect
-			.element(page.getByRole('button', { name: 'Red Team, 2 copies' }))
+			.element(page.getByRole('button', { name: `Red Team, 2 ${m.copies()}` }))
 			.toBeVisible();
 		await expect.element(search).toHaveValue('red');
 		expect(page.getByRole('button', { name: 'Sure Gamble' }).query()).toBeNull();
@@ -402,7 +458,11 @@ describe('Decklist Builder', () => {
 		const limitedRow = page.getByRole('row', { name: /Limited Card/ });
 		await userEvent.click(limitedRow.getByRole('button', { name: '+' }));
 		await expect
-			.element(page.getByRole('button', { name: 'Limited Card, 1 copy' }))
+			.element(
+				page.getByRole('button', {
+					name: `Limited Card, 1 ${m.copy()}`
+				})
+			)
 			.toBeVisible();
 		await expect.element(limitedRow.getByRole('button', { name: '+' })).not.toBeInTheDocument();
 
@@ -426,13 +486,15 @@ describe('Decklist Builder', () => {
 		await userEvent.click(page.getByRole('button', { name: 'Limited Card' }));
 
 		const dialog = page.getByRole('dialog', { name: 'Limited Card' });
-		await expect.element(dialog.getByRole('button', { name: '1' })).toBeVisible();
-		expect(dialog.getByRole('button', { name: '2' }).query()).toBeNull();
+		await expect.element(dialog.getByRole('radio', { name: '1' })).toBeVisible();
+		expect(dialog.getByRole('radio', { name: '2' }).query()).toBeNull();
 
 		await userEvent.keyboard('2');
 
 		await expect.element(dialog).toBeVisible();
-		expect(page.getByRole('button', { name: 'Limited Card, 1 copy' }).query()).toBeNull();
+		expect(
+			page.getByRole('button', { name: `Limited Card, 1 ${m.copy()}` }).query()
+		).toBeNull();
 	});
 
 	it('synchronizes chips with natural-language input', async () => {
@@ -494,7 +556,7 @@ describe('Decklist Builder', () => {
 			side_cards: [ZAHYA, APEX, SURE_GAMBLE]
 		});
 
-		const faction_filter = page.getByRole('group', { name: 'Filter by faction' });
+		const faction_filter = page.getByRole('group', { name: m.filter_by_faction() });
 
 		await expect.element(faction_filter.getByRole('button', { name: 'Apex' })).toBeVisible();
 
@@ -509,7 +571,7 @@ describe('Decklist Builder', () => {
 	it('shows a tooltip naming the faction on hover and focus', async () => {
 		await renderBuilder({ identity: ZAHYA, side_cards: [ZAHYA, SURE_GAMBLE] });
 
-		const faction_filter = page.getByRole('group', { name: 'Filter by faction' });
+		const faction_filter = page.getByRole('group', { name: m.filter_by_faction() });
 		const criminal = faction_filter.getByRole('button', { name: 'Criminal' });
 		const neutral = faction_filter.getByRole('button', { name: 'Neutral' });
 		const tooltip_text = () =>
@@ -581,7 +643,7 @@ describe('Decklist Builder', () => {
 			side_cards: [ZAHYA, RED_TEAM]
 		});
 
-		const toolbar = page.getByRole('toolbar', { name: 'Deck builder filters' });
+		const toolbar = page.getByRole('toolbar', { name: m.deck_builder_filters() });
 		const all = toolbar.getByRole('radio', { name: 'All' });
 		const criminal = toolbar.getByRole('button', { name: 'Criminal' });
 
@@ -621,5 +683,112 @@ describe('Decklist Builder', () => {
 		await expect.element(page.getByRole('button', { name: 'Red Team' })).toBeVisible();
 		await expect.element(page.getByRole('button', { name: 'Sure Gamble' })).toBeVisible();
 		expect(sqlMock).not.toHaveBeenCalled();
+	});
+
+	describe('grid view', () => {
+		const copiesOf = (title: string) =>
+			page.getByRole('group', { name: m.copies_of_card({ title }) });
+
+		it('sets copies from the controls on the card and announces the change', async () => {
+			await renderBuilder({
+				identity: ZAHYA,
+				side_cards: [ZAHYA, RED_TEAM],
+				view: 'grid'
+			});
+
+			const add = copiesOf('Red Team').getByRole('button', { name: m.add_copy() });
+			const remove = copiesOf('Red Team').getByRole('button', { name: m.remove_copy() });
+			await expect.element(remove).toHaveAttribute('aria-disabled', 'true');
+
+			await userEvent.hover(page.getByRole('button', { name: 'Red Team', exact: true }));
+			await userEvent.click(add);
+			await userEvent.click(add);
+			await expect
+				.element(page.getByRole('button', { name: `Red Team, 2 ${m.copies()}` }))
+				.toBeVisible();
+			await expect.element(copiesOf('Red Team')).toHaveTextContent('2');
+			await expect
+				.element(page.getByRole('status'))
+				.toHaveTextContent(m.card_copies_status({ title: 'Red Team', count: 2 }));
+
+			await userEvent.click(remove);
+			await userEvent.click(remove);
+			await expect.element(page.getByText(m.no_cards_selected())).toBeVisible();
+			await expect.element(remove).toHaveAttribute('aria-disabled', 'true');
+		});
+
+		it('shows the copy controls on hover and keyboard focus only', async () => {
+			await renderBuilder({
+				identity: ZAHYA,
+				side_cards: [ZAHYA, RED_TEAM],
+				view: 'grid'
+			});
+
+			const card = page.getByRole('button', { name: 'Red Team', exact: true });
+			const controls = copiesOf('Red Team');
+			const opacity = () => getComputedStyle(controls.element()).opacity;
+
+			await userEvent.hover(card);
+			await expect.poll(opacity).toBe('1');
+			await userEvent.click(controls.getByRole('button', { name: m.add_copy() }));
+			await userEvent.unhover(card);
+			await expect.poll(opacity).toBe('0');
+
+			card.element().focus();
+			await userEvent.keyboard('{Tab}{Tab}');
+			await expect.poll(opacity).toBe('1');
+			await userEvent.keyboard('{Enter}');
+			await expect.element(controls).toHaveTextContent('2');
+		});
+
+		it('selects another identity from its card', async () => {
+			const on_select_identity = vi.fn();
+
+			await renderBuilder({
+				identity: ZAHYA,
+				side_cards: [ZAHYA, ESA],
+				view: 'grid',
+				on_select_identity
+			});
+
+			await expect.element(page.getByText(m.selected(), { exact: true })).toBeVisible();
+			await userEvent.hover(
+				page.getByRole('listitem').filter({
+					has: page.getByRole('button', { name: ESA.attributes.title, exact: true })
+				})
+			);
+			await userEvent.click(page.getByRole('button', { name: m.select(), exact: true }));
+			expect(on_select_identity).toHaveBeenCalledExactlyOnceWith(ESA.id);
+		});
+
+		it('opens the card modal from the card image', async () => {
+			await renderBuilder(
+				{
+					identity: ZAHYA,
+					side_cards: [ZAHYA, RED_TEAM],
+					view: 'grid'
+				},
+				{ wrapper: CardModalHarness }
+			);
+
+			await userEvent.click(page.getByRole('button', { name: 'Red Team', exact: true }));
+			await expect.element(page.getByRole('dialog', { name: 'Red Team' })).toBeVisible();
+		});
+
+		it('switches to the table view', async () => {
+			await renderBuilder({
+				identity: ZAHYA,
+				side_cards: [ZAHYA, RED_TEAM],
+				view: 'grid'
+			});
+
+			await userEvent.click(
+				page
+					.getByRole('radiogroup', { name: m.search_results() })
+					.getByRole('radio', { name: m.table() })
+			);
+			await expect.element(redTeamRow).toBeVisible();
+			expect(copiesOf('Red Team').query()).toBeNull();
+		});
 	});
 });

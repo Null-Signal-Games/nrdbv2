@@ -2,46 +2,47 @@
 	import Container from '$lib/components/Container.svelte';
 	import Header from '$lib/components/Header.svelte';
 	import { localizeHref } from '$lib/paraglide/runtime';
+	import { m } from '$lib/paraglide/messages.js';
 
 	let { children } = $props();
 
 	const categories = [
 		{
 			path: 'search',
-			title: 'Search'
+			title: m.search()
 		},
 		{
 			path: 'recent',
-			title: 'Recent'
+			title: m.recent()
 		},
 		{
 			path: 'of-the-week',
-			title: 'Decklists of the Week'
+			title: m.decklists_of_the_week()
 		},
 		{
 			path: 'tournament',
-			title: 'Tournament'
+			title: m.tournament()
 		},
 		{
 			path: 'hot-topics',
-			title: 'Hot Topics'
+			title: m.hot_topics()
 		},
 		{
 			path: 'hall-of-fame',
-			title: 'Decklist Hall of fame'
+			title: m.decklist_hall_of_fame()
 		},
 		{
 			path: 'mine',
-			title: 'My Decklists'
+			title: m.my_decklists()
 		},
 		{
 			path: 'favorites',
-			title: 'My Favorites'
+			title: m.my_favorites()
 		}
 	];
 </script>
 
-<Header title="Decklists" />
+<Header title={m.decklists()} />
 
 <Container class="wrapper">
 	<aside>

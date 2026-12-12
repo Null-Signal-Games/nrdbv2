@@ -56,7 +56,8 @@
 							/>
 						</span>
 					{:else}
-						<span class="table-cell--not-applicable" aria-label="Not applicable"></span>
+						<span class="table-cell--not-applicable" aria-label={m.not_applicable()}
+						></span>
 					{/if}
 				</td>
 				<td>

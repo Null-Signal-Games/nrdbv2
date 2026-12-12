@@ -25,22 +25,19 @@
 	import { format_toggle_options } from '$lib/i18n';
 	import { SEARCH_MODE_OPTIONS } from '$lib/constants';
 	import { m } from '$lib/paraglide/messages.js';
+	import { readQueryParams, setQueryParams } from '$lib/query_params';
 
 	type View = 'grid' | 'table';
+	const VIEW_OPTIONS: ToggleOption<View>[] = [
+		{ value: 'grid', label: m.grid() },
+		{ value: 'table', label: m.table() }
+	];
+	const DEFAULT_VIEW = VIEW_OPTIONS[0].value;
 
-	const VIEW_OPTIONS = [
-		{
-			value: 'grid',
-			label: 'Grid'
-		},
-		{
-			value: 'table',
-			label: 'Table'
-		}
-	] satisfies ToggleOption<View>[];
 	const ERROR_DELAY_MS = 300;
 
-	let view = $state<View>('grid');
+	let view = $state<View>(DEFAULT_VIEW);
+	let ready = $state(false);
 
 	const input = $derived($search_input.trim());
 
@@ -50,8 +47,7 @@
 	let is_first_load = $state(true);
 	let search_request_id = 0;
 
-	const read_url = () => {
-		const params = page.url.searchParams;
+	const read_url = (params: URLSearchParams) => {
 		const format_param = params.get('format') ?? '';
 		$search_input = params.get('q') ?? '';
 		if (isDeckFormat(format_param)) {
@@ -60,13 +56,19 @@
 		if (params.has('mode')) {
 			$search_mode = params.get('mode') === 'literal' ? 'literal' : 'interpreted';
 		}
-		view = params.get('view') === 'table' ? 'table' : 'grid';
+		view = readQueryParams(params, VIEW_OPTIONS, 'view') ?? DEFAULT_VIEW;
 	};
 
-	read_url();
-	afterNavigate(read_url);
+	read_url(page.url.searchParams);
+	afterNavigate(async ({ complete }) => {
+		await complete;
+		read_url(new URL(location.href).searchParams);
+		ready = true;
+	});
 
 	$effect(() => {
+		if (!ready) return;
+
 		const url = new URL(location.href);
 
 		if (input) url.searchParams.set('q', input);
@@ -79,11 +81,10 @@
 		if ($search_mode !== DEFAULT_SEARCH_MODE) url.searchParams.set('mode', $search_mode);
 		else url.searchParams.delete('mode');
 
-		if (view === 'table') url.searchParams.set('view', 'table');
-		else url.searchParams.delete('view');
+		setQueryParams(url.searchParams, view, DEFAULT_VIEW, 'view');
 
 		if (url.href !== location.href) {
-			replaceState(url, {});
+			replaceState(url, page.state);
 		}
 	});
 
@@ -148,15 +149,15 @@
 	});
 </script>
 
-<Meta title={input ? `Search: ${input}` : 'Search'} />
+<Meta title={input ? `${m.search()}: ${input}` : m.search()} />
 
 <svelte:window onkeydown={on_key_down} />
 
-<Header title="Search">
+<Header title={m.search()}>
 	{#snippet actions()}
 		<ToggleGroup
 			options={VIEW_OPTIONS}
-			label="Search results"
+			label={m.search_results()}
 			size="sm"
 			selected={view}
 			onselect={(next) => (view = next)}
@@ -171,7 +172,7 @@
 		<div class="search-toggles">
 			<ToggleGroup
 				options={SEARCH_MODE_OPTIONS}
-				label="Search mode"
+				label={m.search_mode()}
 				size="sm"
 				selected={$search_mode}
 				onselect={(next) => ($search_mode = next)}
@@ -186,8 +187,7 @@
 		</div>
 		<p class="result-count" data-id="result-count" role="status">
 			{#if !is_first_load && !error_message}
-				{cards.length}
-				{cards.length === 1 ? 'card' : 'cards'}
+				{cards.length} {cards.length === 1 ? m.card() : m.cards()}
 			{/if}
 		</p>
 	</div>
@@ -195,7 +195,7 @@
 
 <Container class="search-results" data-id="search-results">
 	{#if is_first_load}
-		<p class="visually-hidden" aria-live="polite">Searching</p>
+		<p class="sr-only" aria-live="polite">{m.searching()}</p>
 		<div class="card-grid" aria-hidden="true">
 			{#each Array(12) as _, index (index)}
 				<Ghost aspect="5/7" card />
@@ -204,7 +204,7 @@
 	{:else if error_message}
 		<p class="search-error" data-id="search-error">{error_message}</p>
 	{:else if cards.length === 0}
-		<p data-id="search-empty">No cards found for this search.</p>
+		<p data-id="search-empty">{m.no_cards_found_for_this_search()}</p>
 	{:else if view === 'table'}
 		<Table {cards} />
 	{:else}
@@ -253,14 +253,5 @@
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
 		gap: var(--space-4);
-	}
-
-	.visually-hidden {
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		overflow: hidden;
-		clip-path: inset(50%);
-		white-space: nowrap;
 	}
 </style>

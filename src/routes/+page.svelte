@@ -8,6 +8,7 @@
 	import Ghost from '$lib/components/Ghost.svelte';
 	import Meta from '$lib/components/Meta.svelte';
 	import SearchInput from '$lib/components/SearchInput.svelte';
+	import { m } from '$lib/paraglide/messages.js';
 
 	interface Props {
 		data: {
@@ -39,7 +40,7 @@
 			{#await data.decklist_of_the_week}
 				<Ghost aspect="3/2" />
 			{:then deck_of_the_week_data}
-				<h2 class="home__heading">Deck of the Week</h2>
+				<h2 class="home__heading">{m.deck_of_the_week()}</h2>
 				<DecklistSummary
 					identity={deck_of_the_week_data.identity}
 					decklist={deck_of_the_week_data.decklist}
@@ -50,12 +51,12 @@
 				/>
 			{:catch error}
 				<p class="home__error">
-					Error loading deck of the week: {error.message}
+					{m.error_loading()}: {error.message}
 				</p>
 			{/await}
 		</section>
 		<section class="home__sidebar" data-id="latest-decks">
-			<h2 class="home__heading">Latest decks</h2>
+			<h2 class="home__heading">{m.latest_decks()}</h2>
 			{#await data.decklists}
 				<ul class="home__decks">
 					{#each Array(5) as _}
@@ -66,7 +67,7 @@
 				<DecklistTiles tiles={decklist_tiles} />
 			{:catch error}
 				<p class="home__error">
-					Error loading decklists: {error.message}
+					{m.error_loading()}: {error.message}
 				</p>
 			{/await}
 		</section>

@@ -3,7 +3,7 @@
 	import CardImage from '$lib/components/card/CardImage.svelte';
 	import Icon from '$lib/components/Icon.svelte';
 	import { localizeHref } from '$lib/paraglide/runtime';
-	import { sql } from '$lib/sqlite';
+	import { m } from '$lib/paraglide/messages.js';
 
 	interface Props {
 		identity: Card;
@@ -31,7 +31,8 @@
 		{/if}
 
 		<p class="summary__author">
-			by <a href={localizeHref(`/profile/${decklist.attributes.user_id}`)}
+			{m.by()}
+			<a href={localizeHref(`/profile/${decklist.attributes.user_id}`)}
 				>{decklist.attributes.user_id}</a
 			>
 		</p>

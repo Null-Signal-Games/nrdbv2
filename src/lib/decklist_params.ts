@@ -1,5 +1,4 @@
 import { goto } from '$app/navigation';
-import { page } from '$app/state';
 import { isDeckFormat, type DeckFormat } from './deck_formats';
 import { identitiesByFaction, type DecklistCatalog } from './identities';
 import type { Card, FactionIds, SidesIds } from './types';
@@ -81,7 +80,7 @@ export const writeParams = (params: URLSearchParams, patch: DecklistPatch): void
 };
 
 const navigate = (patch: DecklistPatch, replaceState: boolean): void => {
-	const url = new URL(page.url);
+	const url = new URL(location.href);
 	writeParams(url.searchParams, patch);
 
 	void goto(url, { replaceState, keepFocus: true, noScroll: true });

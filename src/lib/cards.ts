@@ -14,3 +14,15 @@ export async function getCardsByIds(cardIds: readonly string[]): Promise<Card[]>
 
 	return rows.map(adaptCard);
 }
+
+export async function getCardNeighbors(cardId: string): Promise<{ prev?: Card; next?: Card }> {
+	const [prev, next] = await Promise.all([
+		sql<UnifiedCardRow>`SELECT * FROM unified_cards WHERE id < ${cardId} ORDER BY id DESC LIMIT 1`,
+		sql<UnifiedCardRow>`SELECT * FROM unified_cards WHERE id > ${cardId} ORDER BY id ASC LIMIT 1`
+	]);
+
+	return {
+		prev: prev.length ? adaptCard(prev[0]) : undefined,
+		next: next.length ? adaptCard(next[0]) : undefined
+	};
+}

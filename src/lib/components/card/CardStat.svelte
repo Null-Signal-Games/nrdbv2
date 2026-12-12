@@ -16,7 +16,7 @@
 		<Icon name={stat.icon} size={icon_size} />
 	{/if}
 </span>
-<span class="visually-hidden">{stat.announcement}</span>
+<span class="sr-only">{stat.announcement}</span>
 
 <style>
 	.card-stat {
@@ -24,14 +24,5 @@
 		align-items: center;
 		gap: var(--space-1);
 		font-variant-numeric: tabular-nums;
-	}
-
-	.visually-hidden {
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		overflow: hidden;
-		clip-path: inset(50%);
-		white-space: nowrap;
 	}
 </style>

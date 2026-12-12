@@ -1,42 +1,43 @@
 import { NRDB_API_URL } from '$lib/constants';
 import { error } from '@sveltejs/kit';
+import { m } from '$lib/paraglide/messages.js';
 
 export async function load({ params }) {
 	// TODO: Update query strings to use real filters to get the expected results
 	const routes: { path: string; title: string; query: string }[] = [
 		{
 			path: 'recent',
-			title: 'Recent Decklists',
+			title: m.recent_decklists(),
 			query: '?page[size]=30'
 		},
 		{
 			path: 'of-the-week',
-			title: 'Decklists of the Week',
+			title: m.decklists_of_the_week(),
 			query: '?page[size]=30'
 		},
 		{
 			path: 'tournament',
-			title: 'Tournament Decklists',
+			title: m.tournament_decklists(),
 			query: '?page[size]=30&sort=-votes'
 		},
 		{
 			path: 'hot-topics',
-			title: 'Hot Topics Decklists',
+			title: m.hot_topics_decklists(),
 			query: '?page[size]=30'
 		},
 		{
 			path: 'hall-of-fame',
-			title: 'Decklist Hall of fame',
+			title: m.decklist_hall_of_fame(),
 			query: '?page[size]=30'
 		},
 		{
 			path: 'mine',
-			title: 'My Decklists',
+			title: m.my_decklists(),
 			query: '?page[size]=30'
 		},
 		{
 			path: 'favorites',
-			title: 'Favorite Decklists',
+			title: m.favorite_decklists(),
 			query: '?page[size]=30'
 		}
 	];
@@ -48,7 +49,7 @@ export async function load({ params }) {
 	const decklists = await response.json();
 
 	if (!routes.find((route) => route.path === params.category)) {
-		throw error(404, 'Category not found');
+		throw error(404, m.category_not_found());
 	}
 
 	return {

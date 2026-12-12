@@ -5,6 +5,7 @@
 	import Container from '$lib/components/Container.svelte';
 	import Ghost from '$lib/components/Ghost.svelte';
 	import Meta from '$lib/components/Meta.svelte';
+	import { m } from '$lib/paraglide/messages.js';
 
 	interface Props {
 		data: PageServerData & PageData;
@@ -13,9 +14,9 @@
 	let { data }: Props = $props();
 </script>
 
-<Meta title="Factions" />
+<Meta title={m.factions()} />
 
-<Header title="Factions" />
+<Header title={m.factions()} />
 
 <Container>
 	<ul>

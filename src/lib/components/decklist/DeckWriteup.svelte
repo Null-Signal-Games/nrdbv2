@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { m } from '$lib/paraglide/messages.js';
+
 	interface Props {
 		html: string;
 	}
@@ -6,7 +8,7 @@
 	let { html }: Props = $props();
 </script>
 
-<section class="writeup" aria-label="Writeup">
+<section class="writeup" aria-label={m.writeup()}>
 	<div class="writeup__body">
 		{@html html}
 	</div>
