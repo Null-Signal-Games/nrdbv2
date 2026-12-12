@@ -19,10 +19,10 @@
 	import FormatText from '$lib/components/FormatText.svelte';
 	import Container from '$lib/components/Container.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
-	import Copy from '$lib/components/ui/Copy.svelte';
+	import Share from '$lib/components/ui/Share.svelte';
 	import { next, previous } from '$lib/paraglide/messages';
 	import HeaderImage from '$lib/components/HeaderImage.svelte';
-	import { to_public_url, can_share, share } from '$lib/utils';
+	import { to_public_url } from '$lib/utils';
 
 	interface Props {
 		data: PageServerData & PageData;
@@ -57,17 +57,6 @@
 	const select_printing = (printing_id: string) => {
 		selection = { card_id: data.card.id, printing_id };
 	};
-
-	const share_data = $derived({
-		title: data.card.attributes.title,
-		text: data.card.attributes.text ?? '',
-		url: public_url
-	});
-
-	let share_supported = $state(false);
-	$effect(() => {
-		share_supported = can_share(share_data);
-	});
 </script>
 
 <Meta title={data.card.attributes.title}>
@@ -138,13 +127,12 @@
 					<!-- TODO(i18n) -->
 					View on NetrunnerDB
 				</Button>
-				{#if share_supported}
-					<Button color="secondary" size="sm" onclick={() => share(share_data)}
-						>Share</Button
-					>
-				{:else}
-					<Copy url={public_url} size="md" />
-				{/if}
+				<Share
+					title={data.card.attributes.title}
+					text={data.card.attributes.text ?? ''}
+					url={public_url}
+					size="md"
+				/>
 			</div>
 		</aside>
 
