@@ -25,7 +25,7 @@
 	import Share from '$lib/components/ui/Share.svelte';
 	import { m, next, previous } from '$lib/paraglide/messages';
 	import HeaderImage from '$lib/components/HeaderImage.svelte';
-	import { to_public_url } from '$lib/utils';
+	import { to_share_url } from '$lib/utils';
 	import { getCardNeighbors } from '$lib/cards';
 	import { db_ready } from '$lib/store';
 
@@ -69,7 +69,7 @@
 		}
 	});
 
-	const public_url = $derived(to_public_url(localizeHref(`/card/${data.card.id}`)));
+	const public_url = $derived(to_share_url(`/card/${data.card.id}`));
 
 	const select_printing = (printing_id: string) => {
 		if (!default_printing) return;

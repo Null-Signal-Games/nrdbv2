@@ -2,6 +2,7 @@ import type { Card, CardGroup, Decklist, FileFormat, Set as CardSet } from '$lib
 
 import { APP_URL, CARD_TYPE_ORDER, NRDB_API_URL } from '$lib/constants';
 import { card_types } from '$lib/i18n';
+import { localizeHref } from '$lib/paraglide/runtime';
 import { computeDeckStats, influenceFor } from '$lib/components/decklist/deck_stats';
 
 export const isCurrentPath = (pathname: string, url: string): boolean => {
@@ -150,6 +151,8 @@ export const to_public_url = (path: string): string => {
 
 	return path;
 };
+
+export const to_share_url = (path: string): string => to_public_url(localizeHref(path));
 
 export const content_type: Record<FileFormat, string> = {
 	json: 'application/json',

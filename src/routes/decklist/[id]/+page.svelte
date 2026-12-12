@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Decklist, Card as TCard, Set as TSet } from '$lib/types';
-	import { format_date, to_public_url } from '$lib/utils';
+	import { format_date, to_share_url } from '$lib/utils';
 	import Icon from '$lib/components/Icon.svelte';
 	import Printer from '$lib/components/Printer.svelte';
 	import { localizeHref } from '$lib/paraglide/runtime';
@@ -37,7 +37,7 @@
 		{ name: 'star', label: m.favourites() }
 	];
 
-	const public_url = $derived(to_public_url(localizeHref(`/decklist/${data.decklist.id}`)));
+	const public_url = $derived(to_share_url(`/decklist/${data.decklist.id}`));
 </script>
 
 <Meta title={attributes.name} />
