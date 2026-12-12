@@ -4,7 +4,11 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import Share from './Share.svelte';
 
 describe('Share', () => {
-	const test_url = 'https://netrunnerdb.test/decklist/1234';
+	const share_props = {
+		title: 'A decklist title',
+		text: 'Decklist by Steve Cambridge',
+		url: 'https://netrunnerdb.test/decklist/1234'
+	};
 
 	afterEach(() => {
 		vi.restoreAllMocks();
@@ -20,21 +24,13 @@ describe('Share', () => {
 			configurable: true
 		});
 
-		await render(Share, {
-			title: 'A decklist title',
-			text: 'Decklist by Steve Cambridge',
-			url: test_url
-		});
+		await render(Share, share_props);
 
 		const button = page.getByRole('button', { name: 'Share' });
 		await expect.element(button).toBeVisible();
 		await button.click();
 
-		expect(share_spy).toHaveBeenCalledWith({
-			title: 'A decklist title',
-			text: 'Decklist by Steve Cambridge',
-			url: test_url
-		});
+		expect(share_spy).toHaveBeenCalledWith(share_props);
 		expect(page.getByRole('button', { name: 'Copy link' }).query()).toBeNull();
 	});
 
@@ -49,17 +45,13 @@ describe('Share', () => {
 			configurable: true
 		});
 
-		await render(Share, {
-			title: 'A decklist title',
-			url: test_url,
-			reset_ms: 250
-		});
+		await render(Share, { ...share_props, reset_ms: 250 });
 
 		const button = page.getByRole('button', { name: /Copy link|Copied!/ });
 		await expect.element(button).toBeVisible();
 		await button.click();
 
-		expect(writeText).toHaveBeenCalledWith(test_url);
+		expect(writeText).toHaveBeenCalledWith(share_props.url);
 		await expect.element(button).toHaveTextContent('Copied!');
 		expect(page.getByRole('button', { name: 'Share' }).query()).toBeNull();
 	});
