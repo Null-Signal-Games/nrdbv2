@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { decklist_links } from '$lib/actions';
 	import { m } from '$lib/paraglide/messages.js';
 
 	interface Props {
@@ -9,7 +10,7 @@
 </script>
 
 <section class="writeup" aria-label={m.writeup()}>
-	<div class="writeup__body">
+	<div class="writeup__body" use:decklist_links>
 		{@html html}
 	</div>
 </section>

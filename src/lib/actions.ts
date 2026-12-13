@@ -1,6 +1,9 @@
 import type { Card, Printing } from './types';
 import { tooltip as _tooltip, tooltip_hover, type TooltipContent } from './store';
 import { get } from 'svelte/store';
+import { fetchDecklist } from './decklists';
+import { match_decklist_text_urls, parse_decklist_url } from './utils';
+import { localizeHref } from './paraglide/runtime';
 
 const TOOLTIP_LEAVE_DELAY = 50;
 
@@ -91,5 +94,67 @@ export const decklist_tooltip = (node: HTMLElement, decklist_id: string) => {
 			current = next;
 		},
 		destroy: binding.destroy
+	};
+};
+
+export const decklist_links = (node: HTMLElement) => {
+	const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT, {
+		acceptNode: (text_node) =>
+			text_node.parentElement?.closest('a')
+				? NodeFilter.FILTER_REJECT
+				: NodeFilter.FILTER_ACCEPT
+	});
+
+	const text_nodes: Text[] = [];
+	for (let current = walker.nextNode(); current; current = walker.nextNode()) {
+		text_nodes.push(current as Text);
+	}
+
+	const enhanced: { anchor: HTMLAnchorElement; decklist_id: string }[] = [];
+
+	for (const text_node of text_nodes) {
+		let match = match_decklist_text_urls(text_node.nodeValue ?? '').at(-1);
+
+		while (match) {
+			const parent = text_node.parentNode;
+			if (!parent) break;
+
+			const url_node = text_node.splitText(match.index);
+			url_node.splitText(match.url.length);
+
+			const anchor = document.createElement('a');
+			anchor.href = localizeHref(`/decklist/${match.decklist_id}`);
+			anchor.textContent = match.url;
+			parent.insertBefore(anchor, url_node);
+			url_node.remove();
+
+			enhanced.push({ anchor, decklist_id: match.decklist_id });
+
+			match = match_decklist_text_urls(text_node.nodeValue ?? '').at(-1);
+		}
+	}
+
+	const anchors = [...node.querySelectorAll<HTMLAnchorElement>('a[href]')];
+	if (node instanceof HTMLAnchorElement) anchors.push(node);
+
+	const bindings = anchors.flatMap((anchor) => {
+		const decklist_id = parse_decklist_url(anchor.getAttribute('href') ?? '');
+		return decklist_id ? [decklist_tooltip(anchor, decklist_id)] : [];
+	});
+
+	for (const { anchor, decklist_id } of enhanced) {
+		void fetchDecklist(decklist_id)
+			.then((decklist) => {
+				if (decklist) anchor.textContent = decklist.attributes.name;
+			})
+			.catch((error: unknown) => {
+				console.error('[TOOLTIP] Failed to load decklist name:', error);
+			});
+	}
+
+	return {
+		destroy() {
+			for (const binding of bindings) binding.destroy();
+		}
 	};
 };
