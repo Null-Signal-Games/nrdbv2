@@ -2,12 +2,59 @@ import type { Card, CardGroup, Decklist, FileFormat, Set as CardSet } from '$lib
 
 import { APP_URL, CARD_TYPE_ORDER, NRDB_API_URL } from '$lib/constants';
 import { card_types } from '$lib/i18n';
+import { locales } from '$lib/paraglide/runtime';
 import { computeDeckStats, influenceFor } from '$lib/components/decklist/deck_stats';
 
 export const isCurrentPath = (pathname: string, url: string): boolean => {
 	const normalize = (path: string) => path.replace(/\/$/, '') || '/';
 
 	return normalize(pathname) === normalize(url);
+};
+
+const APEX_DOMAIN = new URL(APP_URL).hostname;
+
+export const parse_decklist_url = (href: string): string | null => {
+	if (!href) return null;
+
+	try {
+		const url = new URL(href, APP_URL);
+		if (url.hostname !== APEX_DOMAIN) return null;
+
+		const segments = url.pathname.split('/').filter(Boolean);
+		if (locales.includes(segments[0] as (typeof locales)[number])) segments.shift();
+
+		const [route, id] = segments;
+
+		if (route !== 'decklist' || !id || id === 'create') return null;
+
+		return decodeURIComponent(id);
+	} catch {
+		return null;
+	}
+};
+
+const inline_nrdb_url_pattern = new RegExp(`https?:\\/\\/${APEX_DOMAIN}\\/[^\\s<>"'()]+`, 'gi');
+
+export interface DecklistTextUrl {
+	url: string;
+	decklist_id: string;
+	index: number;
+}
+
+export const match_decklist_text_urls = (text: string): DecklistTextUrl[] => {
+	const matches: DecklistTextUrl[] = [];
+
+	for (const match of text.matchAll(inline_nrdb_url_pattern)) {
+		// Trim trailing punctuation that belongs to the sentence, not the URL
+		const url = match[0].replace(/[.,;:!?]+$/, '');
+		const decklist_id = parse_decklist_url(url);
+
+		if (decklist_id) {
+			matches.push({ url, decklist_id, index: match.index ?? 0 });
+		}
+	}
+
+	return matches;
 };
 
 export const fetch_published_databases = (): Promise<string | null> => {

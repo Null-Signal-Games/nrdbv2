@@ -2,6 +2,8 @@ import { describe, it, expect /* vi */ } from 'vitest';
 import {
 	export_format,
 	group_cards_by_type,
+	match_decklist_text_urls,
+	parse_decklist_url,
 	/* print, download_file, */ validate_markdown
 } from './utils';
 import { CARNIVORE, CONDUIT, COOKBOOK, SURE_GAMBLE } from './cards.fixture';
@@ -184,3 +186,99 @@ describe('download_file', () => {
     });
 });
 */
+
+describe('parse_decklist_url', () => {
+	it('matches /decklist/:id', () => {
+		expect(parse_decklist_url('/decklist/1234')).toBe('1234');
+	});
+
+	it('matches /decklist/:id with a trailing slash', () => {
+		expect(parse_decklist_url('/decklist/1234/')).toBe('1234');
+	});
+
+	it('matches locale-prefixed decklist paths', () => {
+		expect(parse_decklist_url('/en/decklist/1234')).toBe('1234');
+		expect(parse_decklist_url('/de/decklist/1234')).toBe('1234');
+	});
+
+	it('matches absolute URLs, ignoring query and hash', () => {
+		expect(parse_decklist_url('https://netrunnerdb.com/decklist/1234')).toBe('1234');
+		expect(parse_decklist_url('https://netrunnerdb.com/de/decklist/1234?x=1#y')).toBe('1234');
+	});
+
+	it('matches classic URLs with a trailing slug', () => {
+		expect(
+			parse_decklist_url(
+				'https://netrunnerdb.com/en/decklist/d4e61fda-0f30-4783-9320-513bc12ff190/proco-noco'
+			)
+		).toBe('d4e61fda-0f30-4783-9320-513bc12ff190');
+	});
+
+	it('ignores URLs on other hostnames', () => {
+		expect(parse_decklist_url('https://example.com/decklist/1234')).toBeNull();
+		expect(parse_decklist_url('https://netrunnerdb.com.evil.com/decklist/1234')).toBeNull();
+	});
+
+	it('ignores non-decklist URLs and reserved route segments', () => {
+		expect(parse_decklist_url('/decklists')).toBeNull();
+		expect(parse_decklist_url('/decklists/1234')).toBeNull();
+		expect(parse_decklist_url('/card/1234')).toBeNull();
+		expect(parse_decklist_url('/profile/1234')).toBeNull();
+		expect(parse_decklist_url('/decklist/create')).toBeNull();
+	});
+
+	it('ignores unknown locale prefixes and invalid URLs', () => {
+		expect(parse_decklist_url('/xx/decklist/1234')).toBeNull();
+		expect(parse_decklist_url('')).toBeNull();
+		expect(parse_decklist_url('http://[')).toBeNull();
+	});
+});
+
+describe('match_decklist_text_urls', () => {
+	it('finds bare decklist URLs inside prose, ignoring surrounding punctuation', () => {
+		const text =
+			'Inspired by the ProCo NoCo deck (https://netrunnerdb.com/en/decklist/d4e61fda-0f30-4783-9320-513bc12ff190/proco-noco), I could not say no!';
+
+		expect(match_decklist_text_urls(text)).toEqual([
+			{
+				url: 'https://netrunnerdb.com/en/decklist/d4e61fda-0f30-4783-9320-513bc12ff190/proco-noco',
+				decklist_id: 'd4e61fda-0f30-4783-9320-513bc12ff190',
+				index: 33
+			}
+		]);
+	});
+
+	it('finds URLs and trims sentence punctuation', () => {
+		const text =
+			'Building on https://netrunnerdb.com/decklist/4ef35b23-5966-41a0-a22c-735541d4f3b4.';
+
+		expect(match_decklist_text_urls(text)).toEqual([
+			{
+				url: 'https://netrunnerdb.com/decklist/4ef35b23-5966-41a0-a22c-735541d4f3b4',
+				decklist_id: '4ef35b23-5966-41a0-a22c-735541d4f3b4',
+				index: 12
+			}
+		]);
+	});
+
+	it('finds multiple URLs with correct indices', () => {
+		const text =
+			'https://netrunnerdb.com/decklist/first-deck and https://netrunnerdb.com/de/decklist/second-deck';
+
+		const matches = match_decklist_text_urls(text);
+
+		expect(matches.map((match) => match.decklist_id)).toEqual(['first-deck', 'second-deck']);
+		expect(text.slice(matches[0].index, matches[0].index + matches[0].url.length)).toBe(
+			'https://netrunnerdb.com/decklist/first-deck'
+		);
+		expect(text.slice(matches[1].index, matches[1].index + matches[1].url.length)).toBe(
+			'https://netrunnerdb.com/de/decklist/second-deck'
+		);
+	});
+
+	it('ignores internal URLs that are not decklists', () => {
+		expect(
+			match_decklist_text_urls('See https://netrunnerdb.com/card/sure_gamble for details.')
+		).toEqual([]);
+	});
+});
