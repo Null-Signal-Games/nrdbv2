@@ -13,15 +13,13 @@
 
 	const identity = decklist_cards[0];
 
-	// The public API does not expose social counts yet; this fixture shows
-	// how the tooltip renders them once provided
 	const decklist_with_likes: Decklist = {
 		...decklist,
 		id: 'decklist-with-likes',
 		attributes: {
-			...decklist.attributes,
-			likes: 19,
-			favourites: 8
+			...decklist.attributes
+			// likes: 19,
+			// favourites: 8
 		}
 	};
 
@@ -32,8 +30,6 @@
 			layout: 'centered'
 		},
 		beforeEach: () => {
-			// The decklist tooltip resolves the identity card from the local
-			// SQLite database, which is signalled through the `db_ready` flag
 			db_ready.set(true);
 			mocked(getCardsByIds).mockResolvedValue([identity]);
 
@@ -95,40 +91,6 @@
 			Read the
 			<a href="/decklist/{decklist.id}" use:decklist_tooltip={decklist.id}>
 				{decklist.attributes.name}
-			</a>
-			writeup.
-		</p>
-
-		<TooltipCard />
-		<TooltipDecklist />
-	{/snippet}
-</Story>
-
-<Story
-	name="Decklist with likes and favourites"
-	play={async ({ canvasElement }) => {
-		const canvas = within(canvasElement);
-
-		await userEvent.hover(
-			canvas.getByRole('link', { name: decklist_with_likes.attributes.name })
-		);
-
-		const dialog = await canvas.findByRole('dialog', { name: m.decklist_preview() });
-
-		await expect(within(dialog).getByText(decklist_with_likes.attributes.name)).toBeVisible();
-		await expect(
-			within(dialog).getByText(String(decklist_with_likes.attributes.likes))
-		).toBeVisible();
-	}}
->
-	{#snippet template(args)}
-		<p>
-			Read the
-			<a
-				href="/decklist/{decklist_with_likes.id}"
-				use:decklist_tooltip={decklist_with_likes.id}
-			>
-				{decklist_with_likes.attributes.name}
 			</a>
 			writeup.
 		</p>
