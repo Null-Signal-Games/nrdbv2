@@ -4,18 +4,12 @@
 	interface Props {
 		children?: Snippet;
 		heading?: string;
-		padding?: "sm" | "md" | "lg";
+		padding?: 'sm' | 'md' | 'lg';
 		class?: string;
 		[key: string]: unknown;
 	}
 
-	let {
-		children,
-		heading,
-		padding = "md",
-		class: classList = "",
-		...rest
-	}: Props = $props();
+	let { children, heading, padding = 'md', class: classList = '', ...rest }: Props = $props();
 
 	const heading_id = $props.id();
 </script>
