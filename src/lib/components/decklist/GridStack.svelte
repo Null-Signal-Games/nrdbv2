@@ -9,15 +9,15 @@
 	}
 
 	let { card, copies }: Props = $props();
+
+	const stack_indices = $derived(
+		Array.from({ length: copies }, (_, index) => copies - 1 - index)
+	);
 </script>
 
 <span class="deck-grid-stack" aria-hidden="true">
-	{#each Array.from({ length: copies }) as _, copyIndex (`${card.id}-${copyIndex}`)}
-		<span
-			class="deck-grid-stack__copy"
-			style:--rotation-index={Math.min(copyIndex, 5)}
-			style:--stack-index={copies - copyIndex}
-		>
+	{#each stack_indices as copyIndex (`${card.id}-${copyIndex}`)}
+		<span class="deck-grid-stack__copy" style:--rotation-index={Math.min(copyIndex, 5)}>
 			<CardImage {card} href={null} />
 		</span>
 	{/each}
@@ -27,6 +27,7 @@
 <style>
 	.deck-grid-stack {
 		position: relative;
+		isolation: isolate;
 		display: block;
 		inline-size: 100%;
 		aspect-ratio: var(--card-aspect-ratio);
@@ -35,7 +36,6 @@
 	.deck-grid-stack__copy {
 		position: absolute;
 		inset: 0;
-		z-index: var(--stack-index);
 		display: block;
 		transform: rotate(calc(var(--rotation-index) * -2.5deg));
 		transform-origin: left bottom;
