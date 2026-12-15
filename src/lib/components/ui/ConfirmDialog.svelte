@@ -28,7 +28,7 @@
 
 <AlertDialog.Root bind:open>
 	<AlertDialog.Portal>
-		<AlertDialog.Overlay class="modal__overlay confirm-dialog__overlay" />
+		<AlertDialog.Overlay class="modal__overlay" />
 		<AlertDialog.Content class="modal confirm-dialog">
 			<AlertDialog.Title class="confirm-dialog__title">{title}</AlertDialog.Title>
 			<AlertDialog.Description class="confirm-dialog__description">
@@ -52,12 +52,7 @@
 </AlertDialog.Root>
 
 <style>
-	:global(.modal__overlay.confirm-dialog__overlay) {
-		z-index: 110;
-	}
-
 	:global(.modal.confirm-dialog) {
-		z-index: 111;
 		display: grid;
 		gap: 1rem;
 		box-sizing: border-box;

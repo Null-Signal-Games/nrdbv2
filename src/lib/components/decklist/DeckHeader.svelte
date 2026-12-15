@@ -78,7 +78,7 @@
 
 	.deck-header__art {
 		position: relative;
-		z-index: 1;
+		z-index: var(--layer-raised);
 		align-self: center;
 		padding: 0;
 		border: 0;

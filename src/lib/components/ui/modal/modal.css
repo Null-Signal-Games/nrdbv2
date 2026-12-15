@@ -1,7 +1,7 @@
 .modal__overlay {
 	position: fixed;
 	inset: 0;
-	z-index: 100;
+	z-index: var(--layer-backdrop);
 	background-color: rgba(0, 0, 0, var(--backdrop-transparency));
 	backdrop-filter: blur(4px);
 	animation: fade-in var(--transition);
@@ -12,7 +12,7 @@
 	top: 50%;
 	left: 50%;
 	translate: -50% -50%;
-	z-index: 101;
+	z-index: var(--layer-overlay);
 	max-height: calc(100dvh - 2 * var(--card-modal-inset));
 	overflow-y: auto;
 	overscroll-behavior: contain;
@@ -41,7 +41,7 @@
 	position: absolute;
 	top: 0.5rem;
 	right: 0.5rem;
-	z-index: 1;
+	z-index: var(--layer-raised);
 	display: flex;
 	align-items: center;
 	justify-content: center;

@@ -9,6 +9,7 @@
 
 	let { cards, hover = false }: Props = $props();
 
+	// Deepest card first: paint order follows DOM order, so the main card ends up on top
 	const slots = $derived([
 		{ card: cards[2], class: 'fan__card--second' },
 		{ card: cards[1], class: 'fan__card--first' },
@@ -60,7 +61,6 @@
 
 	.fan__card--main {
 		position: relative;
-		z-index: 2;
 	}
 
 	.fan__card--first,
@@ -74,7 +74,6 @@
 	}
 
 	.fan__card--first {
-		z-index: 1;
 		transform: translate(-5px, 2.5px) rotate(-5deg);
 	}
 

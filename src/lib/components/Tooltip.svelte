@@ -276,7 +276,7 @@
 		padding: 1rem;
 		border: 2px solid var(--border);
 		border-radius: 0.5rem;
-		z-index: 10;
+		z-index: var(--layer-popover);
 	}
 
 	.tooltip[data-visible='true'] {

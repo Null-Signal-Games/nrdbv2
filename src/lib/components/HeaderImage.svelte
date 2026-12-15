@@ -32,7 +32,7 @@
 		right: 0;
 		width: 100vw;
 		height: 75vh;
-		z-index: -1;
+		z-index: var(--layer-behind);
 		mask-image: linear-gradient(to top, transparent 0%, black 100%);
 		pointer-events: none;
 

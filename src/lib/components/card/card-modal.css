@@ -20,7 +20,7 @@
 
 .card-modal__art {
 	position: relative;
-	z-index: 1;
+	z-index: var(--layer-raised);
 }
 
 .card-modal__info {
