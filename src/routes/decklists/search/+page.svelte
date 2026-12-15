@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
+	import Container from '$lib/components/Container.svelte';
+	import Header from '$lib/components/Header.svelte';
 	import { getCardsByIds } from '$lib/cards';
 	import CardCombobox from '$lib/components/card/CardCombobox.svelte';
 	import DecklistTiles from '$lib/components/decklist/Tiles.svelte';
@@ -100,60 +102,64 @@
 	};
 </script>
 
-<form class="fields" onsubmit={on_submit}>
-	<div class="field">
-		<label for="faction">{m.faction()}</label>
-		<select name="faction" id="faction">
-			<option value="">{m.ignore()}</option>
-			{#each FACTIONS as faction_id (faction_id)}
-				<option value={faction_id}>{faction_name(faction_id)}</option>
-			{/each}
-		</select>
-	</div>
+<Header title={m.decklists()} />
 
-	<div class="field">
-		<label for="author">{m.author_name()}</label>
-		<input type="text" name="author" id="author" placeholder={m.enter_author_name()} />
-	</div>
+<Container>
+	<form class="fields" onsubmit={on_submit}>
+		<div class="field">
+			<label for="faction">{m.faction()}</label>
+			<select name="faction" id="faction">
+				<option value="">{m.ignore()}</option>
+				{#each FACTIONS as faction_id (faction_id)}
+					<option value={faction_id}>{faction_name(faction_id)}</option>
+				{/each}
+			</select>
+		</div>
 
-	<div class="field">
-		<label for="title">{m.decklist_name()}</label>
-		<input type="text" name="title" id="title" placeholder={m.enter_decklist_name()} />
-	</div>
+		<div class="field">
+			<label for="author">{m.author_name()}</label>
+			<input type="text" name="author" id="author" placeholder={m.enter_author_name()} />
+		</div>
 
-	<div class="field field--cards">
-		<span class="field__label" aria-hidden="true">{included_cards_label}</span>
-		<CardCombobox
-			label={included_cards_label}
-			value={included_cards}
-			onchange={(next) => (included_cards = next)}
-		/>
-	</div>
+		<div class="field">
+			<label for="title">{m.decklist_name()}</label>
+			<input type="text" name="title" id="title" placeholder={m.enter_decklist_name()} />
+		</div>
 
-	<div class="field field--cards">
-		<span class="field__label" aria-hidden="true">{excluded_cards_label}</span>
-		<CardCombobox
-			label={excluded_cards_label}
-			value={excluded_cards}
-			onchange={(next) => (excluded_cards = next)}
-		/>
-	</div>
+		<div class="field field--cards">
+			<span class="field__label" aria-hidden="true">{included_cards_label}</span>
+			<CardCombobox
+				label={included_cards_label}
+				value={included_cards}
+				onchange={(next) => (included_cards = next)}
+			/>
+		</div>
 
-	<button type="submit" disabled={is_searching}>{m.search()}</button>
-</form>
+		<div class="field field--cards">
+			<span class="field__label" aria-hidden="true">{excluded_cards_label}</span>
+			<CardCombobox
+				label={excluded_cards_label}
+				value={excluded_cards}
+				onchange={(next) => (excluded_cards = next)}
+			/>
+		</div>
 
-<h2>{m.search_results()}</h2>
-<section class="search-results">
-	{#if search_error}
-		<p role="alert">{search_error}</p>
-	{:else if is_searching}
-		<div>{m.searching()}</div>
-	{:else if search_results.length > 0}
-		<DecklistTiles tiles={search_results.map((decklist) => ({ decklist }))} />
-	{:else if has_searched}
-		<div class="no-results">{m.no_decklists_found_matching_your_criteria()}</div>
-	{/if}
-</section>
+		<button type="submit" disabled={is_searching}>{m.search()}</button>
+	</form>
+
+	<h2>{m.search_results()}</h2>
+	<section class="search-results">
+		{#if search_error}
+			<p role="alert">{search_error}</p>
+		{:else if is_searching}
+			<div>{m.searching()}</div>
+		{:else if search_results.length > 0}
+			<DecklistTiles tiles={search_results.map((decklist) => ({ decklist }))} />
+		{:else if has_searched}
+			<div class="no-results">{m.no_decklists_found_matching_your_criteria()}</div>
+		{/if}
+	</section>
+</Container>
 
 <style>
 	.fields {
