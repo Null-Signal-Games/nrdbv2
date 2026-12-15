@@ -1,8 +1,9 @@
-import type { IntentOrConnective, NumericField, NumericIntent } from './intents';
+import type { AgendaRatioIntent, IntentOrConnective, NumericField, NumericIntent } from './intents';
 import {
 	findLongestPhrase,
 	findMultiWordVocabPhrase,
 	type ComparisonToken,
+	type NumberToken,
 	type Token
 } from './tokenize';
 import { NUMERIC_FIELD_MAP, maxWordsIn } from './vocabulary';
@@ -10,6 +11,23 @@ import { NUMERIC_FIELD_MAP, maxWordsIn } from './vocabulary';
 export interface NumericMatch {
 	intent: IntentOrConnective;
 	tokens: Token[];
+}
+
+const RE_AGENDA_RATIO = /^(\d+)\/(\d+)s?$/;
+
+function readComparison(token: Token | undefined): ComparisonToken | null {
+	return token?.kind === 'comparison' ? token : null;
+}
+
+function readNumber(token: Token | undefined): NumberToken | null {
+	return token?.kind === 'number' && !token.negated ? token : null;
+}
+
+function agendaRatioFromToken(token: Token): AgendaRatioIntent | null {
+	const ratio = token.kind === 'word' && !token.negated ? RE_AGENDA_RATIO.exec(token.text) : null;
+	return (
+		ratio && { kind: 'agenda_ratio', advancement: Number(ratio[1]), points: Number(ratio[2]) }
+	);
 }
 
 const MAX_FIELD_WORDS = maxWordsIn(NUMERIC_FIELD_MAP);
@@ -28,34 +46,47 @@ function matchNumericField(
 	return phrase && { name: phrase.value, length: phrase.run.length };
 }
 
-function makeNumericIntent(
-	field: NumericField,
-	{ operator, value }: ComparisonToken
-): NumericIntent {
-	return { kind: 'numeric', field, operator, value };
+function matchNumericTokens(
+	tokens: Token[],
+	i: number,
+	read: (token: Token | undefined) => ComparisonToken | NumberToken | null
+): { tokens: (ComparisonToken | NumberToken)[]; length: number } | null {
+	const first = read(tokens[i]);
+	if (!first) return null;
+	const or = tokens[i + 1];
+	const second =
+		or?.kind === 'word' && !or.negated && or.text === 'or' ? read(tokens[i + 2]) : null;
+	return second ? { tokens: [first, second], length: 3 } : { tokens: [first], length: 1 };
 }
 
 function matchNumericIntentsAt(
 	tokens: Token[],
 	i: number
 ): { intents: IntentOrConnective[]; length: number } | null {
-	const token = tokens[i];
-	if (token.kind === 'comparison') {
-		const field = matchNumericField(tokens, i + 1);
-		return field
-			? { intents: [makeNumericIntent(field.name, token)], length: 1 + field.length }
-			: null;
-	}
+	const ratio = agendaRatioFromToken(tokens[i]);
+	if (ratio) return { intents: [ratio], length: 1 };
 
-	const field = matchNumericField(tokens, i);
-	if (field) {
-		const trailing = tokens[i + field.length];
-		if (trailing?.kind === 'comparison') {
-			return { intents: [makeNumericIntent(field.name, trailing)], length: field.length + 1 };
-		}
-	}
-
-	return null;
+	const leading =
+		matchNumericTokens(tokens, i, readComparison) ?? matchNumericTokens(tokens, i, readNumber);
+	const field = matchNumericField(tokens, i + (leading?.length ?? 0));
+	if (!field) return null;
+	const matched =
+		leading ??
+		matchNumericTokens(tokens, i + field.length, readComparison) ??
+		matchNumericTokens(tokens, i + field.length, readNumber);
+	if (!matched) return null;
+	const [first, second] = matched.tokens.map(
+		(token): NumericIntent => ({
+			kind: 'numeric',
+			field: field.name,
+			operator: token.kind === 'comparison' ? token.operator : '=',
+			value: token.value
+		})
+	);
+	return {
+		intents: second ? [first, { kind: 'or' }, second] : [first],
+		length: matched.length + field.length
+	};
 }
 
 export function recognizeNumericIntents(tokens: Token[]): {
