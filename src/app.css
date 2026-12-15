@@ -58,6 +58,12 @@
 		--page-top: var(--space-8);
 		--page-bottom: var(--space-12);
 
+		--layer-behind: -1;
+		--layer-raised: 1;
+		--layer-popover: 10;
+		--layer-backdrop: 100;
+		--layer-overlay: 110;
+
 		--background: light-dark(#f4f4f6, #101010);
 		--foreground: light-dark(#ffffff, #141414);
 		--text: light-dark(#000000, #ffffff);
@@ -367,7 +373,7 @@
 		position: absolute;
 		inset-block-start: 0.5rem;
 		inset-inline-start: 0.5rem;
-		z-index: 100;
+		z-index: var(--layer-overlay);
 		padding: 0.5rem 1rem;
 		background: var(--foreground);
 		color: var(--text);
