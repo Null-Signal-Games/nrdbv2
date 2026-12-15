@@ -54,10 +54,9 @@
 	.illustrator-card {
 		display: grid;
 		gap: var(--space-4);
-		padding: 1rem;
-		border: 1px solid var(--border);
+		padding: var(--space-6);
 		background: var(--foreground);
-		border-radius: 0.75rem;
+		border: 1px solid var(--border);
 	}
 
 	.illustrator-card__heading {
