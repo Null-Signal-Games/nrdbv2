@@ -30,6 +30,7 @@
 	"influence": "Influence",
 	"faction": "Faction",
 	"factions": "Factions",
+	"side_factions": "{side} factions",
 	"format": "Format",
 	"formats": "Formats",
 	"bans": "Bans",
@@ -362,6 +363,7 @@
 	"copied": "Copied",
 	"copy_to_clipboard": "Copy to clipboard",
 	"export_format": "Export {format}",
+	"clear_all": "Clear all",
 	"decklist_count": [
 		{
 			"declarations": [
@@ -376,5 +378,7 @@
 			}
 		}
 	],
-	"page_of": "Page {page} of {pages}"
+	"no_decklists_match": "No decklists match these filters.",
+	"page_of": "Page {page} of {pages}",
+	"decklist_filters": "Decklist filters"
 }

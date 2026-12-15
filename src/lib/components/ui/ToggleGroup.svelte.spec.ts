@@ -101,4 +101,19 @@ describe('ToggleGroup', () => {
 		await userEvent.click(page.getByRole('button', { name: 'Grid' }));
 		expect(ontoggle).toHaveBeenLastCalledWith([], 'grid');
 	});
+
+	it('disables every option when the group is disabled', async () => {
+		await render(ToggleGroup, {
+			options,
+			label: 'Search filters',
+			multiple: true,
+			selection: [],
+			ontoggle: vi.fn(),
+			disabled: true
+		});
+
+		for (const { label } of options) {
+			await expect.element(page.getByRole('button', { name: label })).toBeDisabled();
+		}
+	});
 });

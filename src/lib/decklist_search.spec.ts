@@ -91,6 +91,16 @@ describe('selectSide', () => {
 			search({ side: 'corp', factions: ['jinteki'], with: ['hedge_fund', 'jin_1'] })
 		);
 	});
+
+	it('drops the other side factions without a catalog', () => {
+		const result = selectSide(
+			search({ factions: ['shaper', 'jinteki'], with: ['sha_1'] }),
+			'corp',
+			null
+		);
+
+		expect(result).toEqual(search({ side: 'corp', factions: ['jinteki'], with: ['sha_1'] }));
+	});
 });
 
 describe('searchedSide', () => {
