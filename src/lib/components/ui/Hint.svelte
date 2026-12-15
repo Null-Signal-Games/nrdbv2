@@ -27,7 +27,7 @@
 
 <style>
 	:global(.hint) {
-		z-index: 20;
+		z-index: var(--layer-popover);
 		padding: 0.25rem 0.5rem;
 		font-size: var(--font-size-sm);
 		line-height: var(--leading-tight);

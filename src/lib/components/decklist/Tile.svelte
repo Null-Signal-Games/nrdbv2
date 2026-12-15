@@ -93,7 +93,7 @@
 
 		position: absolute;
 		inset: 0;
-		z-index: -1;
+		z-index: var(--layer-behind);
 		display: flex;
 		align-items: center;
 		justify-content: flex-end;

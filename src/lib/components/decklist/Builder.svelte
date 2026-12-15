@@ -449,7 +449,7 @@
 	.builder__search-controls {
 		position: sticky;
 		top: 0;
-		z-index: 1;
+		z-index: var(--layer-raised);
 		display: grid;
 		gap: var(--space-4);
 		padding-block: 0.5rem;

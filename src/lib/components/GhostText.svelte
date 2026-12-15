@@ -114,7 +114,7 @@
 		top: 50%;
 		transform: translateY(-50%);
 		left: 0.75rem;
-		z-index: 1;
+		z-index: var(--layer-raised);
 		pointer-events: none;
 		color: var(--text-muted);
 	}

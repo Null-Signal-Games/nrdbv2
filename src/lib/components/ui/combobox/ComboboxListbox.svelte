@@ -32,7 +32,7 @@
 
 <style>
 	:global(.combobox__listbox) {
-		z-index: 50;
+		z-index: var(--layer-popover);
 		box-sizing: border-box;
 		width: var(--bits-combobox-anchor-width);
 		max-height: min(15rem, var(--bits-combobox-content-available-height));

@@ -31,7 +31,7 @@
 		background: color-mix(in oklab, var(--foreground) 85%, transparent);
 		font-size: var(--font-size-sm);
 		font-weight: var(--font-weight-medium);
-		z-index: 7;
+		z-index: var(--layer-raised);
 		transition: opacity var(--transition);
 
 		&.hidden {

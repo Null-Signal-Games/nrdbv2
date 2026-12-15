@@ -9,7 +9,7 @@
 	color: var(--text);
 	border: 1px solid var(--border);
 	font-size: var(--font-size-sm);
-	z-index: 20;
+	z-index: var(--layer-popover);
 	animation: dropdown-in 120ms ease-out;
 }
 
