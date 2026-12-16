@@ -35,12 +35,19 @@
 	{#snippet template(args)}
 		<Box {...args}>
 			<p>
-				Sed condimentum cursus rutrum. Aenean nec sollicitudin urna. Sed nec massa id enim sollicitudin posuere. Sed dictum quam purus, sed blandit urna sagittis vehicula.
+				Sed condimentum cursus rutrum. Aenean nec sollicitudin urna. Sed nec massa id enim
+				sollicitudin posuere. Sed dictum quam purus, sed blandit urna sagittis vehicula.
 			</p>
+			<ul>
+				<li>Sed condimentum cursus.</li>
+				<li>Aenean nec sollicitudin.</li>
+				<li>Sed nec massa id enim.</li>
+				<li>Sollicitudin posuere.</li>
+			</ul>
 			<p>
-				Duis arcu justo, condimentum vitae condimentum vitae, cursus ac ipsum. Integer lacinia ullamcorper massa vel suscipit. Integer molestie, purus quis pharetra pharetra, quam lacus gravida urna, et commodo magna mi vel magna.
+				Sed condimentum cursus rutrum. Aenean nec sollicitudin urna. Sed nec massa id enim
+				sollicitudin posuere. Sed dictum quam purus, sed blandit urna sagittis vehicula.
 			</p>
-			<p>Phasellus justo ante, scelerisque bibendum nisl sed, volutpat condimentum odio. Integer id leo lacus. Vivamus a lacus eget arcu facilisis mattis. Nullam condimentum tempor urna in feugiat. </p>
 		</Box>
 	{/snippet}
 </Story>
@@ -62,8 +69,18 @@
 		<Box {...args} heading={undefined} aria-label="Deck notes">
 			<h2>Deck notes</h2>
 			<p>
-				Leave the <code>heading</code> prop unset when the header needs more than text, and
-				render your own. The <code>aria-label</code> keeps the region named.
+				Sed condimentum cursus rutrum. Aenean nec sollicitudin urna. Sed nec massa id enim
+				sollicitudin posuere. Sed dictum quam purus, sed blandit urna sagittis vehicula.
+			</p>
+			<ul>
+				<li>Sed condimentum cursus.</li>
+				<li>Aenean nec sollicitudin.</li>
+				<li>Sed nec massa id enim.</li>
+				<li>Sollicitudin posuere.</li>
+			</ul>
+			<p>
+				Sed condimentum cursus rutrum. Aenean nec sollicitudin urna. Sed nec massa id enim
+				sollicitudin posuere. Sed dictum quam purus, sed blandit urna sagittis vehicula.
 			</p>
 		</Box>
 	{/snippet}
