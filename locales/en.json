@@ -361,5 +361,20 @@
 	"downloading": "Downloading",
 	"copied": "Copied",
 	"copy_to_clipboard": "Copy to clipboard",
-	"export_format": "Export {format}"
+	"export_format": "Export {format}",
+	"decklist_count": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural",
+				"local formatted = count: number"
+			],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{formatted} decklist",
+				"countPlural=other": "{formatted} decklists"
+			}
+		}
+	],
+	"page_of": "Page {page} of {pages}"
 }
