@@ -205,6 +205,7 @@
 	"minimum_deck_size_and_influence_limit": "Minimum deck size: {deck_size} and influence limit: {influence_limit}",
 	"trash_cost_value": "Trash cost: {cost}",
 	"account": "Account",
+	"menu": "Menu",
 	"language": "Language",
 	"theme_label": "Theme",
 	"main": "Main",

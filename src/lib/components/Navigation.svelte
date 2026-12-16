@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { flushSync } from 'svelte';
+	import { afterNavigate } from '$app/navigation';
 	import { localizeHref } from '$lib/paraglide/runtime.js';
 	import { m } from '$lib/paraglide/messages.js';
 	import SearchInput from '$lib/components/SearchInput.svelte';
@@ -7,8 +9,12 @@
 	import { APP_NAME, NAVIGATION_GROUPS, PRIMARY_NAVIGATION } from '$lib/constants';
 	import { isCurrentPath } from '$lib/utils';
 	import AccountMenu from '$lib/components/AccountMenu.svelte';
+	import NavigationPanel from '$lib/components/NavigationPanel.svelte';
 	import { Dropdown, DropdownGroup, DropdownItem } from '$lib/components/ui/dropdown';
 	import ChevronDownIcon from '@lucide/svelte/icons/chevron-down';
+	import MenuIcon from '@lucide/svelte/icons/menu';
+	import SearchIcon from '@lucide/svelte/icons/search';
+	import XIcon from '@lucide/svelte/icons/x';
 
 	const primary_urls = new Set(PRIMARY_NAVIGATION.map(({ url }) => url));
 	const more_groups = NAVIGATION_GROUPS.map(({ title, items }) => ({
@@ -26,9 +32,37 @@
 		isCurrentPath(page.url.pathname, localizeHref('/')) ||
 			isCurrentPath(page.url.pathname, localizeHref('/search'))
 	);
+
+	const aria_current = (url: string) =>
+		isCurrentPath(page.url.pathname, url) ? ('page' as const) : undefined;
+
+	let open = $state<'menu' | 'search' | null>(null);
+	let search_element = $state<HTMLDivElement | null>(null);
+	let search_toggle = $state<HTMLButtonElement | null>(null);
+	let menu_toggle = $state<HTMLButtonElement | null>(null);
+
+	afterNavigate(() => {
+		open = null;
+	});
+
+	const toggle_search = () => {
+		flushSync(() => {
+			open = open === 'search' ? null : 'search';
+		});
+		if (open === 'search') search_element?.querySelector('input')?.focus();
+	};
+
+	const on_key_down = (event: KeyboardEvent) => {
+		if (!open || event.key !== 'Escape' || event.defaultPrevented) return;
+		const toggle = open === 'menu' ? menu_toggle : search_toggle;
+		open = null;
+		toggle?.focus();
+	};
 </script>
 
-<header class="navigation">
+<svelte:window onkeydown={on_key_down} />
+
+<header class="navigation" class:navigation--searching={open === 'search'}>
 	<div class="container navigation__upper">
 		<div class="navigation__left">
 			<a href={localizeHref('/')} class="navigation__logo" aria-label={APP_NAME}>
@@ -43,9 +77,7 @@
 							<a
 								class="navigation__link"
 								href={item.url}
-								aria-current={isCurrentPath(page.url.pathname, item.url)
-									? 'page'
-									: undefined}
+								aria-current={aria_current(item.url)}
 							>
 								{item.title}
 							</a>
@@ -70,9 +102,7 @@
 									{#each group.items as item (item.url)}
 										<DropdownItem
 											href={item.url}
-											aria-current={isCurrentPath(page.url.pathname, item.url)
-												? 'page'
-												: undefined}
+											aria-current={aria_current(item.url)}
 										>
 											{item.title}
 										</DropdownItem>
@@ -85,20 +115,59 @@
 			</nav>
 		</div>
 
-		<div class="navigation__search">
+		<div class="navigation__search" id="navigation-search" bind:this={search_element}>
 			{#if !has_own_search}
 				<SearchInput />
 			{/if}
 		</div>
 
+		{#if !has_own_search}
+			<button
+				bind:this={search_toggle}
+				type="button"
+				class="navigation__toggle"
+				aria-label={m.search()}
+				aria-expanded={open === 'search'}
+				aria-controls="navigation-search"
+				onclick={toggle_search}
+			>
+				{#if open === 'search'}
+					<XIcon size={22} aria-hidden="true" />
+				{:else}
+					<SearchIcon size={20} aria-hidden="true" />
+				{/if}
+			</button>
+		{/if}
+
 		<div class="navigation__account">
 			<AccountMenu />
 		</div>
+
+		<button
+			bind:this={menu_toggle}
+			type="button"
+			class="navigation__toggle navigation__menu-toggle"
+			aria-label={m.menu()}
+			aria-expanded={open === 'menu'}
+			aria-controls="navigation-panel"
+			onclick={() => (open = open === 'menu' ? null : 'menu')}
+		>
+			{#if open === 'menu'}
+				<XIcon size={22} aria-hidden="true" />
+			{:else}
+				<MenuIcon size={22} aria-hidden="true" />
+			{/if}
+		</button>
 	</div>
+
+	{#if open === 'menu'}
+		<NavigationPanel groups={more_groups} />
+	{/if}
 </header>
 
 <style>
 	.navigation {
+		position: relative;
 		border-bottom: 1px solid var(--border);
 		background-color: var(--foreground);
 	}
@@ -186,5 +255,85 @@
 	.navigation__search {
 		width: 100%;
 		justify-self: center;
+	}
+
+	.navigation__toggle {
+		display: none;
+	}
+
+	@media (width < 60rem) {
+		.navigation__toggle {
+			position: relative;
+			display: inline-grid;
+			flex: none;
+			place-items: center;
+			width: 2.25rem;
+			height: 2.25rem;
+			padding: 0;
+			border: none;
+			background-color: var(--foreground);
+			color: var(--text);
+			cursor: pointer;
+		}
+
+		.navigation__toggle::after {
+			content: '';
+			position: absolute;
+			inset: -0.375rem;
+		}
+
+		.navigation__toggle:hover {
+			background-color: var(--border);
+		}
+
+		.navigation__toggle:focus-visible {
+			outline: 2px solid var(--text);
+			outline-offset: -2px;
+		}
+
+		.navigation__upper {
+			display: flex;
+			gap: var(--space-3);
+			min-height: 3.5rem;
+		}
+
+		.navigation__left {
+			margin-right: auto;
+		}
+
+		.navigation__logo {
+			min-height: 3.5rem;
+		}
+
+		.navigation__lower,
+		.navigation__search {
+			display: none;
+		}
+
+		.navigation__account :global(.button) {
+			position: relative;
+		}
+
+		.navigation__account :global(.button)::after {
+			content: '';
+			position: absolute;
+			inset: calc((100% - 3rem) / 2) 0;
+		}
+
+		.navigation--searching .navigation__left,
+		.navigation--searching .navigation__account,
+		.navigation--searching .navigation__menu-toggle {
+			display: none;
+		}
+
+		.navigation--searching .navigation__search {
+			display: block;
+			flex: 1;
+			min-width: 0;
+		}
+
+		.navigation--searching .navigation__toggle {
+			z-index: 30;
+		}
 	}
 </style>
