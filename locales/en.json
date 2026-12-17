@@ -218,6 +218,7 @@
 	"search_mode": "Search mode",
 	"not_applicable": "Not applicable",
 	"card_preview": "Card preview",
+	"decklist_preview": "Decklist preview",
 	"like_value": "Like ({votes})",
 	"reply": "Reply",
 	"search_placeholder": "Search...",

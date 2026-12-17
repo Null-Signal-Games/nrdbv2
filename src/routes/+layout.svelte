@@ -8,7 +8,8 @@
 	import Footer from '$lib/components/Footer.svelte';
 	import { dev } from '$app/environment';
 	import Debug from '$lib/components/Debug.svelte';
-	import Tooltip from '$lib/components/Tooltip.svelte';
+	import TooltipCard from '$lib/components/TooltipCard.svelte';
+	import TooltipDecklist from '$lib/components/TooltipDecklist.svelte';
 	import CardModalHost from '$lib/components/card/CardModalHost.svelte';
 	import { ensure_db_ready } from '$lib/sqlite';
 	import { prepareSearch } from '$lib/search/vocabulary_loader';
@@ -82,6 +83,7 @@
 
 <Footer />
 
-<Tooltip />
+<TooltipCard />
+<TooltipDecklist />
 
 <CardModalHost />
