@@ -2,7 +2,9 @@ import type { Card, CardGroup, Decklist, FileFormat, Set as CardSet } from '$lib
 
 import { APP_URL, CARD_TYPE_ORDER, NRDB_API_URL } from '$lib/constants';
 import { card_types } from '$lib/i18n';
+import { localizeHref } from '$lib/paraglide/runtime';
 import { computeDeckStats, influenceFor } from '$lib/components/decklist/deck_stats';
+import { APP_NAME } from '$lib/constants';
 
 export const isCurrentPath = (pathname: string, url: string): boolean => {
 	const normalize = (path: string) => path.replace(/\/$/, '') || '/';
@@ -93,17 +95,65 @@ export const print = () => {
 	window.print();
 };
 
-export const share = async (config: ShareData) => {
+export const can_share = (config?: ShareData): boolean => {
+	if (typeof navigator === 'undefined' || typeof navigator.share !== 'function') {
+		return false;
+	}
+
+	if (typeof navigator.canShare === 'function') {
+		try {
+			return navigator.canShare(config ?? { url: window.location.href });
+		} catch {
+			return false;
+		}
+	}
+
+	return true;
+};
+
+export const share = async (config: ShareData): Promise<boolean> => {
+	if (typeof navigator === 'undefined' || typeof navigator.share !== 'function') {
+		return false;
+	}
+
 	try {
 		await navigator.share({
-			title: config.title,
+			title: `${config.title} - ${APP_NAME}`,
 			text: config.text,
 			url: config.url
 		});
+		return true;
 	} catch (err) {
+		if (err instanceof DOMException && err.name === 'AbortError') {
+			return false;
+		}
 		console.error('Error sharing:', err);
+		return false;
 	}
 };
+
+export const copy_to_clipboard = async (text: string): Promise<boolean> => {
+	if (typeof navigator === 'undefined' || !navigator.clipboard?.writeText) {
+		return false;
+	}
+
+	try {
+		await navigator.clipboard.writeText(text);
+		return true;
+	} catch {
+		return false;
+	}
+};
+
+export const to_public_url = (path: string): string => {
+	if (typeof window !== 'undefined') {
+		return new URL(path, window.location.origin).href;
+	}
+
+	return path;
+};
+
+export const to_share_url = (path: string): string => to_public_url(localizeHref(path));
 
 export const content_type: Record<FileFormat, string> = {
 	json: 'application/json',

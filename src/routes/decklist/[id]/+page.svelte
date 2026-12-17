@@ -1,12 +1,13 @@
 <script lang="ts">
 	import type { Decklist, Card as TCard, Set as TSet } from '$lib/types';
-	import { format_date, share } from '$lib/utils';
+	import { format_date, to_share_url } from '$lib/utils';
 	import Icon from '$lib/components/Icon.svelte';
 	import Printer from '$lib/components/Printer.svelte';
 	import { localizeHref } from '$lib/paraglide/runtime';
 	import Container from '$lib/components/Container.svelte';
 	import Meta from '$lib/components/Meta.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
+	import Share from '$lib/components/ui/Share.svelte';
 	import DeckExportMenu from '$lib/components/decklist/DeckExportMenu.svelte';
 	import DeckHeader from '$lib/components/decklist/DeckHeader.svelte';
 	import DeckDetails from '$lib/components/decklist/DeckDetails.svelte';
@@ -35,6 +36,8 @@
 		{ name: 'heart', label: m.likes() },
 		{ name: 'star', label: m.favourites() }
 	];
+
+	const public_url = $derived(to_share_url(`/decklist/${data.decklist.id}`));
 </script>
 
 <Meta title={attributes.name} />
@@ -57,18 +60,13 @@
 					&ndash;
 				</Button>
 			{/each}
-			<Button
-				color="secondary"
+			<Share
+				title={`"${attributes.name}" ${m.decklist_by({ user: attributes.user_id })}`}
+				text={m.decklist_by({ user: attributes.user_id })}
+				url={public_url}
+				label={m.share()}
 				size="sm"
-				onclick={() =>
-					share({
-						title: attributes.name,
-						text: m.decklist_by({ user: attributes.user_id }),
-						url: window.location.href
-					})}
-			>
-				{m.share()}
-			</Button>
+			/>
 			<DeckExportMenu decklist={data.decklist} cards={data.cards} sets={data.sets} />
 		{/snippet}
 	</DeckHeader>
