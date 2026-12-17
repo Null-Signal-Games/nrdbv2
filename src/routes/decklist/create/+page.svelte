@@ -1,21 +1,15 @@
 <script lang="ts">
 	import type { ActionData, PageData } from './$types';
 	import { enhance } from '$app/forms';
-	import { afterNavigate, replaceState } from '$app/navigation';
 	import { signIn } from '@auth/sveltekit/client';
 	import Button from '$lib/components/ui/Button.svelte';
-	import {
-		BUILDER_TABS,
-		BUILDER_VIEWS,
-		type BuilderTab,
-		type BuilderView
-	} from '$lib/components/decklist/decklist_tabs';
+	import { BUILDER_TABS, BUILDER_VIEWS } from '$lib/components/decklist/decklist_tabs';
 	import type { CardSlots } from '$lib/components/decklist/card_slots';
 	import Container from '$lib/components/Container.svelte';
 	import Header from '$lib/components/Header.svelte';
 	import { page } from '$app/state';
 	import { decklistNav, readParams } from '$lib/decklist_params';
-	import { normalizeQueryParams, readQueryParams, setQueryParams } from '$lib/query_params';
+	import { queryParamState } from '$lib/query_param_state.svelte';
 	import IdentityPicker from '$lib/components/decklist/IdentityPicker.svelte';
 	import DecklistBuilder from '$lib/components/decklist/Builder.svelte';
 	import DeckBar from '$lib/components/decklist/DeckBar.svelte';
@@ -32,37 +26,8 @@
 
 	let name = $state('');
 	let deck = $state<CardSlots>({});
-	let active_tab = $state<BuilderTab>(
-		readQueryParams(page.url.searchParams, BUILDER_TABS) ?? BUILDER_TABS[0].value
-	);
-
-	let view = $state<BuilderView>(
-		readQueryParams(page.url.searchParams, BUILDER_VIEWS, 'view') ?? BUILDER_VIEWS[0].value
-	);
-
-	const select_view = (next: BuilderView) => {
-		const url = new URL(location.href);
-		setQueryParams(url.searchParams, next, BUILDER_VIEWS[0].value, 'view');
-		if (url.href !== location.href) replaceState(url, page.state);
-		view = next;
-	};
-
-	const select_tab = (tab: BuilderTab) => {
-		const url = new URL(location.href);
-		setQueryParams(url.searchParams, tab, BUILDER_TABS[0].value);
-		if (url.href !== location.href) replaceState(url, page.state);
-		active_tab = tab;
-	};
-
-	afterNavigate(async ({ complete }) => {
-		await complete;
-		const url = new URL(location.href);
-		active_tab = readQueryParams(url.searchParams, BUILDER_TABS) ?? BUILDER_TABS[0].value;
-		view = readQueryParams(url.searchParams, BUILDER_VIEWS, 'view') ?? BUILDER_VIEWS[0].value;
-		const tab_changed = normalizeQueryParams(url.searchParams, BUILDER_TABS);
-		const view_changed = normalizeQueryParams(url.searchParams, BUILDER_VIEWS, 'view');
-		if (tab_changed || view_changed) replaceState(url, page.state);
-	});
+	const tab = queryParamState(BUILDER_TABS);
+	const view = queryParamState(BUILDER_VIEWS, 'view');
 
 	let catalog = $derived({
 		cards: data.cards ?? [],
@@ -110,8 +75,8 @@
 			format={selected.format}
 			on_select_format={decklistNav.selectFormat}
 			on_select_identity={decklistNav.selectIdentity}
-			bind:active_tab={() => active_tab, select_tab}
-			bind:view={() => view, select_view}
+			bind:active_tab={tab.value}
+			bind:view={view.value}
 			bind:deck
 		/>
 	{:else}
