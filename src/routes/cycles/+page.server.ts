@@ -6,7 +6,7 @@ import { cache_guard } from '$lib/server/guard';
 export const load: PageServerLoad = async ({ cookies, fetch }) => {
 	const cold_data = await cache_guard(cookies, async () => {
 		const [cycles] = await Promise.all([
-			fetch(`${NRDB_API_URL}/card_cycles?page[size]=100`)
+			fetch(`${NRDB_API_URL}/card_cycles?page[size]=100&sort=position`)
 				.then((response) => response.json())
 				.then((response) => response.data as Cycle[])
 		]);

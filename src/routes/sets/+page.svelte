@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { PageServerData, PageData } from './$types';
-	import type { Set, Publishers } from '$lib/types';
+	import type { Publishers } from '$lib/types';
+	import { groupSetsByCycle } from '$lib/cycles';
 	import Header from '$lib/components/Header.svelte';
 	import Icon from '$lib/components/Icon.svelte';
 	import { m } from '$lib/paraglide/messages.js';
@@ -15,6 +16,8 @@
 	}
 
 	let { data }: Props = $props();
+
+	const cycles = $derived(groupSetsByCycle(data.cycles, data.sets));
 </script>
 
 <Meta title={m.sets()} />
@@ -36,7 +39,7 @@
 			</tr>
 		</thead>
 		<tbody>
-			{#each data.cycles as cycle (cycle.id)}
+			{#each cycles as { cycle, sets } (cycle.id)}
 				<tr data-id={cycle.id}>
 					<td>
 						<a href={localizeHref(`/cycles/${cycle.id}`)}>{cycle.attributes.name}</a>
@@ -57,33 +60,27 @@
 					<td>{m.startup()}</td>
 					<td>{m.eternal()}</td>
 				</tr>
-				{#if cycle.attributes.card_set_ids && cycle.attributes.card_set_ids.length > 1}
-					{#each cycle.attributes.card_set_ids as set_id (set_id)}
-						{#each data.sets.filter((set: Set) => set.id === set_id) as set (set)}
-							<tr>
-								<td>
-									<span class="icon-label">
-										<Icon name="subroutine" size="sm" />
-										<a href={localizeHref(`/sets/${set.id}`)}
-											>{set.attributes.name}</a
-										>
-									</span>
-								</td>
-								<!-- <td>{set.size}</td> -->
-								<td>{set.attributes.date_release}</td>
-								<td>
-									<span class="icon-label">
-										<Icon name={set.attributes.released_by} size="sm" />
-										{publishers[set.attributes.released_by as Publishers]}
-									</span>
-								</td>
-								<td>{m.standard()}</td>
-								<td>{m.startup()}</td>
-								<td>{m.eternal()}</td>
-							</tr>
-						{/each}
-					{/each}
-				{/if}
+				{#each sets as set (set.id)}
+					<tr>
+						<td>
+							<span class="icon-label">
+								<Icon name="subroutine" size="sm" />
+								<a href={localizeHref(`/sets/${set.id}`)}>{set.attributes.name}</a>
+							</span>
+						</td>
+						<!-- <td>{set.size}</td> -->
+						<td>{set.attributes.date_release}</td>
+						<td>
+							<span class="icon-label">
+								<Icon name={set.attributes.released_by} size="sm" />
+								{publishers[set.attributes.released_by as Publishers]}
+							</span>
+						</td>
+						<td>{m.standard()}</td>
+						<td>{m.startup()}</td>
+						<td>{m.eternal()}</td>
+					</tr>
+				{/each}
 			{/each}
 		</tbody>
 	</table>

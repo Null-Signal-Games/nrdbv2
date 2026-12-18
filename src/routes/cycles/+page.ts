@@ -31,6 +31,7 @@ export const load: PageLoad = async ({ data }) => {
 				LIMIT 1
 			) as first_printing_id
 		FROM card_cycles cc
+		ORDER BY cc.position
 	`;
 
 	if (!cycles.length) {
