@@ -1,6 +1,6 @@
 import { m } from '$lib/paraglide/messages.js';
 import { localizeHref } from '$lib/paraglide/runtime.js';
-import type { CardTypeIds, FactionIds, Formats } from './types';
+import type { CardTypeIds, FactionIds, Formats, SidesIds } from './types';
 import type { SearchMode } from './search';
 
 const NRDB_API = 'https://api.netrunnerdb.com/api/v3';
@@ -145,3 +145,8 @@ export const FACTIONS: FactionIds[] = [
 	'neutral_corp',
 	'neutral_runner'
 ];
+
+export const FACTIONS_BY_SIDE: Record<SidesIds, FactionIds[]> = {
+	corp: ['haas_bioroid', 'jinteki', 'nbn', 'weyland_consortium', 'neutral_corp'],
+	runner: ['anarch', 'criminal', 'shaper', 'adam', 'apex', 'sunny_lebeau', 'neutral_runner']
+};

@@ -16,6 +16,7 @@
 		size?: 'sm' | 'md';
 		variant?: 'outline' | 'plain';
 		icon_only?: boolean;
+		disabled?: boolean;
 		option?: Snippet<[ToggleOption<T>]>;
 		/** Render as an accessible tablist, instead of toggle buttons */
 		as_tabs?: boolean;
@@ -44,6 +45,7 @@
 		size = 'md',
 		variant = 'outline',
 		icon_only = false,
+		disabled = false,
 		option,
 		as_tabs = false,
 		id_prefix
@@ -109,6 +111,7 @@
 		<button
 			type="button"
 			class="toggle"
+			{disabled}
 			class:toggle--on={is_on(value)}
 			class:toggle--sm={size === 'sm'}
 			class:toggle--plain={variant === 'plain'}

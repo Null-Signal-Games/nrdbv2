@@ -1,4 +1,4 @@
-import { NRDB_API_URL } from '$lib/constants';
+import { FACTIONS_BY_SIDE, NRDB_API_URL } from '$lib/constants';
 import type { PageServerLoad } from './$types';
 import { error } from '@sveltejs/kit';
 import type {
@@ -7,7 +7,6 @@ import type {
 	Decklist,
 	Faction,
 	FactionIds,
-	SidesIds,
 	SingleResponse
 } from '$lib/types';
 import { cache_guard } from '$lib/server/guard';
@@ -31,13 +30,8 @@ export const load: PageServerLoad = async ({ params, cookies, fetch }) => {
 		return { faction, cards };
 	});
 
-	// Below to constants (factions, card_type_id) should be a util func
-	const factions: { [key in SidesIds]: FactionIds[] } = {
-		corp: ['haas_bioroid', 'jinteki', 'nbn', 'weyland_consortium', 'neutral_corp'],
-		runner: ['anarch', 'criminal', 'shaper', 'adam', 'apex', 'sunny_lebeau', 'neutral_runner']
-	};
-
-	const card_type_id = factions.corp.includes(params.slug as FactionIds)
+	// card_type_id should be a util func
+	const card_type_id = FACTIONS_BY_SIDE.corp.includes(params.slug as FactionIds)
 		? 'corp_identity'
 		: 'runner_identity';
 

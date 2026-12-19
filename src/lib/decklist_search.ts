@@ -1,3 +1,4 @@
+import { FACTIONS_BY_SIDE } from './constants';
 import type { DecklistCatalog } from './identities';
 import type { Card, FactionIds, SidesIds } from './types';
 
@@ -68,19 +69,15 @@ export const selectSide = (
 ): DecklistSearch => {
 	if (search.side === side) return { ...search, side: null, page: 1 };
 
-	if (!catalog) return { ...search, side, page: 1 };
-
-	const offSide = new Set(
-		[...catalog.factions, ...catalog.cards]
-			.filter((entry) => entry.attributes.side_id !== side)
-			.map((entry) => entry.id)
+	const offSideIdentities = new Set(
+		catalog?.cards.filter((card) => card.attributes.side_id !== side).map((card) => card.id)
 	);
 
 	return {
 		...search,
 		side,
-		factions: search.factions.filter((faction) => !offSide.has(faction)),
-		with: search.with.filter((id) => !offSide.has(id)),
+		factions: search.factions.filter((faction) => FACTIONS_BY_SIDE[side].includes(faction)),
+		with: search.with.filter((id) => !offSideIdentities.has(id)),
 		page: 1
 	};
 };
