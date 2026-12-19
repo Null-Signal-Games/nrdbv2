@@ -12,6 +12,8 @@
 				return m.sign_in_to_view_decks();
 			case '/(private)/decks/[id]':
 				return m.sign_in_to_view_deck();
+			case '/(private)/decks/[id]/edit':
+				return m.sign_in_to_edit_deck();
 			default:
 				return m.sign_in_required();
 		}

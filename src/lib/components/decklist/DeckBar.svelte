@@ -1,15 +1,13 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import Button from '../ui/Button.svelte';
 	import { m } from '$lib/paraglide/messages.js';
 
 	interface Props {
 		name: string;
-		on_change_identity: () => void;
 		actions?: Snippet;
 	}
 
-	let { name = $bindable(), on_change_identity, actions }: Props = $props();
+	let { name = $bindable(), actions }: Props = $props();
 </script>
 
 <div class="deck-bar">
@@ -24,9 +22,6 @@
 		/>
 
 		<div class="deck-bar__actions">
-			<Button color="ghost" size="sm" onclick={on_change_identity}>
-				{m.change_identity()}
-			</Button>
 			{@render actions?.()}
 		</div>
 	</div>
