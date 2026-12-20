@@ -63,7 +63,7 @@
 			options={sideToggles}
 			label={m.side()}
 			selected={search.side}
-			onselect={(side) => go(selectSide(search, side, null))}
+			onselect={(side) => go(selectSide(search, side))}
 		/>
 
 		{#each factionGroups as group (group.side)}

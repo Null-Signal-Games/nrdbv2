@@ -8,7 +8,7 @@ import type { PageLoad } from './$types';
 export const load: PageLoad = async ({ fetch, url }) => {
 	const search = readSearch(url.searchParams);
 
-	const response = await fetch(`${NRDB_API_URL}/decklists?${apiParams(search, null)}`);
+	const response = await fetch(`${NRDB_API_URL}/decklists?${apiParams(search)}`);
 
 	if (!response.ok) error(response.status, m.netrunnerdb_returned({ status: response.status }));
 
