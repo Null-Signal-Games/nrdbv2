@@ -132,6 +132,17 @@ describe('interpret - numeric or-more patterns', () => {
 	it('does not confuse with regular or between tokens', () => {
 		expectTransform('shaper or criminal', '(f:shaper or f:criminal)');
 	});
+
+	it.each([
+		['strength at least 3', 'p>=3'],
+		['strength at most 3', 'p<=3'],
+		['strength fewer than 3', 'p<3'],
+		['strength less than or equal to 3', 'p<=3'],
+		['strength greater than 3', 'p>3'],
+		['Rez   Cost at least 3', 'o>=3']
+	])('interprets %s as %s', (input, expected) => {
+		expectTransform(input, expected);
+	});
 });
 
 describe('interpret - or handling', () => {

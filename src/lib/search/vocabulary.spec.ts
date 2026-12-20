@@ -1,44 +1,8 @@
 import { describe, it, expect, beforeAll } from 'vitest';
-import {
-	SUBTYPE_MAP,
-	NUMERIC_FIELD_MAP,
-	findNumericField,
-	buildNumericFieldPattern,
-	populateSubtypeMap
-} from './vocabulary';
+import { SUBTYPE_MAP, populateSubtypeMap } from './vocabulary';
 import { SUBTYPE_FIXTURE } from './subtypes.fixture';
 
 beforeAll(() => populateSubtypeMap(SUBTYPE_FIXTURE));
-
-describe('findNumericField', () => {
-	it('normalizes whitespace and case', () => {
-		expect(findNumericField('  STRENGTH  ')).toBe('strength');
-		expect(findNumericField('Rez Cost')).toBe('cost');
-	});
-
-	it('returns undefined for unknown phrases', () => {
-		expect(findNumericField('foobar')).toBeUndefined();
-		expect(findNumericField('')).toBeUndefined();
-		expect(findNumericField('damage')).toBeUndefined();
-	});
-});
-
-describe('buildNumericFieldPattern', () => {
-	it('places multi-word entries before single-word entries in the alternation', () => {
-		const pattern = buildNumericFieldPattern();
-		const advancementReqIdx = pattern.indexOf('advancement\\s+requirement');
-		const advancementIdx = pattern.lastIndexOf('advancement');
-		expect(advancementReqIdx).toBeLessThan(advancementIdx);
-	});
-
-	it('covers all NUMERIC_FIELD_MAP phrases', () => {
-		const pattern = buildNumericFieldPattern();
-		const re = new RegExp(`^(${pattern})$`, 'i');
-		for (const phrase of NUMERIC_FIELD_MAP.keys()) {
-			expect(re.test(phrase)).toBe(true);
-		}
-	});
-});
 
 describe('SUBTYPE_MAP', () => {
 	it('maps multi-word subtypes to their name', () => {

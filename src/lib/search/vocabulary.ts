@@ -147,7 +147,7 @@ export function maxWordsIn(...maps: Map<string, unknown>[]): number {
 	return Math.max(...phrases.map((phrase) => phrase.split(/\s+/).length));
 }
 
-// The maps recognizeIntents looks phrases up in. Numeric field phrases are matched
+// The maps recognize looks phrases up in. Numeric field phrases are matched
 // separately, and side phrases are single words.
 const PHRASE_MAPS: Map<string, unknown>[] = [
 	FACTION_MAP,
@@ -190,7 +190,7 @@ function populateMap(target: Map<string, string>, options: VocabOption[]) {
 	maxPhraseWords = null;
 }
 
-// Excluded so matchAt (which checks subtypes before sides) doesn't shadow the side intent.
+// Excluded so the side words always mean the side (see SIDE_MAP).
 const SUBTYPE_EXCLUSIONS = new Set(SIDE_MAP.keys());
 
 // Plural of the last word, or null when it is already plural.
@@ -263,19 +263,6 @@ export const NUMERIC_FIELD_MAP = phraseMap<NumericField>({
 	subs: 'num_printed_subroutines',
 	sub: 'num_printed_subroutines'
 });
-
-export function findNumericField(phrase: string): NumericField | undefined {
-	return NUMERIC_FIELD_MAP.get(phrase.trim().toLowerCase().replace(/\s+/g, ' '));
-}
-
-// Every numeric field phrase joined with `|` for the numeric regexes. Longer phrases go
-// first so "advancement cost" isn't matched as just "advancement".
-export function buildNumericFieldPattern(): string {
-	return [...NUMERIC_FIELD_MAP.keys()]
-		.sort((a, b) => b.split(/\s+/).length - a.split(/\s+/).length)
-		.map((phrase) => phrase.replace(/[-]/g, '\\-').replace(/\s+/g, '\\s+'))
-		.join('|');
-}
 
 export const COMPARISON_PREFIX_MAP = phraseMap<ComparisonOperator>({
 	'greater than or equal to': '>=',

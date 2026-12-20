@@ -59,4 +59,39 @@ describe('natural-language filter synchronization', () => {
 			})
 		).toBe('cost greater than 3 events');
 	});
+
+	it('removes every occurrence of a filter, including phrases of several words', () => {
+		expect(
+			toggleFilterInInput(interpret('Haas  Bioroid ice hb'), {
+				kind: 'faction',
+				id: 'haas_bioroid'
+			})
+		).toBe('ice');
+	});
+
+	it('leaves a negated mention alone', () => {
+		const interpretation = interpret('non-anarch programs anarch');
+		expect(collectActiveFilters(interpretation)).toEqual([
+			{ kind: 'card_type', id: 'program' },
+			{ kind: 'faction', id: 'anarch' }
+		]);
+		expect(toggleFilterInInput(interpretation, { kind: 'faction', id: 'anarch' })).toBe(
+			'non-anarch programs'
+		);
+	});
+
+	it('removes the word, not the same text inside quotes or literal syntax', () => {
+		expect(
+			toggleFilterInInput(interpret('"anarch" anarch'), { kind: 'faction', id: 'anarch' })
+		).toBe('"anarch"');
+		expect(
+			toggleFilterInInput(interpret('f:anarch anarch'), { kind: 'faction', id: 'anarch' })
+		).toBe('f:anarch');
+	});
+
+	it('removes punctuation after a toggled filter word', () => {
+		expect(
+			toggleFilterInInput(interpret('shaper, ice'), { kind: 'faction', id: 'shaper' })
+		).toBe('ice');
+	});
 });
