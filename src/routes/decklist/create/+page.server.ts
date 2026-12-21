@@ -3,7 +3,7 @@ import type { Actions, PageServerLoad } from './$types';
 import type { Decklist, SingleResponse } from '$lib/types';
 import { cache_guard } from '$lib/server/guard';
 import { fetchBuilderCatalog } from '$lib/server/builder_catalog';
-import { createDeck } from '$lib/server/decks';
+import { createDeck, readDraft } from '$lib/server/decks';
 import { localizeHref } from '$lib/paraglide/runtime';
 import { m } from '$lib/paraglide/messages.js';
 
@@ -21,15 +21,7 @@ export const actions: Actions = {
 	save: async (event) => {
 		let draft;
 		try {
-			const { name, identity_card_id, side_id, card_slots } = JSON.parse(
-				String((await event.request.formData()).get('draft'))
-			);
-			draft = {
-				name: (typeof name === 'string' && name.trim()) || 'Untitled deck',
-				identity_card_id,
-				side_id,
-				card_slots
-			};
+			draft = await readDraft(event.request);
 		} catch {
 			return fail(400, { message: m.the_deck_could_not_be_read() });
 		}

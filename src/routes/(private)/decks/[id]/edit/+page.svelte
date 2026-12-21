@@ -1,10 +1,11 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
-	import type { PageData } from './$types';
+	import type { ActionData, PageData } from './$types';
 	import Container from '$lib/components/Container.svelte';
 	import Meta from '$lib/components/Meta.svelte';
 	import DecklistBuilder from '$lib/components/decklist/Builder.svelte';
 	import DeckBar from '$lib/components/decklist/DeckBar.svelte';
+	import DeckSaveForm from '$lib/components/decklist/DeckSaveForm.svelte';
 	import { BUILDER_TABS, BUILDER_VIEWS } from '$lib/components/decklist/decklist_tabs';
 	import type { DeckFormat } from '$lib/deck_formats';
 	import { draftFromDeck } from '$lib/decks';
@@ -13,9 +14,10 @@
 
 	interface Props {
 		data: PageData;
+		form: ActionData;
 	}
 
-	let { data }: Props = $props();
+	let { data, form }: Props = $props();
 
 	let draft = $state(untrack(() => draftFromDeck(data.deck)));
 	let format = $state<DeckFormat>('standard');
@@ -29,7 +31,11 @@
 <Meta title={draft.name || m.untitled_deck()} />
 
 {#if identity}
-	<DeckBar bind:name={draft.name} />
+	<DeckBar bind:name={draft.name}>
+		{#snippet actions()}
+			<DeckSaveForm {draft} message={form?.message} />
+		{/snippet}
+	</DeckBar>
 {/if}
 
 <Container>
