@@ -23,5 +23,6 @@
 		open
 		onOpenChange={() => closeCardModal()}
 		actions={$cardModal.actions}
+		returnFocusTo={$cardModal.returnFocusTo}
 	/>
 {/if}

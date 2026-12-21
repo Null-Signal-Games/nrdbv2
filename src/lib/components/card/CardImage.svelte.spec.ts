@@ -1,6 +1,6 @@
-import { page } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { SURE_GAMBLE } from '$lib/cards.fixture';
 import { createMockCard } from '$lib/test-helpers';
 import { getCardImageSrcSet } from '$lib/images';
@@ -58,5 +58,48 @@ describe('CardImage', () => {
 			for (const slot of slots) slot.remove();
 			for (const url of Object.values(urls)) URL.revokeObjectURL(url);
 		}
+	});
+
+	it('renders a link without aria-haspopup by default', async () => {
+		await render(CardImage, { card: SURE_GAMBLE });
+
+		const link = page.getByRole('link', { name: 'Sure Gamble' });
+		await expect.element(link).toBeVisible();
+		await expect.element(link).not.toHaveAttribute('aria-haspopup');
+	});
+
+	it('forwards onclick, and aria-haspopup to the card link', async () => {
+		let clicked_target: EventTarget | null = null;
+		const onclick = vi.fn((event: MouseEvent) => {
+			clicked_target = event.currentTarget;
+			event.preventDefault();
+		});
+
+		await render(CardImage, {
+			card: SURE_GAMBLE,
+			onclick,
+			'aria-haspopup': 'dialog'
+		});
+
+		const link = page.getByRole('link', { name: 'Sure Gamble' });
+		await expect.element(link).toHaveAttribute('aria-haspopup', 'dialog');
+
+		await userEvent.click(link);
+		expect(onclick).toHaveBeenCalledTimes(1);
+		expect(clicked_target).toBe(link.element());
+	});
+
+	it('renders no <a> when href is null, even with onclick, and aria-haspopup props', async () => {
+		const onclick = vi.fn();
+
+		await render(CardImage, {
+			card: SURE_GAMBLE,
+			href: null,
+			onclick,
+			'aria-haspopup': 'dialog'
+		});
+
+		await expect.element(page.getByRole('img', { name: 'Sure Gamble' })).toBeVisible();
+		await expect.element(page.getByRole('link')).not.toBeInTheDocument();
 	});
 });
