@@ -22,8 +22,10 @@
 	import FormatText from '$lib/components/FormatText.svelte';
 	import Container from '$lib/components/Container.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
+	import Share from '$lib/components/ui/Share.svelte';
 	import { m, next, previous } from '$lib/paraglide/messages';
 	import HeaderImage from '$lib/components/HeaderImage.svelte';
+	import { to_share_url } from '$lib/utils';
 	import { getCardNeighbors } from '$lib/cards';
 	import { db_ready } from '$lib/store';
 
@@ -66,6 +68,8 @@
 			replaceState(url, page.state);
 		}
 	});
+
+	const public_url = $derived(to_share_url(`/card/${data.card.id}`));
 
 	const select_printing = (printing_id: string) => {
 		if (!default_printing) return;
@@ -140,6 +144,13 @@
 					<Icon name="subroutine" size="sm" />
 					{m.view_on_netrunnerdb()}
 				</Button>
+				<Share
+					title={data.card.attributes.title}
+					text={data.card.attributes.text ?? ''}
+					url={public_url}
+					label={m.share()}
+					size="md"
+				/>
 			</div>
 		</aside>
 
