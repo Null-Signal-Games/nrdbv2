@@ -1,5 +1,4 @@
 import { FACTIONS_BY_SIDE } from './constants';
-import type { DecklistCatalog } from './identities';
 import type { Card, FactionIds, SidesIds } from './types';
 
 export const PAGE_SIZE = 20;
@@ -54,48 +53,34 @@ export const searchHref = (search: DecklistSearch): string => {
 	return query ? `${DECKLISTS_PATH}?${query}` : DECKLISTS_PATH;
 };
 
-const factionSide = (catalog: DecklistCatalog, faction: FactionIds): SidesIds | undefined =>
-	catalog.factions.find((candidate) => candidate.id === faction)?.attributes.side_id;
+const factionSide = (faction: FactionIds): SidesIds =>
+	FACTIONS_BY_SIDE.corp.includes(faction) ? 'corp' : 'runner';
 
 const toggle = <T>(values: T[], value: T, active: boolean): T[] => {
 	const others = values.filter((item) => item !== value);
 	return active ? [...others, value] : others;
 };
 
-export const selectSide = (
-	search: DecklistSearch,
-	side: SidesIds,
-	catalog: DecklistCatalog | null
-): DecklistSearch => {
+export const selectSide = (search: DecklistSearch, side: SidesIds): DecklistSearch => {
 	if (search.side === side) return { ...search, side: null, page: 1 };
-
-	const offSideIdentities = new Set(
-		catalog?.cards.filter((card) => card.attributes.side_id !== side).map((card) => card.id)
-	);
 
 	return {
 		...search,
 		side,
 		factions: search.factions.filter((faction) => FACTIONS_BY_SIDE[side].includes(faction)),
-		with: search.with.filter((id) => !offSideIdentities.has(id)),
 		page: 1
 	};
 };
 
-export const searchedSide = (search: DecklistSearch, catalog: DecklistCatalog): SidesIds | null => {
+export const searchedSide = (search: DecklistSearch): SidesIds | null => {
 	if (search.side) return search.side;
 
-	const sides = new Set(
-		search.factions.map((faction) => factionSide(catalog, faction)).filter(Boolean)
-	);
+	const sides = new Set(search.factions.map(factionSide));
 
 	return sides.size === 1 ? ([...sides][0] ?? null) : null;
 };
 
-export const apiParams = (
-	search: DecklistSearch,
-	catalog: DecklistCatalog | null
-): URLSearchParams => {
+export const apiParams = (search: DecklistSearch): URLSearchParams => {
 	const params = new URLSearchParams({
 		'page[size]': String(PAGE_SIZE),
 		'page[number]': String(search.page),
@@ -108,12 +93,7 @@ export const apiParams = (
 		params.set('filter[side_id]', search.side);
 	}
 
-	const identityIds = new Set(catalog?.cards.map((card) => card.id));
-	const identityCards = search.with.filter((id) => identityIds.has(id));
-	const otherCards = search.with.filter((id) => !identityIds.has(id));
-
-	if (identityCards.length > 0) params.set('filter[identity_card_id]', identityCards.join(','));
-	if (otherCards.length > 0) params.set('filter[card_id]', otherCards.join(','));
+	if (search.with.length > 0) params.set('filter[card_id]', search.with.join(','));
 
 	if (search.without.length > 0) params.set('filter[exclude_card_id]', search.without.join(','));
 

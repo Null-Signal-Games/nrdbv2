@@ -9,30 +9,6 @@ import {
 	setCard,
 	type DecklistSearch
 } from './decklist_search';
-import type { DecklistCatalog } from './identities';
-import { createMockCard } from './test-helpers';
-import type { Faction, FactionIds, SidesIds } from './types';
-
-const faction = (id: FactionIds, side_id: SidesIds): Faction =>
-	({ id, attributes: { side_id } }) as unknown as Faction;
-
-const identity = (id: string, faction_id: FactionIds, side_id: SidesIds) =>
-	createMockCard(id, id, ['core'], { faction_id, side_id, card_type_id: `${side_id}_identity` });
-
-const catalog: DecklistCatalog = {
-	factions: [
-		faction('haas_bioroid', 'corp'),
-		faction('jinteki', 'corp'),
-		faction('shaper', 'runner'),
-		faction('anarch', 'runner')
-	],
-	cards: [
-		identity('hb_1', 'haas_bioroid', 'corp'),
-		identity('jin_1', 'jinteki', 'corp'),
-		identity('sha_1', 'shaper', 'runner')
-	],
-	active_card_pool_ids: {}
-};
 
 const search = (overrides: Partial<DecklistSearch> = {}): DecklistSearch => ({
 	...emptySearch(),
@@ -67,11 +43,7 @@ describe('readSearch and searchHref', () => {
 
 describe('selectSide', () => {
 	it('clears the side when selecting it again', () => {
-		const result = selectSide(
-			search({ side: 'runner', factions: ['shaper'] }),
-			'runner',
-			catalog
-		);
+		const result = selectSide(search({ side: 'runner', factions: ['shaper'] }), 'runner');
 
 		expect(result).toMatchObject({ side: null, factions: ['shaper'] });
 	});
@@ -83,32 +55,25 @@ describe('selectSide', () => {
 				with: ['sha_1', 'hedge_fund', 'jin_1'],
 				page: 5
 			}),
-			'corp',
-			catalog
+			'corp'
 		);
 
 		expect(result).toEqual(
-			search({ side: 'corp', factions: ['jinteki'], with: ['hedge_fund', 'jin_1'] })
+			search({
+				side: 'corp',
+				factions: ['jinteki'],
+				with: ['sha_1', 'hedge_fund', 'jin_1']
+			})
 		);
-	});
-
-	it('drops the other side factions without a catalog', () => {
-		const result = selectSide(
-			search({ factions: ['shaper', 'jinteki'], with: ['sha_1'] }),
-			'corp',
-			null
-		);
-
-		expect(result).toEqual(search({ side: 'corp', factions: ['jinteki'], with: ['sha_1'] }));
 	});
 });
 
 describe('searchedSide', () => {
 	it('uses the side, else the single side of the factions', () => {
-		expect(searchedSide(search({ side: 'corp', factions: ['shaper'] }), catalog)).toBe('corp');
-		expect(searchedSide(search({ factions: ['anarch'] }), catalog)).toBe('runner');
-		expect(searchedSide(search({ factions: ['shaper', 'jinteki'] }), catalog)).toBeNull();
-		expect(searchedSide(search(), catalog)).toBeNull();
+		expect(searchedSide(search({ side: 'corp', factions: ['shaper'] }))).toBe('corp');
+		expect(searchedSide(search({ factions: ['anarch'] }))).toBe('runner');
+		expect(searchedSide(search({ factions: ['shaper', 'jinteki'] }))).toBeNull();
+		expect(searchedSide(search())).toBeNull();
 	});
 });
 
@@ -124,13 +89,11 @@ describe('setCard', () => {
 });
 
 describe('apiParams', () => {
-	const filters = (value: DecklistSearch, catalogOverride: DecklistCatalog | null = catalog) =>
-		Object.fromEntries(
-			[...apiParams(value, catalogOverride)].filter(([key]) => key.startsWith('filter'))
-		);
+	const filters = (value: DecklistSearch) =>
+		Object.fromEntries([...apiParams(value)].filter(([key]) => key.startsWith('filter')));
 
 	it('pages newest first', () => {
-		expect(Object.fromEntries(apiParams(search({ page: 2 }), catalog))).toEqual({
+		expect(Object.fromEntries(apiParams(search({ page: 2 })))).toEqual({
 			'page[size]': '20',
 			'page[number]': '2',
 			sort: '-created_at'
@@ -144,7 +107,7 @@ describe('apiParams', () => {
 		});
 	});
 
-	it('maps identities, cards, exclusions, author and name', () => {
+	it('maps cards, exclusions, author and name', () => {
 		expect(
 			filters(
 				search({
@@ -155,17 +118,10 @@ describe('apiParams', () => {
 				})
 			)
 		).toEqual({
-			'filter[identity_card_id]': 'sha_1,hb_1',
-			'filter[card_id]': 'a,b',
+			'filter[card_id]': 'sha_1,hb_1,a,b',
 			'filter[exclude_card_id]': 'c',
 			'filter[user_id][match]': 'zh',
 			'filter[name][match]': 'bugs'
-		});
-	});
-
-	it('treats every card as a plain card without a catalog', () => {
-		expect(filters(search({ with: ['sha_1', 'a'] }), null)).toEqual({
-			'filter[card_id]': 'sha_1,a'
 		});
 	});
 });
