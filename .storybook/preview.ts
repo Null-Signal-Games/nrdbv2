@@ -4,6 +4,7 @@ import { sb } from 'storybook/test';
 import '../src/app.css';
 
 sb.mock(import('../src/lib/printings.ts'));
+sb.mock(import('../src/lib/cards.ts'));
 
 const with_theme: Decorator = (story, context) => {
 	const { theme } = context.globals;
