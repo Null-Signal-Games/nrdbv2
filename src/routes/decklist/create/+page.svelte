@@ -4,12 +4,12 @@
 	import { signIn } from '@auth/sveltekit/client';
 	import Button from '$lib/components/ui/Button.svelte';
 	import { BUILDER_TABS, BUILDER_VIEWS } from '$lib/components/decklist/decklist_tabs';
-	import type { CardSlots } from '$lib/components/decklist/card_slots';
+	import type { CardSlots } from '$lib/model/card_slots';
 	import Container from '$lib/components/Container.svelte';
 	import Header from '$lib/components/Header.svelte';
 	import { page } from '$app/state';
-	import { decklistNav, readParams } from '$lib/decklist_params';
-	import { queryParamState } from '$lib/query_param_state.svelte';
+	import { decklistNav, readParams } from '$lib/urls/decklist_params';
+	import { queryParamState } from '$lib/urls/query_param_state.svelte';
 	import IdentityPicker from '$lib/components/decklist/IdentityPicker.svelte';
 	import DecklistBuilder from '$lib/components/decklist/Builder.svelte';
 	import DeckBar from '$lib/components/decklist/DeckBar.svelte';

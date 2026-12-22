@@ -19,7 +19,7 @@ import type {
 	CardSubtype,
 	Restriction,
 	Snapshot
-} from './api.types.js';
+} from '$lib/types/api.js';
 import {
 	adaptCard,
 	adaptPrinting,
@@ -51,14 +51,14 @@ import type {
 	CardSubtypeRow,
 	RestrictionRow,
 	SnapshotRow
-} from './sqlite.types.js';
+} from '$lib/types/sqlite.js';
 
 // Our SQLite database.
 let db: Database.Database;
 
 beforeAll(() => {
-	const compressedDbPath = path.resolve(__dirname, '../../test-data/netrunnerdb.sqlite3.gz');
-	const dbPath = path.resolve(__dirname, '../../test-data/netrunnerdb.sqlite3');
+	const compressedDbPath = path.resolve(__dirname, '../../../test-data/netrunnerdb.sqlite3.gz');
+	const dbPath = path.resolve(__dirname, '../../../test-data/netrunnerdb.sqlite3');
 
 	const compressedData = fs.readFileSync(compressedDbPath);
 	fs.writeFileSync(dbPath, zlib.gunzipSync(compressedData));
@@ -71,7 +71,7 @@ afterAll(() => {
 });
 
 function readJsonDataFor(objectType: string): unknown {
-	const jsonPath = path.resolve(__dirname, `../../test-data/${objectType}.json.gz`);
+	const jsonPath = path.resolve(__dirname, `../../../test-data/${objectType}.json.gz`);
 	const compressedData = fs.readFileSync(jsonPath);
 	return JSON.parse(zlib.gunzipSync(compressedData).toString('utf8'));
 }

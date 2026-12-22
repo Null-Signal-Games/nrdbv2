@@ -8,10 +8,10 @@ import { deepStrictEqual } from 'assert';
 import {
 	CardSearchQueryBuilder,
 	PrintingSearchQueryBuilder
-} from '../src/lib/search_grammar_and_builder.js';
-import { adaptCard, adaptPrinting } from '../src/lib/adapter.js';
-import type { Card, Printing } from '../src/lib/api.types.js';
-import type { UnifiedCardRow, UnifiedPrintingRow } from '../src/lib/sqlite.types.js';
+} from '../src/lib/search/search_grammar_and_builder.js';
+import { adaptCard, adaptPrinting } from '../src/lib/db/adapter.js';
+import type { Card, Printing } from '../src/lib/types/api.js';
+import type { UnifiedCardRow, UnifiedPrintingRow } from '../src/lib/types/sqlite.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 

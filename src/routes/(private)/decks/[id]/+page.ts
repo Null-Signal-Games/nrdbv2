@@ -1,5 +1,5 @@
 import { error } from '@sveltejs/kit';
-import { loadDeckCards } from '$lib/deck_cards';
+import { loadDeckCards } from '$lib/db/deck_cards';
 import type { PageLoad } from './$types';
 import { m } from '$lib/paraglide/messages.js';
 

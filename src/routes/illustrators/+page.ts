@@ -1,8 +1,8 @@
-import { sql } from '$lib/sqlite';
+import { sql } from '$lib/db/sqlite';
 import { error } from '@sveltejs/kit';
 import type { PageLoad } from './$types';
 import type { Printing, UnifiedPrintingRow, IllustratorRow } from '$lib/types';
-import { adaptPrinting, adaptIllustrator } from '$lib/adapter';
+import { adaptPrinting, adaptIllustrator } from '$lib/db/adapter';
 import { m } from '$lib/paraglide/messages.js';
 
 export const ssr = false;

@@ -3,12 +3,12 @@ import { render } from 'vitest-browser-svelte';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { CARNIVORE, RED_TEAM, SURE_GAMBLE } from '$lib/test/cards.fixture';
 import { APEX, ESA, ZAHYA } from '$lib/test/identities.fixture';
-import type { ActiveCardPoolIds, DeckFormat } from '$lib/deck_formats';
+import type { ActiveCardPoolIds, DeckFormat } from '$lib/model/deck_formats';
 import { createMockCard } from '$lib/test/helpers';
 import { cardModal } from '$lib/store';
 import CardModalHarness from '$lib/test/CardModalHarness.svelte';
 import type { Card } from '$lib/types';
-import type { CardSlots } from './card_slots';
+import type { CardSlots } from '$lib/model/card_slots';
 import type { BuilderView } from './decklist_tabs';
 import { m } from '$lib/paraglide/messages.js';
 import Builder from './Builder.svelte';
@@ -18,10 +18,10 @@ const { sqlMock, adaptCardMock } = vi.hoisted(() => ({
 	adaptCardMock: vi.fn()
 }));
 
-vi.mock('$lib/sqlite', () => ({ sql: sqlMock }));
-vi.mock('$lib/printings', () => ({ getPrintingById: vi.fn().mockResolvedValue(null) }));
-vi.mock('$lib/adapter', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/adapter')>()),
+vi.mock('$lib/db/sqlite', () => ({ sql: sqlMock }));
+vi.mock('$lib/db/printings', () => ({ getPrintingById: vi.fn().mockResolvedValue(null) }));
+vi.mock('$lib/db/adapter', async (importOriginal) => ({
+	...(await importOriginal<typeof import('$lib/db/adapter')>()),
 	adaptCard: adaptCardMock
 }));
 

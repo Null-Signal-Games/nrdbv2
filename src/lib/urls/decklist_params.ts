@@ -1,7 +1,7 @@
 import { goto } from '$app/navigation';
-import { isDeckFormat, type DeckFormat } from './deck_formats';
-import { identitiesByFaction, type DecklistCatalog } from './identities';
-import type { Card, FactionIds, SidesIds } from './types';
+import { isDeckFormat, type DeckFormat } from '$lib/model/deck_formats';
+import { identitiesByFaction, type DecklistCatalog } from '$lib/model/identities';
+import type { Card, FactionIds, SidesIds } from '../types';
 
 export type { DecklistCatalog };
 

@@ -1,6 +1,6 @@
 import { m } from './paraglide/messages.js';
-import { DECK_FORMATS, type DeckFormat } from './deck_formats';
-import type { FactionIds, CardTypeIds, Publishers, CardSubTypeIds } from './types.js';
+import { DECK_FORMATS, type DeckFormat } from './model/deck_formats';
+import type { FactionIds, CardTypeIds, Publishers, CardSubTypeIds } from './types';
 
 export const factions: Record<FactionIds, string> = {
 	anarch: m.anarch(),

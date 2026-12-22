@@ -1,7 +1,7 @@
-import { adaptPrinting } from './adapter';
-import { sql } from './sqlite';
-import type { Printing } from './api.types';
-import type { UnifiedPrintingRow } from './sqlite.types';
+import { adaptPrinting } from '$lib/db/adapter';
+import { sql } from '$lib/db/sqlite';
+import type { Printing } from '$lib/types/api';
+import type { UnifiedPrintingRow } from '$lib/types/sqlite';
 
 export async function getPrintingById(id: string): Promise<Printing | null> {
 	const rows = (await sql(

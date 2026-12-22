@@ -1,8 +1,8 @@
 import { writable } from 'svelte/store';
 import type { Snippet } from 'svelte';
 import type { Card, Printing } from './types';
-import type { SearchMode } from './search';
-import type { DeckFormat } from './deck_formats';
+import type { SearchMode } from '$lib/search';
+import type { DeckFormat } from '$lib/model/deck_formats';
 
 export const search_input = writable<string>('');
 

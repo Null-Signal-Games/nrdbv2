@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Card } from '$lib/types';
-	import { isIdentity, type CardSlots } from './card_slots';
+	import { isIdentity, type CardSlots } from '$lib/model/card_slots';
 	import { card_types, factions as i18n_factions } from '$lib/i18n';
 	import Icon from '$lib/components/Icon.svelte';
 	import Influence from '$lib/components/Influence.svelte';

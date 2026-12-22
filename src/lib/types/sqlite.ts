@@ -1,6 +1,6 @@
 // Types for SQLite database rows.
 
-import type { CardTypeIds, FactionIds, SidesIds } from './shared.types';
+import type { CardTypeIds, FactionIds, SidesIds } from './shared';
 
 export interface CardCycleRow {
 	id: string;

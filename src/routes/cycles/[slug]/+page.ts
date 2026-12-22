@@ -1,9 +1,9 @@
-import { sql } from '$lib/sqlite';
+import { sql } from '$lib/db/sqlite';
 import { error } from '@sveltejs/kit';
 import { m } from '$lib/paraglide/messages.js';
 import type { PageLoad } from './$types';
 import type { UnifiedCardRow, CardCycleRow } from '$lib/types';
-import { adaptCard, adaptCardCycle } from '$lib/adapter';
+import { adaptCard, adaptCardCycle } from '$lib/db/adapter';
 
 export const ssr = false;
 

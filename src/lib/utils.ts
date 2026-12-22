@@ -2,7 +2,7 @@ import type { Card, CardGroup, Decklist, FileFormat, Set as CardSet } from '$lib
 
 import { APP_URL, CARD_TYPE_ORDER, NRDB_API_URL } from '$lib/constants';
 import { card_types } from '$lib/i18n';
-import { computeDeckStats, influenceFor } from '$lib/components/decklist/deck_stats';
+import { computeDeckStats, influenceFor } from '$lib/model/deck_stats';
 
 export const isCurrentPath = (pathname: string, url: string): boolean => {
 	const normalize = (path: string) => path.replace(/\/$/, '') || '/';

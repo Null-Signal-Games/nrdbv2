@@ -12,7 +12,7 @@ const { getPrintingByIdMock } = vi.hoisted(() => ({
 	getPrintingByIdMock: vi.fn()
 }));
 
-vi.mock('$lib/printings', () => ({ getPrintingById: getPrintingByIdMock }));
+vi.mock('$lib/db/printings', () => ({ getPrintingById: getPrintingByIdMock }));
 
 describe('Card Modal', () => {
 	beforeEach(() => {

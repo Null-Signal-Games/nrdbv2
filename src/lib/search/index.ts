@@ -1,9 +1,9 @@
-import { sql } from '$lib/sqlite';
+import { sql } from '$lib/db/sqlite';
 import { interpret } from '$lib/search/interpret';
 import { compileExpression, type CompileOptions } from '$lib/search/compile';
-import { adaptCard } from '$lib/adapter';
-import type { Card } from '$lib/api.types';
-import type { UnifiedCardRow } from '$lib/sqlite.types';
+import { adaptCard } from '$lib/db/adapter';
+import type { Card } from '$lib/types/api';
+import type { UnifiedCardRow } from '$lib/types/sqlite';
 
 export type SearchMode = 'literal' | 'interpreted';
 

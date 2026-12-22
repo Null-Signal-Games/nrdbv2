@@ -3,7 +3,7 @@
 set -e
 set -u
 
-# Fetch fresh test data required by src/lib/adapter.spec.ts
+# Fetch fresh test data required by src/lib/db/adapter.spec.ts
 
 echo "Downloading Card Cycle data..."
 curl -g 'https://api.netrunnerdb.com/api/v3/public/card_cycles?page[size]=1000' \

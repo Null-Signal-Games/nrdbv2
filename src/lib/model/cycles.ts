@@ -1,4 +1,4 @@
-import type { Cycle, Set } from './types';
+import type { Cycle, Set } from '../types';
 
 const PACK_SET_TYPES = ['data_pack', 'booster_pack', 'campaign'];
 

@@ -11,7 +11,7 @@
 	import { afterNavigate, goto } from '$app/navigation';
 	import { localizeHref } from '$lib/paraglide/runtime';
 	import { onMount } from 'svelte';
-	import type { Card } from '$lib/api.types';
+	import type { Card } from '$lib/types/api';
 	import GhostText from '$lib/components/GhostText.svelte';
 	import { SEARCH_MODE_OPTIONS } from '$lib/constants';
 	import ToggleGroup from '$lib/components/ui/ToggleGroup.svelte';

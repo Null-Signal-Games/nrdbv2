@@ -10,7 +10,7 @@
 	import { tooltip } from '$lib/actions';
 	import Button from '$lib/components/ui/Button.svelte';
 	import type { Card, Decklist } from '$lib/types';
-	import { createHref } from '$lib/decklist_params';
+	import { createHref } from '$lib/urls/decklist_params';
 	import { m } from '$lib/paraglide/messages.js';
 
 	interface Props {

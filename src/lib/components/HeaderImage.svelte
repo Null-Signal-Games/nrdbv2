@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Card, FactionIds } from '$lib/types';
-	import { getHighResImage } from '$lib/images';
+	import { getHighResImage } from '$lib/model/images';
 
 	interface Props {
 		card: Card | string;

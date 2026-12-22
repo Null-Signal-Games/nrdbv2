@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
 const { sqlMock } = vi.hoisted(() => ({ sqlMock: vi.fn() }));
-vi.mock('$lib/sqlite', () => ({ sql: sqlMock }));
+vi.mock('$lib/db/sqlite', () => ({ sql: sqlMock }));
 
 import { prepareSearch } from './vocabulary_loader';
 

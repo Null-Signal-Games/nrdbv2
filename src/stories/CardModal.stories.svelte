@@ -14,7 +14,7 @@
 	} from '$lib/test/cards.fixture';
 	import CardModal from '$lib/components/card/Modal.svelte';
 	import { PRECISION_DESIGN, ZAHYA } from '$lib/test/identities.fixture';
-	import { getPrintingById } from '$lib/printings';
+	import { getPrintingById } from '$lib/db/printings';
 	import { SURE_GAMBLE_30030 } from '$lib/test/printings.fixture';
 	import type { Card, CardTypeIds } from '$lib/types';
 	import CardModalStory from './CardModalStory.svelte';

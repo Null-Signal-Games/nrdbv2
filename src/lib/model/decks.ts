@@ -1,5 +1,5 @@
-import type { CardSlots } from './components/decklist/card_slots';
-import type { Decklist, SidesIds } from './types';
+import type { CardSlots } from './card_slots';
+import type { Decklist, SidesIds } from '../types';
 
 export interface DeckDraftData {
 	name: string;

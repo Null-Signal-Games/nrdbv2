@@ -1,5 +1,5 @@
-import { FACTIONS_BY_SIDE } from './constants';
-import type { Card, FactionIds, SidesIds } from './types';
+import { FACTIONS_BY_SIDE } from '$lib/constants';
+import type { Card, FactionIds, SidesIds } from '../types';
 
 export const PAGE_SIZE = 20;
 

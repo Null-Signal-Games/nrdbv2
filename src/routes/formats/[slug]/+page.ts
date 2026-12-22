@@ -1,8 +1,8 @@
-import { sql } from '$lib/sqlite';
+import { sql } from '$lib/db/sqlite';
 import { error } from '@sveltejs/kit';
 import type { PageLoad } from './$types';
 import type { FormatRow } from '$lib/types';
-import { adaptFormat } from '$lib/adapter';
+import { adaptFormat } from '$lib/db/adapter';
 import { m } from '$lib/paraglide/messages.js';
 
 export const ssr = false;

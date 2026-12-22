@@ -1,4 +1,4 @@
-import { sql } from '$lib/sqlite';
+import { sql } from '$lib/db/sqlite';
 import { populateDynamicVocab, type VocabOption } from '$lib/search/vocabulary';
 
 // Call once the DB is ready.

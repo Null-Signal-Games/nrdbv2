@@ -1,7 +1,11 @@
 <script lang="ts">
 	import type { FactionIds, SidesIds } from '$lib/types';
-	import { decklistNav, type DecklistCatalog, type DecklistParams } from '$lib/decklist_params';
-	import { filterFactionGroups, groupIdentitiesByFaction } from '$lib/identities';
+	import {
+		decklistNav,
+		type DecklistCatalog,
+		type DecklistParams
+	} from '$lib/urls/decklist_params';
+	import { filterFactionGroups, groupIdentitiesByFaction } from '$lib/model/identities';
 	import { m } from '$lib/paraglide/messages.js';
 	import { format_toggle_options } from '$lib/i18n';
 	import Icon from '$lib/components/Icon.svelte';

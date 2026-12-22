@@ -7,9 +7,9 @@
 	import DeckBar from '$lib/components/decklist/DeckBar.svelte';
 	import DeckSaveForm from '$lib/components/decklist/DeckSaveForm.svelte';
 	import { BUILDER_TABS, BUILDER_VIEWS } from '$lib/components/decklist/decklist_tabs';
-	import type { DeckFormat } from '$lib/deck_formats';
-	import { draftFromDeck } from '$lib/decks';
-	import { queryParamState } from '$lib/query_param_state.svelte';
+	import type { DeckFormat } from '$lib/model/deck_formats';
+	import { draftFromDeck } from '$lib/model/decks';
+	import { queryParamState } from '$lib/urls/query_param_state.svelte';
 	import { m } from '$lib/paraglide/messages.js';
 
 	interface Props {

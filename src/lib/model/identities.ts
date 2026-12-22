@@ -1,8 +1,8 @@
-import { FACTIONS } from './constants';
+import { FACTIONS } from '$lib/constants';
 import type { ActiveCardPoolIds, DeckFormat } from './deck_formats';
-import { faction_name } from './i18n';
+import { faction_name } from '$lib/i18n';
 import { filterCards } from './title_match';
-import type { Card, Faction, FactionIds, SidesIds } from './types';
+import type { Card, Faction, FactionIds, SidesIds } from '../types';
 
 export interface DecklistCatalog {
 	cards: Card[];

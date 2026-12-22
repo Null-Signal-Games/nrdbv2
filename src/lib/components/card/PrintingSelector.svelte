@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Printing } from '$lib/types';
-	import { getHighResImage } from '$lib/images';
+	import { getHighResImage } from '$lib/model/images';
 	import { m } from '$lib/paraglide/messages.js';
 
 	interface Props {

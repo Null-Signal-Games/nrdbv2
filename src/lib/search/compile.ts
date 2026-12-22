@@ -1,5 +1,5 @@
-import { CardSearchQueryBuilder } from '$lib/search_grammar_and_builder';
-import type { DeckFormat } from '$lib/deck_formats';
+import { CardSearchQueryBuilder } from '$lib/search/search_grammar_and_builder';
+import type { DeckFormat } from '$lib/model/deck_formats';
 import type { SidesIds } from '$lib/types';
 
 export interface CompileResult {

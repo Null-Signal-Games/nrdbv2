@@ -2,8 +2,8 @@
 	import type { SidesIds, FactionIds, CardTypeIds, Card as TCard, CardGroup } from '$lib/types';
 	import { card_types, faction_name, format_toggle_options } from '$lib/i18n';
 	import { CORP_CARD_TYPES, RUNNER_CARD_TYPES } from '$lib/constants';
-	import type { ActiveCardPoolIds, DeckFormat } from '$lib/deck_formats';
-	import { collectFactionsInActiveCardPool } from '$lib/identities';
+	import type { ActiveCardPoolIds, DeckFormat } from '$lib/model/deck_formats';
+	import { collectFactionsInActiveCardPool } from '$lib/model/identities';
 	import { group_cards_by_type } from '$lib/utils';
 	import { searchCards } from '$lib/search';
 	import { interpret } from '$lib/search/interpret';
@@ -26,8 +26,8 @@
 	import IdentitySelect from './IdentitySelect.svelte';
 	import Grid from './Grid.svelte';
 	import DeckStats from './DeckStats.svelte';
-	import { isIdentity, setCardSlot, type CardSlots } from './card_slots';
-	import { computeDeckStats } from './deck_stats';
+	import { isIdentity, setCardSlot, type CardSlots } from '$lib/model/card_slots';
+	import { computeDeckStats } from '$lib/model/deck_stats';
 	import {
 		BUILDER_TABS,
 		BUILDER_VIEWS,

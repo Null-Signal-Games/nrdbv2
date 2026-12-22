@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { groupSetsByCycle } from './cycles';
-import type { Cycle, Set } from './types';
+import type { Cycle, Set } from '../types';
 
 describe('groupSetsByCycle', () => {
 	it('lists a single-pack cycle', () => {

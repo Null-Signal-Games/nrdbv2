@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { DeckStats } from './deck_stats';
+	import type { DeckStats } from '$lib/model/deck_stats';
 	import { m } from '$lib/paraglide/messages.js';
 
 	interface Props {

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { PageServerData, PageData } from './$types';
 	import type { Publishers } from '$lib/types';
-	import { groupSetsByCycle } from '$lib/cycles';
+	import { groupSetsByCycle } from '$lib/model/cycles';
 	import Header from '$lib/components/Header.svelte';
 	import Icon from '$lib/components/Icon.svelte';
 	import { m } from '$lib/paraglide/messages.js';
