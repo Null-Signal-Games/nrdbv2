@@ -1,7 +1,7 @@
 <script lang="ts">
 	import CardImage from '$lib/components/card/CardImage.svelte';
 	import type { Card } from '$lib/types';
-	import Quantity from '../card/Quantity.svelte';
+	import Quantity from '$lib/components/card/CardQuantity.svelte';
 
 	interface Props {
 		readonly card: Card;

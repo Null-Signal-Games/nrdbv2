@@ -5,7 +5,7 @@
 	import type { Card, Printing } from '$lib/types';
 	import { getPrintingById } from '$lib/db/printings';
 	import CardImage from './CardImage.svelte';
-	import ModalInfo from './ModalInfo.svelte';
+	import ModalInfo from './CardModalInfo.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import { localizeHref } from '$lib/paraglide/runtime';
 	import './card-modal.css';

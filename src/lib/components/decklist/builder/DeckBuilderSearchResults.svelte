@@ -4,7 +4,7 @@
 	import { card_types, factions as i18n_factions } from '$lib/i18n';
 	import Icon from '$lib/components/ui/Icon.svelte';
 	import Influence from '$lib/components/Influence.svelte';
-	import Button from '../ui/Button.svelte';
+	import Button from '$lib/components/ui/Button.svelte';
 	import IdentitySelect from './IdentitySelect.svelte';
 	import { m } from '$lib/paraglide/messages.js';
 

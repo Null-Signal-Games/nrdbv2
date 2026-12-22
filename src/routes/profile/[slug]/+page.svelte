@@ -2,7 +2,7 @@
 	import type { PageServerData, PageData } from './$types';
 	import type { Decklist, Review } from '$lib/types';
 	import Container from '$lib/components/ui/Container.svelte';
-	import DecklistPreview from '$lib/components/decklist/Preview.svelte';
+	import DecklistPreview from '$lib/components/decklist/DecklistPreview.svelte';
 	import ReviewItem from '$lib/components/ReviewItem.svelte';
 	import Header from '$lib/components/layout/Header.svelte';
 	import Icon from '$lib/components/ui/Icon.svelte';

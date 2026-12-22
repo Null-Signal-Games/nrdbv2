@@ -4,7 +4,7 @@
 	import { factions } from '$lib/i18n';
 	import { localizeHref } from '$lib/paraglide/runtime';
 	import CardStat from './CardStat.svelte';
-	import { getCardModalStats, type CardModalAttributes } from './modal-stats';
+	import { getCardModalStats, type CardModalAttributes } from './modal_stats';
 
 	interface Props {
 		attributes: CardModalAttributes;

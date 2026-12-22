@@ -4,7 +4,7 @@
 	import Header from '$lib/components/layout/Header.svelte';
 	import { getCardsByIds } from '$lib/db/cards';
 	import CardCombobox from '$lib/components/card/CardCombobox.svelte';
-	import DecklistTiles from '$lib/components/decklist/Tiles.svelte';
+	import DecklistTiles from '$lib/components/decklist/DecklistTiles.svelte';
 	import type { ComboboxItem } from '$lib/components/ui/combobox';
 	import { FACTIONS, NRDB_API_URL } from '$lib/constants';
 	import { faction_name } from '$lib/i18n';

@@ -5,8 +5,8 @@
 	import CardCost from './CardCost.svelte';
 	import CardStat from './CardStat.svelte';
 	import CardStats from './CardStats.svelte';
-	import { get_illustrator_credits } from './illustrators';
-	import { getCardModalStats } from './modal-stats';
+	import { get_illustrator_credits } from '$lib/components/card/illustrators';
+	import { getCardModalStats } from './modal_stats';
 	import FormatText from '$lib/components/FormatText.svelte';
 	import Icon from '$lib/components/ui/Icon.svelte';
 	import { card_types } from '$lib/i18n';

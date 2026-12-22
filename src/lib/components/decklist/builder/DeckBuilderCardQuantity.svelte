@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Card } from '$lib/types';
-	import ToggleGroup from '../ui/ToggleGroup.svelte';
+	import ToggleGroup from '$lib/components/ui/ToggleGroup.svelte';
 	import { m } from '$lib/paraglide/messages.js';
 
 	interface Props {

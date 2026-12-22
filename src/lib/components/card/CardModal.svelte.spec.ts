@@ -6,7 +6,7 @@ import { m } from '$lib/paraglide/messages.js';
 import { SURE_GAMBLE_30030 } from '$lib/test/printings.fixture';
 import { createMockPrinting } from '$lib/test/helpers';
 import type { Printing } from '$lib/types';
-import Modal from './Modal.svelte';
+import Modal from './CardModal.svelte';
 
 const { getPrintingByIdMock } = vi.hoisted(() => ({
 	getPrintingByIdMock: vi.fn()

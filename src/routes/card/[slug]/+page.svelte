@@ -12,7 +12,7 @@
 	import PrintingCredits from '$lib/components/card/PrintingCredits.svelte';
 	import CardRulings from '$lib/components/card/CardRulings.svelte';
 	import CardReviews from '$lib/components/card/CardReviews.svelte';
-	import { getCardModalStats } from '$lib/components/card/modal-stats';
+	import { getCardModalStats } from '$lib/components/card/modal_stats';
 	import Icon from '$lib/components/ui/Icon.svelte';
 	import { card_types, card_sub_types } from '$lib/i18n';
 	import { localizeHref } from '$lib/paraglide/runtime';

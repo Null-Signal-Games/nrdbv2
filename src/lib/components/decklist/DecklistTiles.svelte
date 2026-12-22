@@ -2,7 +2,7 @@
 	import type { Card, Decklist } from '$lib/types';
 	import { getCardsByIds } from '$lib/db/cards';
 	import { db_ready } from '$lib/store';
-	import Tile from './Tile.svelte';
+	import Tile from './DecklistTile.svelte';
 
 	interface TileData {
 		decklist: Decklist;

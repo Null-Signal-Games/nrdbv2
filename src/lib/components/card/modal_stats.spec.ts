@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { m } from '$lib/paraglide/messages.js';
 import { createMockCard } from '$lib/test/helpers';
-import { getCardModalStats } from './modal-stats';
+import { getCardModalStats } from './modal_stats';
 
 describe('getCardModalStats', () => {
 	it('formats agenda requirements and points', () => {

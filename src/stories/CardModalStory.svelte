@@ -1,5 +1,5 @@
 <script lang="ts">
-	import CardModal from '$lib/components/card/Modal.svelte';
+	import CardModal from '$lib/components/card/CardModal.svelte';
 	import type { Card } from '$lib/types';
 
 	interface Props {

@@ -1,8 +1,8 @@
 <script lang="ts">
 	import type { Card, Decklist } from '$lib/types';
-	import DecklistSummary from '$lib/components/decklist/Summary.svelte';
-	import DecklistBreakdown from '$lib/components/decklist/Breakdown.svelte';
-	import DecklistTiles from '$lib/components/decklist/Tiles.svelte';
+	import DecklistSummary from '$lib/components/decklist/DecklistSummary.svelte';
+	import DecklistBreakdown from '$lib/components/decklist/DecklistBreakdown.svelte';
+	import DecklistTiles from '$lib/components/decklist/DecklistTiles.svelte';
 	import { localizeHref } from '$lib/paraglide/runtime';
 	import Container from '$lib/components/ui/Container.svelte';
 	import Ghost from '$lib/components/ui/Ghost.svelte';

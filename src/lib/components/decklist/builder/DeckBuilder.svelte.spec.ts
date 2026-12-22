@@ -9,9 +9,9 @@ import { cardModal } from '$lib/store';
 import CardModalHarness from '$lib/test/CardModalHarness.svelte';
 import type { Card } from '$lib/types';
 import type { CardSlots } from '$lib/model/card_slots';
-import type { BuilderView } from './decklist_tabs';
+import type { BuilderView } from '$lib/components/decklist/decklist_tabs';
 import { m } from '$lib/paraglide/messages.js';
-import Builder from './Builder.svelte';
+import Builder from './DeckBuilder.svelte';
 
 const { sqlMock, adaptCardMock } = vi.hoisted(() => ({
 	sqlMock: vi.fn(),

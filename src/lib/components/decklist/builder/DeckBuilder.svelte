@@ -13,19 +13,19 @@
 	import { closeCardModal, openCardModal } from '$lib/store';
 	import Icon from '$lib/components/ui/Icon.svelte';
 	import GhostText from '$lib/components/ui/GhostText.svelte';
-	import CardImage from '../card/CardImage.svelte';
-	import Button from '../ui/Button.svelte';
-	import ToggleGroup, { type ToggleOption } from '../ui/ToggleGroup.svelte';
+	import CardImage from '$lib/components/card/CardImage.svelte';
+	import Button from '$lib/components/ui/Button.svelte';
+	import ToggleGroup, { type ToggleOption } from '$lib/components/ui/ToggleGroup.svelte';
 	import Toolbar, {
 		type TGroup as ToolbarGroup,
 		type Option as ToolbarOption
-	} from '../ui/Toolbar.svelte';
+	} from '$lib/components/ui/Toolbar.svelte';
 	import DeckBuilderSearchResults from './DeckBuilderSearchResults.svelte';
 	import DeckBuilderCardGrid from './DeckBuilderCardGrid.svelte';
-	import CardQuantity from './CardQuantity.svelte';
+	import DeckBuilderCardQuantity from './DeckBuilderCardQuantity.svelte';
 	import IdentitySelect from './IdentitySelect.svelte';
-	import Grid from './Grid.svelte';
-	import DeckStats from './DeckStats.svelte';
+	import Grid from '$lib/components/decklist/DecklistGrid.svelte';
+	import DeckStats from '$lib/components/decklist/DeckStats.svelte';
 	import { isIdentity, setCardSlot, type CardSlots } from '$lib/model/card_slots';
 	import { computeDeckStats } from '$lib/model/deck_stats';
 	import {
@@ -33,7 +33,7 @@
 		BUILDER_VIEWS,
 		type BuilderTab,
 		type BuilderView
-	} from './decklist_tabs';
+	} from '$lib/components/decklist/decklist_tabs';
 
 	interface Props {
 		identity: TCard;
@@ -254,7 +254,7 @@
 	{#if isIdentity(card)}
 		<IdentitySelect selected={card.id === identity.id} onselect={() => select_identity(card)} />
 	{:else}
-		<CardQuantity
+		<DeckBuilderCardQuantity
 			{card}
 			quantity={deck[card.id] ?? 0}
 			onselect={(quantity) => set_card_quantity(card, quantity)}

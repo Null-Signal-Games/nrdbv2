@@ -4,7 +4,7 @@
 	import Container from '$lib/components/ui/Container.svelte';
 	import Header from '$lib/components/layout/Header.svelte';
 	import Meta from '$lib/components/layout/PageMeta.svelte';
-	import DecklistTiles from '$lib/components/decklist/Tiles.svelte';
+	import DecklistTiles from '$lib/components/decklist/DecklistTiles.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import ChevronLeftIcon from '@lucide/svelte/icons/chevron-left';
 	import ChevronRightIcon from '@lucide/svelte/icons/chevron-right';

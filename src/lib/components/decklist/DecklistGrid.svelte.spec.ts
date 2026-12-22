@@ -7,7 +7,7 @@ import { cardModal } from '$lib/store';
 import CardModalHarness from '$lib/test/CardModalHarness.svelte';
 import type { CardGroup } from '$lib/types';
 import { m } from '$lib/paraglide/messages.js';
-import Grid from './Grid.svelte';
+import Grid from './DecklistGrid.svelte';
 
 const groups: readonly CardGroup[] = [
 	{ type: 'runner_identity', data: [ZAHYA] },

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Icon from '$lib/components/ui/Icon.svelte';
-	import type { CardModalStat } from './modal-stats';
+	import type { CardModalStat } from './modal_stats';
 
 	interface Props {
 		stat: CardModalStat;

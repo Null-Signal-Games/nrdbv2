@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Printing } from '$lib/types';
 	import { localizeHref } from '$lib/paraglide/runtime';
-	import { get_illustrator_credits } from './illustrators';
+	import { get_illustrator_credits } from '$lib/components/card/illustrators';
 	import { m } from '$lib/paraglide/messages.js';
 
 	interface Props {

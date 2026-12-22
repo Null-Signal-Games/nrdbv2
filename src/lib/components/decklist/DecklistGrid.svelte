@@ -3,8 +3,8 @@
 	import { card_types } from '$lib/i18n';
 	import type { Card, CardGroup } from '$lib/types';
 	import { openCardModal } from '$lib/store';
-	import GridStack from './GridStack.svelte';
-	import { buildDeckGridModel } from './grid';
+	import GridStack from './DecklistGridStack.svelte';
+	import { buildDeckGridModel } from '$lib/components/decklist/grid';
 	import type { CardSlots } from '$lib/model/card_slots';
 	import { m } from '$lib/paraglide/messages.js';
 

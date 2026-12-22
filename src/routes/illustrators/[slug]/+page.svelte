@@ -3,7 +3,7 @@
 	import Header from '$lib/components/layout/Header.svelte';
 	import Container from '$lib/components/ui/Container.svelte';
 	import CardImage from '$lib/components/card/CardImage.svelte';
-	import CardMeta from '$lib/components/card/Meta.svelte';
+	import CardMeta from '$lib/components/card/CardMeta.svelte';
 	import { m } from '$lib/paraglide/messages.js';
 
 	interface Props {

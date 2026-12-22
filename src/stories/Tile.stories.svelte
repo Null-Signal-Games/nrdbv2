@@ -1,6 +1,6 @@
 <script module lang="ts">
 	import { defineMeta } from '@storybook/addon-svelte-csf';
-	import Tile from '$lib/components/decklist/Tile.svelte';
+	import Tile from '$lib/components/decklist/DecklistTile.svelte';
 	import type { Decklist } from '$lib/types';
 	import { cards, decklist } from '$lib/test/decklist.fixture';
 
