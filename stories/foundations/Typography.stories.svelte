@@ -1,6 +1,6 @@
 <script module lang="ts">
 	import { defineMeta } from '@storybook/addon-svelte-csf';
-	import Surface from './Surface.svelte';
+	import Surface from '../Surface.svelte';
 
 	const { Story } = defineMeta({
 		title: 'Foundations/Typography',
