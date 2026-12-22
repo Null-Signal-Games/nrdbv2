@@ -76,7 +76,7 @@ function readJsonDataFor(objectType: string): unknown {
 	return JSON.parse(zlib.gunzipSync(compressedData).toString('utf8'));
 }
 
-// Run ./fetch-test-data.sh to download a full, fresh copy of the API and DB data for testing if not present.
+// Run ./scripts/fetch-test-data.sh to download a full, fresh copy of the API and DB data for testing if not present.
 describe('Card Adapter', () => {
 	it('correctly adapts all cards from sqlite to match API output', () => {
 		const expectedCards = (readJsonDataFor('cards') as { data: Card[] }).data;

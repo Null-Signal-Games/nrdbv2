@@ -4,8 +4,8 @@ import {
 	group_cards_by_type,
 	/* print, download_file, */ validate_markdown
 } from './utils';
-import { CARNIVORE, CONDUIT, COOKBOOK, SURE_GAMBLE } from './cards.fixture';
-import { createMockCard, create_mock_deck } from './test-helpers';
+import { CARNIVORE, CONDUIT, COOKBOOK, SURE_GAMBLE } from './test/cards.fixture';
+import { createMockCard, create_mock_deck } from './test/helpers';
 import { APP_URL } from '$lib/constants';
 import type { FileFormat, Set as CardSet } from './types';
 // import { format } from './paraglide/messages';

@@ -1,7 +1,7 @@
 import { page } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 import { describe, expect, it, vi } from 'vitest';
-import { privateDeck as deck, cards } from '../../../../../stories/decklist.fixture';
+import { privateDeck as deck, cards } from '$lib/test/decklist.fixture';
 import EditDeck from './+page.svelte';
 
 vi.mock('$lib/sqlite', () => ({ sql: vi.fn().mockResolvedValue([]) }));

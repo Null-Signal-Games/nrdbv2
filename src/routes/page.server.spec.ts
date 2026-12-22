@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { NRDB_API_URL, NRDB_CACHE_COOKIE } from '$lib/constants';
 import type { Card, Decklist } from '$lib/types';
-import { cards, decklist, secondDecklist } from '../stories/decklist.fixture';
+import { cards, decklist, secondDecklist } from '$lib/test/decklist.fixture';
 import type { PageServerLoad } from './$types';
 import { load } from './+page.server';
 

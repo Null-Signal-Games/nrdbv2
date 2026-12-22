@@ -9,8 +9,14 @@ import {
 	writeParams,
 	type DecklistCatalog
 } from './decklist_params';
-import { APEX, ESA, PRECISION_DESIGN, RESTORING_HUMANITY, ZAHYA } from './identities.fixture';
-import { createMockCard } from './test-helpers';
+import {
+	APEX,
+	ESA,
+	PRECISION_DESIGN,
+	RESTORING_HUMANITY,
+	ZAHYA
+} from '$lib/test/identities.fixture';
+import { createMockCard } from '$lib/test/helpers';
 import type { Faction, FactionIds } from './types';
 
 vi.mock('$app/navigation', () => ({ goto: vi.fn() }));

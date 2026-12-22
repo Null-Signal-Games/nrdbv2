@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { privateDeck as deck } from '../../../stories/decklist.fixture';
+import { privateDeck as deck } from '$lib/test/decklist.fixture';
 import { actions } from './+page.server';
 import { m } from '$lib/paraglide/messages.js';
 import type { RequestEvent } from './$types';

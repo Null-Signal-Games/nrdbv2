@@ -1,4 +1,4 @@
-import { createMockCard, createMockImages } from './test-helpers';
+import { createMockCard, createMockImages } from './helpers';
 
 const ALL_CARD_POOL_IDS = [
 	'core',

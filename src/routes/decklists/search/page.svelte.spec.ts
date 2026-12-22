@@ -2,11 +2,11 @@ import { page as browserPage, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 import { SvelteURL } from 'svelte/reactivity';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { SURE_GAMBLE } from '$lib/cards.fixture';
+import { SURE_GAMBLE } from '$lib/test/cards.fixture';
 import { NRDB_API_URL } from '$lib/constants';
 import { db_ready } from '$lib/store';
 import type { Card } from '$lib/types';
-import { decklist, cards as decklistCards } from '../../../stories/decklist.fixture';
+import { decklist, cards as decklistCards } from '$lib/test/decklist.fixture';
 import SearchPage from './+page.svelte';
 
 const { mockUrl, getCardsByIdsMock } = vi.hoisted(() => ({

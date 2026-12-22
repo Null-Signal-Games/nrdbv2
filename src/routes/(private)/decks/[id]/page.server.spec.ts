@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { load } from './+page.server';
 import { NRDB_CACHE_COOKIE } from '$lib/constants';
 import type { PageServerLoad } from './$types';
-import { privateDeck as deck, cards as fixture_cards } from '../../../../stories/decklist.fixture';
+import { privateDeck as deck, cards as fixture_cards } from '$lib/test/decklist.fixture';
 
 const cards = fixture_cards.map((card) => ({
 	...card,

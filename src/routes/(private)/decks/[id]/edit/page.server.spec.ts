@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { NRDB_CACHE_COOKIE } from '$lib/constants';
 import { draftFromDeck } from '$lib/decks';
 import { fetchBuilderCatalog } from '$lib/server/builder_catalog';
-import { privateDeck as deck } from '../../../../../stories/decklist.fixture';
+import { privateDeck as deck } from '$lib/test/decklist.fixture';
 import { actions, load } from './+page.server';
 import type { PageServerLoad, RequestEvent } from './$types';
 

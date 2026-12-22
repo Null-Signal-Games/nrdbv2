@@ -1,5 +1,5 @@
-import { createMockCard, createMockImages } from './test-helpers';
-import type { Card, CardTypeIds } from './types';
+import { createMockCard, createMockImages } from './helpers';
+import type { Card, CardTypeIds } from '../types';
 
 export const SURE_GAMBLE = createMockCard('sure_gamble', 'Sure Gamble', ['system_gateway'], {
 	card_type_id: 'event',

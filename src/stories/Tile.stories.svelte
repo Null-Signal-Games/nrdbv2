@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf';
 	import Tile from '$lib/components/decklist/Tile.svelte';
 	import type { Decklist } from '$lib/types';
-	import { cards, decklist } from './decklist.fixture';
+	import { cards, decklist } from '$lib/test/decklist.fixture';
 
 	const long_name_decklist: Decklist = {
 		...decklist,

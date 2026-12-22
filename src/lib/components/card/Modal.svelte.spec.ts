@@ -1,10 +1,10 @@
 import { page } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { CARNIVORE, OFFWORLD_OFFICE, PING, SURE_GAMBLE } from '$lib/cards.fixture';
+import { CARNIVORE, OFFWORLD_OFFICE, PING, SURE_GAMBLE } from '$lib/test/cards.fixture';
 import { m } from '$lib/paraglide/messages.js';
-import { SURE_GAMBLE_30030 } from '$lib/printings.fixture';
-import { createMockPrinting } from '$lib/test-helpers';
+import { SURE_GAMBLE_30030 } from '$lib/test/printings.fixture';
+import { createMockPrinting } from '$lib/test/helpers';
 import type { Printing } from '$lib/types';
 import Modal from './Modal.svelte';
 

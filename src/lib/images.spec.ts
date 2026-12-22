@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { getCardImageSrcSet, getHighResImage } from './images';
-import { createMockCard, createMockImages, createMockPrinting } from './test-helpers';
+import { createMockCard, createMockImages, createMockPrinting } from '$lib/test/helpers';
 
 describe('getHighResImage', () => {
 	it('returns a card xlarge image by default when available', () => {

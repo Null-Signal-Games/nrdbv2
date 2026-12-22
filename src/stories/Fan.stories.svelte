@@ -1,7 +1,7 @@
 <script module lang="ts">
 	import { defineMeta } from '@storybook/addon-svelte-csf';
 	import Fan from '$lib/components/decklist/Fan.svelte';
-	import { cards } from './decklist.fixture';
+	import { cards } from '$lib/test/decklist.fixture';
 
 	const fan_cards = [cards[0], cards[1], cards[2]] as const;
 	const loading_cards = [undefined, undefined, undefined] as const;

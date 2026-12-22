@@ -1,7 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { CARNIVORE, HANSEI_REVIEW, OFFWORLD_OFFICE, PING, SURE_GAMBLE } from '$lib/cards.fixture';
-import { PRECISION_DESIGN, ZAHYA } from '$lib/identities.fixture';
-import { createMockCard } from '$lib/test-helpers';
+import {
+	CARNIVORE,
+	HANSEI_REVIEW,
+	OFFWORLD_OFFICE,
+	PING,
+	SURE_GAMBLE
+} from '$lib/test/cards.fixture';
+import { PRECISION_DESIGN, ZAHYA } from '$lib/test/identities.fixture';
+import { createMockCard } from '$lib/test/helpers';
 import { agendaPointRange, computeDeckStats } from './deck_stats';
 
 describe('agendaPointRange', () => {

@@ -1,7 +1,7 @@
 import { page } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 import { describe, expect, it } from 'vitest';
-import { decklist, privateDeck, cards } from '../../../stories/decklist.fixture';
+import { decklist, privateDeck, cards } from '$lib/test/decklist.fixture';
 import Tile from './Tile.svelte';
 
 describe('Tile', () => {

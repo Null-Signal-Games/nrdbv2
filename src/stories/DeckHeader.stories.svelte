@@ -3,7 +3,7 @@
 	import DeckHeader from '$lib/components/decklist/DeckHeader.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import { Dropdown, DropdownItem } from '$lib/components/ui/dropdown';
-	import { PRECISION_DESIGN, ZAHYA } from '$lib/identities.fixture';
+	import { PRECISION_DESIGN, ZAHYA } from '$lib/test/identities.fixture';
 	import type { Card } from '$lib/types';
 
 	interface DeckHeaderArgs {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { privateDeck } from '../stories/decklist.fixture';
+import { privateDeck } from '$lib/test/decklist.fixture';
 import { draftFromDeck } from './decks';
 
 describe('draftFromDeck', () => {

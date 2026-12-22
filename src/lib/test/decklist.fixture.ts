@@ -1,4 +1,4 @@
-import { createMockCard, createMockImages } from '$lib/test-helpers';
+import { createMockCard, createMockImages } from '$lib/test/helpers';
 import type { Card, Decklist } from '$lib/types';
 
 export const decklist: Decklist = {
