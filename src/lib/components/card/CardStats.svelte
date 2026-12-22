@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Icon from '$lib/components/Icon.svelte';
+	import Icon from '$lib/components/ui/Icon.svelte';
 	import Influence from '$lib/components/Influence.svelte';
 	import { factions } from '$lib/i18n';
 	import { localizeHref } from '$lib/paraglide/runtime';

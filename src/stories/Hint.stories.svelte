@@ -3,7 +3,7 @@
 	import Hint from '$lib/components/ui/Hint.svelte';
 	import HintTrigger from '$lib/components/ui/HintTrigger.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
-	import Icon from '$lib/components/Icon.svelte';
+	import Icon from '$lib/components/ui/Icon.svelte';
 
 	const factions = [
 		{ id: 'anarch', label: 'Anarch' },

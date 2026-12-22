@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import Container from '$lib/components/Container.svelte';
-	import Header from '$lib/components/Header.svelte';
+	import Container from '$lib/components/ui/Container.svelte';
+	import Header from '$lib/components/layout/Header.svelte';
 	import { getCardsByIds } from '$lib/db/cards';
 	import CardCombobox from '$lib/components/card/CardCombobox.svelte';
 	import DecklistTiles from '$lib/components/decklist/Tiles.svelte';

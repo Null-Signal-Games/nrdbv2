@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Card, Decklist } from '$lib/types';
 	import Fan from '$lib/components/decklist/Fan.svelte';
-	import Icon from '$lib/components/Icon.svelte';
+	import Icon from '$lib/components/ui/Icon.svelte';
 	import UserRoundIcon from '@lucide/svelte/icons/user-round';
 	import { localizeHref } from '$lib/paraglide/runtime';
 

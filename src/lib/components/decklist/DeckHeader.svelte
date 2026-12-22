@@ -3,7 +3,7 @@
 	import type { Card } from '$lib/types';
 	import { openCardModal } from '$lib/store';
 	import CardImage from '$lib/components/card/CardImage.svelte';
-	import Icon from '$lib/components/Icon.svelte';
+	import Icon from '$lib/components/ui/Icon.svelte';
 
 	interface Props {
 		identity: Card;

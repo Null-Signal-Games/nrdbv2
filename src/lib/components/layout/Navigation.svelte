@@ -2,11 +2,11 @@
 	import { localizeHref } from '$lib/paraglide/runtime.js';
 	import { m } from '$lib/paraglide/messages.js';
 	import SearchInput from '$lib/components/SearchInput.svelte';
-	import Logo from '$lib/components/Logo.svelte';
+	import Logo from '$lib/components/layout/Logo.svelte';
 	import { page } from '$app/state';
 	import { APP_NAME, NAVIGATION_GROUPS, PRIMARY_NAVIGATION } from '$lib/constants';
 	import { isCurrentPath } from '$lib/utils';
-	import AccountMenu from '$lib/components/AccountMenu.svelte';
+	import AccountMenu from '$lib/components/layout/AccountMenu.svelte';
 	import { Dropdown, DropdownGroup, DropdownItem } from '$lib/components/ui/dropdown';
 	import ChevronDownIcon from '@lucide/svelte/icons/chevron-down';
 

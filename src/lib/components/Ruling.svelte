@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Ruling } from '$lib/types';
 	import { format_date } from '$lib/utils';
-	import Icon from './Icon.svelte';
+	import Icon from './ui/Icon.svelte';
 	import HintTrigger from './ui/HintTrigger.svelte';
 	import { m } from '$lib/paraglide/messages.js';
 

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Card, Decklist } from '$lib/types';
 	import CardImage from '$lib/components/card/CardImage.svelte';
-	import Icon from '$lib/components/Icon.svelte';
+	import Icon from '$lib/components/ui/Icon.svelte';
 	import { localizeHref } from '$lib/paraglide/runtime';
 	import { m } from '$lib/paraglide/messages.js';
 

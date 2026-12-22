@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { APP_NAME, NAVIGATION_GROUPS } from '$lib/constants';
-	import Logo from '$lib/components/Logo.svelte';
+	import Logo from '$lib/components/layout/Logo.svelte';
 	import Factions from '$lib/components/Factions.svelte';
 	import { locales, getLocale, setLocale, localizeHref } from '$lib/paraglide/runtime.js';
 	import { theme as current_theme } from '$lib/store';

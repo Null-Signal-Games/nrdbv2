@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { format_date } from '$lib/utils';
 	import Comment from '$lib/components/Comment.svelte';
-	import Icon from '$lib/components/Icon.svelte';
+	import Icon from '$lib/components/ui/Icon.svelte';
 	import type { Review } from '$lib/types';
 	import { localizeHref } from '$lib/paraglide/runtime';
 	import { m } from '$lib/paraglide/messages.js';

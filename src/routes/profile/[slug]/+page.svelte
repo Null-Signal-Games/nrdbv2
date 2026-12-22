@@ -1,13 +1,13 @@
 <script lang="ts">
 	import type { PageServerData, PageData } from './$types';
 	import type { Decklist, Review } from '$lib/types';
-	import Container from '$lib/components/Container.svelte';
+	import Container from '$lib/components/ui/Container.svelte';
 	import DecklistPreview from '$lib/components/decklist/Preview.svelte';
-	import ReviewItem from '$lib/components/review/Item.svelte';
-	import Header from '$lib/components/Header.svelte';
-	import Icon from '$lib/components/Icon.svelte';
+	import ReviewItem from '$lib/components/ReviewItem.svelte';
+	import Header from '$lib/components/layout/Header.svelte';
+	import Icon from '$lib/components/ui/Icon.svelte';
 	import { format_date } from '$lib/utils';
-	import Ghost from '$lib/components/Ghost.svelte';
+	import Ghost from '$lib/components/ui/Ghost.svelte';
 	import HeaderImage from '$lib/components/HeaderImage.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import { m } from '$lib/paraglide/messages.js';

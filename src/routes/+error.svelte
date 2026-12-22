@@ -3,7 +3,7 @@
 	import Button from '$lib/components/ui/Button.svelte';
 	import { signIn } from '@auth/sveltekit/client';
 	import { m } from '$lib/paraglide/messages.js';
-	import Container from '$lib/components/Container.svelte';
+	import Container from '$lib/components/ui/Container.svelte';
 
 	const sign_in_message = $derived.by(() => {
 		// TODO: improve wording/copy based on route

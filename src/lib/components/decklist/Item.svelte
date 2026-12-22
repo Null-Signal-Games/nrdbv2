@@ -1,9 +1,9 @@
 <script lang="ts">
 	import type { Decklist } from '$lib/types';
-	import Icon from '$lib/components/Icon.svelte';
+	import Icon from '$lib/components/ui/Icon.svelte';
 	import { factions } from '$lib/i18n';
 	import { format_date } from '$lib/utils';
-	import Badge from '$lib/components/Badge.svelte';
+	import Badge from '$lib/components/ui/Badge.svelte';
 	import { localizeHref } from '$lib/paraglide/runtime';
 	import { m } from '$lib/paraglide/messages.js';
 

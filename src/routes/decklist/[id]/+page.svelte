@@ -1,11 +1,11 @@
 <script lang="ts">
 	import type { Decklist, Card as TCard, Set as TSet } from '$lib/types';
 	import { format_date, share } from '$lib/utils';
-	import Icon from '$lib/components/Icon.svelte';
+	import Icon from '$lib/components/ui/Icon.svelte';
 	import Printer from '$lib/components/Printer.svelte';
 	import { localizeHref } from '$lib/paraglide/runtime';
-	import Container from '$lib/components/Container.svelte';
-	import Meta from '$lib/components/Meta.svelte';
+	import Container from '$lib/components/ui/Container.svelte';
+	import Meta from '$lib/components/layout/PageMeta.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import DeckExportMenu from '$lib/components/decklist/DeckExportMenu.svelte';
 	import DeckHeader from '$lib/components/decklist/DeckHeader.svelte';

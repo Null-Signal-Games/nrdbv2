@@ -6,8 +6,8 @@
 	import { card_types } from '$lib/i18n';
 	import { localizeHref } from '$lib/paraglide/runtime';
 	import { normalizeQueryParams, readQueryParams, setQueryParams } from '$lib/urls/query_params';
-	import Table from '$lib/components/Table.svelte';
-	import Icon from '$lib/components/Icon.svelte';
+	import Table from '$lib/components/ui/Table.svelte';
+	import Icon from '$lib/components/ui/Icon.svelte';
 	import CardImage from '$lib/components/card/CardImage.svelte';
 	import ToggleGroup from '$lib/components/ui/ToggleGroup.svelte';
 	import DecklistBreakdown from './Breakdown.svelte';

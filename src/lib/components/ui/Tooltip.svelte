@@ -5,8 +5,8 @@
 	import { page } from '$app/state';
 	import { dev } from '$app/environment';
 	import Icon from './Icon.svelte';
-	import Influence from './Influence.svelte';
-	import FormatText from './FormatText.svelte';
+	import Influence from '$lib/components/Influence.svelte';
+	import FormatText from '$lib/components/FormatText.svelte';
 	import { localizeHref } from '$lib/paraglide/runtime';
 	import { card_types } from '$lib/i18n';
 	import { m } from '$lib/paraglide/messages.js';

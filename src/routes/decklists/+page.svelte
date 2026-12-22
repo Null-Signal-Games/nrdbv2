@@ -1,14 +1,14 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { navigating } from '$app/state';
-	import Container from '$lib/components/Container.svelte';
-	import Header from '$lib/components/Header.svelte';
-	import Meta from '$lib/components/Meta.svelte';
+	import Container from '$lib/components/ui/Container.svelte';
+	import Header from '$lib/components/layout/Header.svelte';
+	import Meta from '$lib/components/layout/PageMeta.svelte';
 	import DecklistTiles from '$lib/components/decklist/Tiles.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import ChevronLeftIcon from '@lucide/svelte/icons/chevron-left';
 	import ChevronRightIcon from '@lucide/svelte/icons/chevron-right';
-	import Icon from '$lib/components/Icon.svelte';
+	import Icon from '$lib/components/ui/Icon.svelte';
 	import ToggleGroup, { type ToggleOption } from '$lib/components/ui/ToggleGroup.svelte';
 	import {
 		emptySearch,

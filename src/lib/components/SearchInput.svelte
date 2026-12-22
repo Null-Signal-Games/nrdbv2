@@ -12,7 +12,7 @@
 	import { localizeHref } from '$lib/paraglide/runtime';
 	import { onMount } from 'svelte';
 	import type { Card } from '$lib/types/api';
-	import GhostText from '$lib/components/GhostText.svelte';
+	import GhostText from '$lib/components/ui/GhostText.svelte';
 	import { SEARCH_MODE_OPTIONS } from '$lib/constants';
 	import ToggleGroup from '$lib/components/ui/ToggleGroup.svelte';
 	import { format_toggle_options } from '$lib/i18n';

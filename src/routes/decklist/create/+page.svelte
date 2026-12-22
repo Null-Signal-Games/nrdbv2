@@ -5,8 +5,8 @@
 	import Button from '$lib/components/ui/Button.svelte';
 	import { BUILDER_TABS, BUILDER_VIEWS } from '$lib/components/decklist/decklist_tabs';
 	import type { CardSlots } from '$lib/model/card_slots';
-	import Container from '$lib/components/Container.svelte';
-	import Header from '$lib/components/Header.svelte';
+	import Container from '$lib/components/ui/Container.svelte';
+	import Header from '$lib/components/layout/Header.svelte';
 	import { page } from '$app/state';
 	import { decklistNav, readParams } from '$lib/urls/decklist_params';
 	import { queryParamState } from '$lib/urls/query_param_state.svelte';
