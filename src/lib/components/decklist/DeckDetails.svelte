@@ -10,13 +10,13 @@
 	import Icon from '$lib/components/ui/Icon.svelte';
 	import CardImage from '$lib/components/card/CardImage.svelte';
 	import ToggleGroup from '$lib/components/ui/ToggleGroup.svelte';
-	import DecklistBreakdown from './Breakdown.svelte';
-	import Grid from './Grid.svelte';
+	import DecklistBreakdown from './DecklistBreakdown.svelte';
+	import Grid from './DecklistGrid.svelte';
 	import DeckStats from './DeckStats.svelte';
 	import { computeDeckStats } from '$lib/model/deck_stats';
 	import { m } from '$lib/paraglide/messages.js';
 	import { DECK_DETAILS_TABS, type DeckDetailsTabId } from './decklist_tabs';
-	import Quantity from '../card/Quantity.svelte';
+	import Quantity from '$lib/components/card/CardQuantity.svelte';
 
 	const default_tab = DECK_DETAILS_TABS[0].value;
 

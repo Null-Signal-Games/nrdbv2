@@ -3,9 +3,9 @@
 	import type { ActionData, PageData } from './$types';
 	import Container from '$lib/components/ui/Container.svelte';
 	import Meta from '$lib/components/layout/PageMeta.svelte';
-	import DecklistBuilder from '$lib/components/decklist/Builder.svelte';
+	import DecklistBuilder from '$lib/components/decklist/builder/DeckBuilder.svelte';
 	import DeckBar from '$lib/components/decklist/DeckBar.svelte';
-	import DeckSaveForm from '$lib/components/decklist/DeckSaveForm.svelte';
+	import DeckSaveForm from '$lib/components/decklist/builder/DeckSaveForm.svelte';
 	import { BUILDER_TABS, BUILDER_VIEWS } from '$lib/components/decklist/decklist_tabs';
 	import type { DeckFormat } from '$lib/model/deck_formats';
 	import { draftFromDeck } from '$lib/model/decks';

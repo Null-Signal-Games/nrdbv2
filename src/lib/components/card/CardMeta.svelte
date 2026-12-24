@@ -3,7 +3,7 @@
 	import type { Card, Printing } from '$lib/types';
 	import CardImage from './CardImage.svelte';
 	import { localizeHref } from '$lib/paraglide/runtime';
-	import Influence from '../Influence.svelte';
+	import Influence from '$lib/components/Influence.svelte';
 
 	interface Props {
 		children?: Snippet;

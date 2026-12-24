@@ -3,7 +3,7 @@
 	import Header from '$lib/components/layout/Header.svelte';
 	import Container from '$lib/components/ui/Container.svelte';
 	import Meta from '$lib/components/layout/PageMeta.svelte';
-	import Tiles from '$lib/components/decklist/Tiles.svelte';
+	import Tiles from '$lib/components/decklist/DecklistTiles.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import { localizeHref } from '$lib/paraglide/runtime';
 	import { m } from '$lib/paraglide/messages.js';

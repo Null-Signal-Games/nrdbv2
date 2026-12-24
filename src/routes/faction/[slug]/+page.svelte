@@ -6,7 +6,7 @@
 	import Container from '$lib/components/ui/Container.svelte';
 	import Ghost from '$lib/components/ui/Ghost.svelte';
 	import CardImage from '$lib/components/card/CardImage.svelte';
-	import DecklistItem from '$lib/components/decklist/Item.svelte';
+	import DecklistItem from '$lib/components/decklist/DecklistItem.svelte';
 	import { tooltip } from '$lib/actions';
 	import Button from '$lib/components/ui/Button.svelte';
 	import type { Card, Decklist } from '$lib/types';

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { CardTypeIds } from '$lib/types';
-	import RezCost from './RezCost.svelte';
+	import RezCost from './CardRezCost.svelte';
 	import { m } from '$lib/paraglide/messages.js';
 
 	interface Props {

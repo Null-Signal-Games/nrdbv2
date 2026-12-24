@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Button from '../ui/Button.svelte';
+	import Button from '$lib/components/ui/Button.svelte';
 	import { m } from '$lib/paraglide/messages.js';
 
 	interface Props {

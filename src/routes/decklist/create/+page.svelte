@@ -10,10 +10,10 @@
 	import { page } from '$app/state';
 	import { decklistNav, readParams } from '$lib/urls/decklist_params';
 	import { queryParamState } from '$lib/urls/query_param_state.svelte';
-	import IdentityPicker from '$lib/components/decklist/IdentityPicker.svelte';
-	import DecklistBuilder from '$lib/components/decklist/Builder.svelte';
+	import IdentityPicker from '$lib/components/decklist/builder/IdentityPicker.svelte';
+	import DecklistBuilder from '$lib/components/decklist/builder/DeckBuilder.svelte';
 	import DeckBar from '$lib/components/decklist/DeckBar.svelte';
-	import DeckSaveForm from '$lib/components/decklist/DeckSaveForm.svelte';
+	import DeckSaveForm from '$lib/components/decklist/builder/DeckSaveForm.svelte';
 	import type { Card, FactionIds } from '$lib/types';
 	import { m } from '$lib/paraglide/messages.js';
 
