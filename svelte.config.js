@@ -15,7 +15,12 @@ const config = {
 			// out: 'build',  // output directory (default: 'build')
 			// precompress: true,  // precompress assets (default: true)
 			// envPrefix: '',  // environment variable prefix (default: '')
-		})
+		}),
+		typescript: {
+			config: (config) => {
+				config.include.push('../stories/**/*.ts', '../stories/**/*.svelte');
+			}
+		}
 	}
 };
 

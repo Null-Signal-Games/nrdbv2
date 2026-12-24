@@ -14,11 +14,7 @@ export default mergeConfig(
 				reporter: ['text', 'html', 'lcov'],
 				reportsDirectory: './coverage',
 				include: ['src/**/*.{ts,js,svelte}'],
-				exclude: [
-					'src/**/*.{test,spec}.{ts,js}',
-					'src/**/*.stories.{ts,js,svelte}',
-					'src/**/*.d.ts'
-				]
+				exclude: ['src/**/*.{test,spec}.{ts,js}', 'src/**/*.d.ts']
 			},
 			projects: [
 				{
