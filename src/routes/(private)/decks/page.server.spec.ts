@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { load } from './+page.server';
 import type { PageServerLoad } from './$types';
-import { privateDeck } from '../../../stories/decklist.fixture';
+import { privateDeck } from '$lib/test/decklist.fixture';
 
 const response = (data: unknown) => new Response(JSON.stringify({ data }));
 const event = (fetcher: typeof fetch) =>

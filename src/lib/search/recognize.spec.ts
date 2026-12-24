@@ -2,7 +2,7 @@ import { describe, it, expect, beforeAll } from 'vitest';
 import { recognize } from './recognize';
 import { tokenize } from './tokenize';
 import { populateSubtypeMap } from './vocabulary';
-import { SUBTYPE_FIXTURE } from './subtypes.fixture';
+import { SUBTYPE_FIXTURE } from '$lib/test/subtypes.fixture';
 
 beforeAll(() => populateSubtypeMap(SUBTYPE_FIXTURE));
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createMockCard } from '$lib/test-helpers';
+import { createMockCard } from '$lib/test/helpers';
 import { setCardSlot } from './card_slots';
 
 const limited_card = createMockCard('limited_card', 'Limited Card', ['core'], { deck_limit: 2 });

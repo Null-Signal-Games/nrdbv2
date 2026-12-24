@@ -1,6 +1,6 @@
 <script module lang="ts">
 	import { defineMeta } from '@storybook/addon-svelte-csf';
-	import { SURE_GAMBLE } from '$lib/cards.fixture';
+	import { SURE_GAMBLE } from '$lib/test/cards.fixture';
 	import GridStack from '$lib/components/decklist/GridStack.svelte';
 	import type { Card } from '$lib/types';
 

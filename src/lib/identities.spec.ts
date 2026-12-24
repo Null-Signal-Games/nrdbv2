@@ -7,7 +7,15 @@ import {
 	type DecklistCatalog,
 	type FactionGroup
 } from './identities';
-import { APEX, ESA, PRECISION_DESIGN, SHRED, TAO, TOPAN, ZAHYA } from './identities.fixture';
+import {
+	APEX,
+	ESA,
+	PRECISION_DESIGN,
+	SHRED,
+	TAO,
+	TOPAN,
+	ZAHYA
+} from '$lib/test/identities.fixture';
 import type { Faction } from './types';
 
 const catalog: DecklistCatalog = {

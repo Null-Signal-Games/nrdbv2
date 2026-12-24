@@ -1,6 +1,6 @@
 // Test-only card_subtypes rows
 
-import type { VocabOption } from './vocabulary';
+import type { VocabOption } from '$lib/search/vocabulary';
 
 // TODO: add synonyms / aliases, for both the literal and interpretive versions.
 export const SUBTYPE_FIXTURE: VocabOption[] = [

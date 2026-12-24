@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { createMockCard } from '$lib/test-helpers';
+import { createMockCard } from '$lib/test/helpers';
 
 const mockCards = [
 	createMockCard('1', 'Test Card One', ['core'], {

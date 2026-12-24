@@ -2,7 +2,7 @@ import { page } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 import { describe, expect, it } from 'vitest';
 import type { Decklist } from '$lib/types';
-import { privateDeck, cards } from '../../../../stories/decklist.fixture';
+import { privateDeck, cards } from '$lib/test/decklist.fixture';
 import DeckDetail from './+page.svelte';
 
 const deck: Decklist = {

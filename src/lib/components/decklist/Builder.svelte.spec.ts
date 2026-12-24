@@ -1,10 +1,10 @@
 import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { CARNIVORE, RED_TEAM, SURE_GAMBLE } from '$lib/cards.fixture';
-import { APEX, ESA, ZAHYA } from '$lib/identities.fixture';
+import { CARNIVORE, RED_TEAM, SURE_GAMBLE } from '$lib/test/cards.fixture';
+import { APEX, ESA, ZAHYA } from '$lib/test/identities.fixture';
 import type { ActiveCardPoolIds, DeckFormat } from '$lib/deck_formats';
-import { createMockCard } from '$lib/test-helpers';
+import { createMockCard } from '$lib/test/helpers';
 import { cardModal } from '$lib/store';
 import CardModalHarness from '$lib/test/CardModalHarness.svelte';
 import type { Card } from '$lib/types';

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { normalize, normalizedIncludes, filterCards, rankCards } from './title_match';
-import { createMockCard } from './test-helpers';
+import { createMockCard } from '$lib/test/helpers';
 import type { Card } from './types';
 
 const mockCards: Card[] = [

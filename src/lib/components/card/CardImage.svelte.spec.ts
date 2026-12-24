@@ -1,8 +1,8 @@
 import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 import { describe, expect, it, vi } from 'vitest';
-import { SURE_GAMBLE } from '$lib/cards.fixture';
-import { createMockCard } from '$lib/test-helpers';
+import { SURE_GAMBLE } from '$lib/test/cards.fixture';
+import { createMockCard } from '$lib/test/helpers';
 import { getCardImageSrcSet } from '$lib/images';
 import CardImage from './CardImage.svelte';
 

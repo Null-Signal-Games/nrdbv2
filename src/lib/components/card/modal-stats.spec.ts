@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { m } from '$lib/paraglide/messages.js';
-import { createMockCard } from '$lib/test-helpers';
+import { createMockCard } from '$lib/test/helpers';
 import { getCardModalStats } from './modal-stats';
 
 describe('getCardModalStats', () => {

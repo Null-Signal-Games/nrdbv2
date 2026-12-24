@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeAll } from 'vitest';
 import { buildCompletionTiers, getCompletionRemainder, getWordRangeAtCursor } from './completion';
 import { populateSubtypeMap } from './vocabulary';
-import { SUBTYPE_FIXTURE } from './subtypes.fixture';
+import { SUBTYPE_FIXTURE } from '$lib/test/subtypes.fixture';
 
 beforeAll(() => populateSubtypeMap(SUBTYPE_FIXTURE));
 

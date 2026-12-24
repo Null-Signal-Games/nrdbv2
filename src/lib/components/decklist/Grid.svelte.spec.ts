@@ -1,8 +1,8 @@
 import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { CARNIVORE, SURE_GAMBLE } from '$lib/cards.fixture';
-import { ZAHYA } from '$lib/identities.fixture';
+import { CARNIVORE, SURE_GAMBLE } from '$lib/test/cards.fixture';
+import { ZAHYA } from '$lib/test/identities.fixture';
 import { cardModal } from '$lib/store';
 import CardModalHarness from '$lib/test/CardModalHarness.svelte';
 import type { CardGroup } from '$lib/types';

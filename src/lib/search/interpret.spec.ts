@@ -2,7 +2,7 @@ import { describe, it, expect, beforeAll } from 'vitest';
 import { interpret } from './interpret';
 import { compileExpression } from './compile';
 import { populateSubtypeMap } from './vocabulary';
-import { SUBTYPE_FIXTURE } from './subtypes.fixture';
+import { SUBTYPE_FIXTURE } from '$lib/test/subtypes.fixture';
 
 beforeAll(() => populateSubtypeMap(SUBTYPE_FIXTURE));
 

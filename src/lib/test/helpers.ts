@@ -1,5 +1,5 @@
-import { NRDB_IMAGE_URL } from './constants';
-import type { Card, NrdbClassicImages, Printing } from './types';
+import { NRDB_IMAGE_URL } from '$lib/constants';
+import type { Card, NrdbClassicImages, Printing } from '../types';
 
 export const createMockImages = (
 	id: string,

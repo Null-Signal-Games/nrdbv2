@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { CARNIVORE, COOKBOOK, OFFWORLD_OFFICE, SURE_GAMBLE } from '$lib/cards.fixture';
-import { PRECISION_DESIGN, SHRED, ZAHYA } from '$lib/identities.fixture';
+import { CARNIVORE, COOKBOOK, OFFWORLD_OFFICE, SURE_GAMBLE } from '$lib/test/cards.fixture';
+import { PRECISION_DESIGN, SHRED, ZAHYA } from '$lib/test/identities.fixture';
 import type { CardGroup } from '$lib/types';
 import { buildDeckGridModel } from './grid';
 
