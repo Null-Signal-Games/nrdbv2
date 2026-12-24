@@ -1,4 +1,4 @@
-import { resolveBuilderCatalog } from '$lib/builder_catalog';
+import { resolveBuilderCatalog } from '$lib/db/builder_catalog';
 import type { PageLoad } from './$types';
 
 export const ssr = false;

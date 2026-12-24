@@ -1,6 +1,6 @@
 import { CARD_TYPE_ORDER } from '$lib/constants';
 import type { Card, CardGroup, CardTypeIds } from '$lib/types';
-import type { CardSlots } from './card_slots';
+import type { CardSlots } from '$lib/model/card_slots';
 
 type DeckGridCardType = Exclude<CardTypeIds, 'corp_identity' | 'runner_identity'>;
 

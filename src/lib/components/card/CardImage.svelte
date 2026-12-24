@@ -2,7 +2,7 @@
 	import { localizeHref } from '$lib/paraglide/runtime';
 	import { m } from '$lib/paraglide/messages.js';
 	import type { Card, Printing } from '$lib/types';
-	import { getCardImageSrcSet, getHighResImage } from '$lib/images';
+	import { getCardImageSrcSet, getHighResImage } from '$lib/model/images';
 	import type { HTMLAnchorAttributes, MouseEventHandler } from 'svelte/elements';
 
 	interface Props {

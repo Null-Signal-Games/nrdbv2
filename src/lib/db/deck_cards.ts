@@ -1,6 +1,6 @@
-import { adaptCard, adaptCardSet } from './adapter';
-import { sql } from './sqlite';
-import type { Card, CardSetRow, Set, UnifiedCardRow } from './types';
+import { adaptCard, adaptCardSet } from '$lib/db/adapter';
+import { sql } from '$lib/db/sqlite';
+import type { Card, CardSetRow, Set, UnifiedCardRow } from '../types';
 
 export interface DeckCards {
 	cards: Card[];

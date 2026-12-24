@@ -22,11 +22,11 @@
 	import Ghost from '$lib/components/Ghost.svelte';
 	import GhostText from '$lib/components/GhostText.svelte';
 	import ToggleGroup, { type ToggleOption } from '$lib/components/ui/ToggleGroup.svelte';
-	import { isDeckFormat } from '$lib/deck_formats';
+	import { isDeckFormat } from '$lib/model/deck_formats';
 	import { format_toggle_options } from '$lib/i18n';
 	import { SEARCH_MODE_OPTIONS } from '$lib/constants';
 	import { m } from '$lib/paraglide/messages.js';
-	import { readQueryParams, setQueryParams } from '$lib/query_params';
+	import { readQueryParams, setQueryParams } from '$lib/urls/query_params';
 
 	type View = 'grid' | 'table';
 	const VIEW_OPTIONS: ToggleOption<View>[] = [

@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
 import { NRDB_API_URL } from '$lib/constants';
-import { apiParams, readSearch } from '$lib/decklist_search';
+import { apiParams, readSearch } from '$lib/urls/decklist_search';
 import type { CollectionResponse, Decklist } from '$lib/types';
 import { m } from '$lib/paraglide/messages.js';
 import type { PageLoad } from './$types';

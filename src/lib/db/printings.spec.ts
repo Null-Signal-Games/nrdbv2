@@ -5,8 +5,8 @@ const { adaptPrintingMock, sqlMock } = vi.hoisted(() => ({
 	sqlMock: vi.fn()
 }));
 
-vi.mock('./adapter', () => ({ adaptPrinting: adaptPrintingMock }));
-vi.mock('./sqlite', () => ({ sql: sqlMock }));
+vi.mock('$lib/db/adapter', () => ({ adaptPrinting: adaptPrintingMock }));
+vi.mock('$lib/db/sqlite', () => ({ sql: sqlMock }));
 
 import { getPrintingById } from './printings';
 

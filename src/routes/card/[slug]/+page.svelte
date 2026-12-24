@@ -16,15 +16,15 @@
 	import Icon from '$lib/components/Icon.svelte';
 	import { card_types, card_sub_types } from '$lib/i18n';
 	import { localizeHref } from '$lib/paraglide/runtime';
-	import { createHref } from '$lib/decklist_params';
-	import { setQueryParams } from '$lib/query_params';
-	import { getHighResImage } from '$lib/images';
+	import { createHref } from '$lib/urls/decklist_params';
+	import { setQueryParams } from '$lib/urls/query_params';
+	import { getHighResImage } from '$lib/model/images';
 	import FormatText from '$lib/components/FormatText.svelte';
 	import Container from '$lib/components/Container.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import { m, next, previous } from '$lib/paraglide/messages';
 	import HeaderImage from '$lib/components/HeaderImage.svelte';
-	import { getCardNeighbors } from '$lib/cards';
+	import { getCardNeighbors } from '$lib/db/cards';
 	import { db_ready } from '$lib/store';
 
 	interface Props {

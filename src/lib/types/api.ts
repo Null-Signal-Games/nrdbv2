@@ -1,6 +1,6 @@
 // Types for NRDB API results.
 
-import type { CardTypeIds, FactionIds, SidesIds } from './shared.types';
+import type { CardTypeIds, FactionIds, SidesIds } from './shared';
 
 // JSON::API response types to handle collection and single-resource responses.
 export interface CollectionResponse<T> {
@@ -125,7 +125,7 @@ export interface Relationships {
 
 // The actual entity types from the NetrunnerDB API.
 // Only the public datatypes that do are not user-created
-// have equivalent ${type}Row types in sqlite.types.ts.
+// have equivalent ${type}Row types in sqlite.ts.
 export interface Card {
 	id: string;
 	type: 'cards';

@@ -2,7 +2,7 @@
 	import { page } from '$app/state';
 	import Container from '$lib/components/Container.svelte';
 	import Header from '$lib/components/Header.svelte';
-	import { getCardsByIds } from '$lib/cards';
+	import { getCardsByIds } from '$lib/db/cards';
 	import CardCombobox from '$lib/components/card/CardCombobox.svelte';
 	import DecklistTiles from '$lib/components/decklist/Tiles.svelte';
 	import type { ComboboxItem } from '$lib/components/ui/combobox';

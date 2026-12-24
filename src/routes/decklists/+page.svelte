@@ -16,7 +16,7 @@
 		searchHref,
 		selectSide,
 		type DecklistSearch
-	} from '$lib/decklist_search';
+	} from '$lib/urls/decklist_search';
 	import { FACTIONS_BY_SIDE } from '$lib/constants';
 	import { faction_name } from '$lib/i18n';
 	import { getLocale, localizeHref } from '$lib/paraglide/runtime';

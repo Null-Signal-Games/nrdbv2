@@ -3,7 +3,7 @@
 	import { Dialog } from 'bits-ui';
 	import XIcon from '@lucide/svelte/icons/x';
 	import type { Card, Printing } from '$lib/types';
-	import { getPrintingById } from '$lib/printings';
+	import { getPrintingById } from '$lib/db/printings';
 	import CardImage from './CardImage.svelte';
 	import ModalInfo from './ModalInfo.svelte';
 	import Button from '$lib/components/ui/Button.svelte';

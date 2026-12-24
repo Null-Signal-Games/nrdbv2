@@ -6,7 +6,7 @@
 	import Icon from '$lib/components/Icon.svelte';
 	import Influence from '$lib/components/Influence.svelte';
 	import { localizeHref } from '$lib/paraglide/runtime';
-	import { influenceFor } from './deck_stats';
+	import { influenceFor } from '$lib/model/deck_stats';
 
 	interface Props {
 		decklist: Decklist;

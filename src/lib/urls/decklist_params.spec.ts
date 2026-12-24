@@ -17,7 +17,7 @@ import {
 	ZAHYA
 } from '$lib/test/identities.fixture';
 import { createMockCard } from '$lib/test/helpers';
-import type { Faction, FactionIds } from './types';
+import type { Faction, FactionIds } from '../types';
 
 vi.mock('$app/navigation', () => ({ goto: vi.fn() }));
 

@@ -5,7 +5,7 @@
 	import { card_quantity, group_cards_by_type } from '$lib/utils';
 	import { card_types } from '$lib/i18n';
 	import { localizeHref } from '$lib/paraglide/runtime';
-	import { normalizeQueryParams, readQueryParams, setQueryParams } from '$lib/query_params';
+	import { normalizeQueryParams, readQueryParams, setQueryParams } from '$lib/urls/query_params';
 	import Table from '$lib/components/Table.svelte';
 	import Icon from '$lib/components/Icon.svelte';
 	import CardImage from '$lib/components/card/CardImage.svelte';
@@ -13,7 +13,7 @@
 	import DecklistBreakdown from './Breakdown.svelte';
 	import Grid from './Grid.svelte';
 	import DeckStats from './DeckStats.svelte';
-	import { computeDeckStats } from './deck_stats';
+	import { computeDeckStats } from '$lib/model/deck_stats';
 	import { m } from '$lib/paraglide/messages.js';
 	import { DECK_DETAILS_TABS, type DeckDetailsTabId } from './decklist_tabs';
 	import Quantity from '../card/Quantity.svelte';

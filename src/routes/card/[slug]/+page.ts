@@ -1,10 +1,10 @@
-import { sql } from '$lib/sqlite';
+import { sql } from '$lib/db/sqlite';
 import { error } from '@sveltejs/kit';
 import { m } from '$lib/paraglide/messages.js';
 import type { PageLoad } from './$types';
 import type { UnifiedCardRow, UnifiedPrintingRow } from '$lib/types';
-import { adaptCard, adaptPrinting } from '$lib/adapter';
-import { getCardNeighbors } from '$lib/cards';
+import { adaptCard, adaptPrinting } from '$lib/db/adapter';
+import { getCardNeighbors } from '$lib/db/cards';
 
 export const ssr = false;
 

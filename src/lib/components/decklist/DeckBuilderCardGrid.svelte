@@ -2,7 +2,7 @@
 	import type { Card } from '$lib/types';
 	import { m } from '$lib/paraglide/messages.js';
 	import CardImage from '../card/CardImage.svelte';
-	import { isIdentity, type CardSlots } from './card_slots';
+	import { isIdentity, type CardSlots } from '$lib/model/card_slots';
 
 	interface Props {
 		readonly cards: readonly Card[];

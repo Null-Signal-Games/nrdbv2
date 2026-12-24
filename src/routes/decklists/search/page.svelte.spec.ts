@@ -22,7 +22,7 @@ vi.mock('$app/state', () => ({
 	}
 }));
 
-vi.mock('$lib/cards', () => ({
+vi.mock('$lib/db/cards', () => ({
 	getCardsByIds: getCardsByIdsMock
 }));
 

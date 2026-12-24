@@ -1,14 +1,14 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Card } from './api.types';
-import type { UnifiedCardRow } from './sqlite.types';
+import type { Card } from '$lib/types/api';
+import type { UnifiedCardRow } from '$lib/types/sqlite';
 
 const { adaptCardMock, sqlMock } = vi.hoisted(() => ({
 	adaptCardMock: vi.fn(),
 	sqlMock: vi.fn()
 }));
 
-vi.mock('./adapter', () => ({ adaptCard: adaptCardMock }));
-vi.mock('./sqlite', () => ({ sql: sqlMock }));
+vi.mock('$lib/db/adapter', () => ({ adaptCard: adaptCardMock }));
+vi.mock('$lib/db/sqlite', () => ({ sql: sqlMock }));
 
 import { getCardsByIds } from './cards';
 

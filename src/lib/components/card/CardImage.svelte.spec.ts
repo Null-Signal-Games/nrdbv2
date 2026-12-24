@@ -3,7 +3,7 @@ import { render } from 'vitest-browser-svelte';
 import { describe, expect, it, vi } from 'vitest';
 import { SURE_GAMBLE } from '$lib/test/cards.fixture';
 import { createMockCard } from '$lib/test/helpers';
-import { getCardImageSrcSet } from '$lib/images';
+import { getCardImageSrcSet } from '$lib/model/images';
 import CardImage from './CardImage.svelte';
 
 const createSvgBlobUrl = (label: string) =>

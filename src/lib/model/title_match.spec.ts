@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { normalize, normalizedIncludes, filterCards, rankCards } from './title_match';
 import { createMockCard } from '$lib/test/helpers';
-import type { Card } from './types';
+import type { Card } from '../types';
 
 const mockCards: Card[] = [
 	createMockCard('15_minutes', '15 Minutes', ['data_and_destiny']),

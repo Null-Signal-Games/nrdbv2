@@ -14,7 +14,7 @@ import type {
 	Restriction,
 	Snapshot,
 	CardFace
-} from './api.types.js';
+} from '$lib/types/api.js';
 import type {
 	UnifiedCardRow,
 	UnifiedPrintingRow,
@@ -30,8 +30,8 @@ import type {
 	CardPoolRow,
 	RestrictionRow,
 	SnapshotRow
-} from './sqlite.types.js';
-import { NRDB_API_URL, NRDB_IMAGE_URL } from './constants.js';
+} from '$lib/types/sqlite.js';
+import { NRDB_API_URL, NRDB_IMAGE_URL } from '$lib/constants.js';
 
 const NO_XLARGE_CYCLES = [
 	'system_core_2019',

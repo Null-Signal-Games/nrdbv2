@@ -4,8 +4,8 @@ import { describe, expect, it, vi } from 'vitest';
 import { privateDeck as deck, cards } from '$lib/test/decklist.fixture';
 import EditDeck from './+page.svelte';
 
-vi.mock('$lib/sqlite', () => ({ sql: vi.fn().mockResolvedValue([]) }));
-vi.mock('$lib/printings', () => ({ getPrintingById: vi.fn().mockResolvedValue(null) }));
+vi.mock('$lib/db/sqlite', () => ({ sql: vi.fn().mockResolvedValue([]) }));
+vi.mock('$lib/db/printings', () => ({ getPrintingById: vi.fn().mockResolvedValue(null) }));
 
 const render_edit = () =>
 	render(EditDeck, {

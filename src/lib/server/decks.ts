@@ -1,5 +1,5 @@
 import { error, type RequestEvent } from '@sveltejs/kit';
-import type { DeckDraftData } from '$lib/decks';
+import type { DeckDraftData } from '$lib/model/decks';
 import type { Decklist, SingleResponse } from '$lib/types';
 import { fetch_private } from './private_api';
 import { m } from '$lib/paraglide/messages.js';

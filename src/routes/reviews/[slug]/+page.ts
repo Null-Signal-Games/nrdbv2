@@ -1,5 +1,5 @@
-import { adaptCard } from '$lib/adapter';
-import { sql } from '$lib/sqlite';
+import { adaptCard } from '$lib/db/adapter';
+import { sql } from '$lib/db/sqlite';
 import type { UnifiedCardRow } from '$lib/types';
 import { error } from '@sveltejs/kit';
 import type { PageLoad } from './$types';

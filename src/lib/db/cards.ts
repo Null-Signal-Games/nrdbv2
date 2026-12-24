@@ -1,7 +1,7 @@
-import { adaptCard } from './adapter';
-import type { Card } from './api.types';
-import { sql } from './sqlite';
-import type { UnifiedCardRow } from './sqlite.types';
+import { adaptCard } from '$lib/db/adapter';
+import type { Card } from '$lib/types/api';
+import { sql } from '$lib/db/sqlite';
+import type { UnifiedCardRow } from '$lib/types/sqlite';
 
 export async function getCardsByIds(cardIds: readonly string[]): Promise<Card[]> {
 	if (cardIds.length === 0) return [];

@@ -5,7 +5,7 @@
 	import { openCardModal } from '$lib/store';
 	import GridStack from './GridStack.svelte';
 	import { buildDeckGridModel } from './grid';
-	import type { CardSlots } from './card_slots';
+	import type { CardSlots } from '$lib/model/card_slots';
 	import { m } from '$lib/paraglide/messages.js';
 
 	interface Props {

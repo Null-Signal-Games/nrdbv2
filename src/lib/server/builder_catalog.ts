@@ -1,5 +1,5 @@
 import { NRDB_API_URL } from '$lib/constants';
-import { isDeckFormat, type ActiveCardPoolIds } from '$lib/deck_formats';
+import { isDeckFormat, type ActiveCardPoolIds } from '$lib/model/deck_formats';
 import type { Card, CollectionResponse, Faction, Format } from '$lib/types';
 
 const IDENTITY_TYPES = ['corp_identity', 'runner_identity'] as const;

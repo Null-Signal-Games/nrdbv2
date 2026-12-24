@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeAll } from 'vitest';
 import { interpret } from './interpret';
 import { compileExpression } from './compile';
-import { CardSearchQueryBuilder } from '$lib/search_grammar_and_builder';
+import { CardSearchQueryBuilder } from '$lib/search/search_grammar_and_builder';
 import { populateSubtypeMap } from './vocabulary';
 import { SUBTYPE_FIXTURE } from '$lib/test/subtypes.fixture';
 

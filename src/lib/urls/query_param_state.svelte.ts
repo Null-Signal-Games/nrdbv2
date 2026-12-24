@@ -5,7 +5,7 @@ import {
 	readQueryParams,
 	setQueryParams,
 	type QuerySelectionOption
-} from './query_params';
+} from '$lib/urls/query_params';
 
 export const queryParamState = <T extends string>(
 	options: readonly [QuerySelectionOption<T>, ...QuerySelectionOption<T>[]],

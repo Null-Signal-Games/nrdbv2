@@ -16,7 +16,7 @@ import {
 	TOPAN,
 	ZAHYA
 } from '$lib/test/identities.fixture';
-import type { Faction } from './types';
+import type { Faction } from '../types';
 
 const catalog: DecklistCatalog = {
 	// SHRED is a runner card that is not an identity.

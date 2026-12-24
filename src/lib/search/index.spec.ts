@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import type { Card } from '$lib/api.types';
-import type { UnifiedCardRow } from '$lib/sqlite.types';
+import type { Card } from '$lib/types/api';
+import type { UnifiedCardRow } from '$lib/types/sqlite';
 
 const { sqlMock, interpretMock, compileExpressionMock, adaptCardMock } = vi.hoisted(() => ({
 	sqlMock: vi.fn(),
@@ -8,10 +8,10 @@ const { sqlMock, interpretMock, compileExpressionMock, adaptCardMock } = vi.hois
 	compileExpressionMock: vi.fn(),
 	adaptCardMock: vi.fn()
 }));
-vi.mock('$lib/sqlite', () => ({ sql: sqlMock }));
+vi.mock('$lib/db/sqlite', () => ({ sql: sqlMock }));
 vi.mock('$lib/search/interpret', () => ({ interpret: interpretMock }));
 vi.mock('$lib/search/compile', () => ({ compileExpression: compileExpressionMock }));
-vi.mock('$lib/adapter', () => ({ adaptCard: adaptCardMock }));
+vi.mock('$lib/db/adapter', () => ({ adaptCard: adaptCardMock }));
 
 import { searchCards } from './index';
 
