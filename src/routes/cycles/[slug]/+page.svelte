@@ -1,8 +1,8 @@
 <script lang="ts">
 	import type { PageServerData, PageData } from './$types';
-	import Header from '$lib/components/Header.svelte';
-	import Table from '$lib/components/Table.svelte';
-	import Container from '$lib/components/Container.svelte';
+	import Header from '$lib/components/layout/Header.svelte';
+	import Table from '$lib/components/ui/Table.svelte';
+	import Container from '$lib/components/ui/Container.svelte';
 	import { m } from '$lib/paraglide/messages.js';
 
 	interface Props {

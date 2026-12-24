@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { AlertDialog } from 'bits-ui';
 	import Button from './Button.svelte';
-	import './modal/modal.css';
+	import './modal.css';
 	import { m } from '$lib/paraglide/messages.js';
 
 	interface Props {

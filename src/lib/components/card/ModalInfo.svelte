@@ -8,7 +8,7 @@
 	import { get_illustrator_credits } from './illustrators';
 	import { getCardModalStats } from './modal-stats';
 	import FormatText from '$lib/components/FormatText.svelte';
-	import Icon from '$lib/components/Icon.svelte';
+	import Icon from '$lib/components/ui/Icon.svelte';
 	import { card_types } from '$lib/i18n';
 	import { localizeHref } from '$lib/paraglide/runtime';
 	import { m } from '$lib/paraglide/messages.js';

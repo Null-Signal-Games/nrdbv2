@@ -3,7 +3,7 @@
 	import { group_cards_by_type, card_quantity } from '$lib/utils';
 	import { card_types } from '$lib/i18n';
 	import { tooltip } from '$lib/actions';
-	import Icon from '$lib/components/Icon.svelte';
+	import Icon from '$lib/components/ui/Icon.svelte';
 	import Influence from '$lib/components/Influence.svelte';
 	import { localizeHref } from '$lib/paraglide/runtime';
 	import { influenceFor } from '$lib/model/deck_stats';

@@ -1,7 +1,7 @@
 <script lang="ts">
-	import Header from '$lib/components/Header.svelte';
-	import Container from '$lib/components/Container.svelte';
-	import Meta from '$lib/components/Meta.svelte';
+	import Header from '$lib/components/layout/Header.svelte';
+	import Container from '$lib/components/ui/Container.svelte';
+	import Meta from '$lib/components/layout/PageMeta.svelte';
 	import { localizeHref } from '$lib/paraglide/runtime';
 	import type { Printing } from '$lib/types';
 	import type { ProcessedFormat, ProcessedRestriction, BanCardGroup } from './+page.server';

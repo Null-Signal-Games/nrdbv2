@@ -1,7 +1,7 @@
 <script module lang="ts">
 	import { defineMeta } from '@storybook/addon-svelte-csf';
 	import ToggleGroup, { type ToggleOption } from '$lib/components/ui/ToggleGroup.svelte';
-	import Icon from '$lib/components/Icon.svelte';
+	import Icon from '$lib/components/ui/Icon.svelte';
 
 	const type_options: ToggleOption[] = [
 		{ value: 'event', label: 'Event' },

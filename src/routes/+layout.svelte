@@ -3,12 +3,12 @@
 	import { onMount, type Snippet } from 'svelte';
 	import { onNavigate } from '$app/navigation';
 	import { theme as current_theme, db_ready } from '$lib/store';
-	import Meta from '$lib/components/Meta.svelte';
-	import Navigation from '$lib/components/Navigation.svelte';
-	import Footer from '$lib/components/Footer.svelte';
+	import Meta from '$lib/components/layout/PageMeta.svelte';
+	import Navigation from '$lib/components/layout/Navigation.svelte';
+	import Footer from '$lib/components/layout/Footer.svelte';
 	import { dev } from '$app/environment';
 	import Debug from '$lib/components/Debug.svelte';
-	import Tooltip from '$lib/components/Tooltip.svelte';
+	import Tooltip from '$lib/components/ui/Tooltip.svelte';
 	import CardModalHost from '$lib/components/card/CardModalHost.svelte';
 	import { ensure_db_ready } from '$lib/db/sqlite';
 	import { prepareSearch } from '$lib/search/vocabulary_loader';

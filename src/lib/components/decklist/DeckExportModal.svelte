@@ -7,7 +7,7 @@
 	import { download_file, export_format } from '$lib/utils';
 	import { m } from '$lib/paraglide/messages.js';
 	import type { Card, Decklist, FileFormat } from '$lib/types';
-	import '$lib/components/ui/modal/modal.css';
+	import '$lib/components/ui/modal.css';
 	import './deck-export-modal.css';
 
 	interface Props {

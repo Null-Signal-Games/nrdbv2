@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
 	import type { ActionData, PageData } from './$types';
-	import Container from '$lib/components/Container.svelte';
-	import Meta from '$lib/components/Meta.svelte';
+	import Container from '$lib/components/ui/Container.svelte';
+	import Meta from '$lib/components/layout/PageMeta.svelte';
 	import DecklistBuilder from '$lib/components/decklist/Builder.svelte';
 	import DeckBar from '$lib/components/decklist/DeckBar.svelte';
 	import DeckSaveForm from '$lib/components/decklist/DeckSaveForm.svelte';

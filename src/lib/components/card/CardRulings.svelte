@@ -2,7 +2,7 @@
 	import { tick } from 'svelte';
 	import { m } from '$lib/paraglide/messages';
 	import type { Ruling } from '$lib/types';
-	import Ghost from '$lib/components/Ghost.svelte';
+	import Ghost from '$lib/components/ui/Ghost.svelte';
 	import RulingItem from '$lib/components/Ruling.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import Hint from '$lib/components/ui/Hint.svelte';

@@ -11,8 +11,8 @@
 	import { onDestroy } from 'svelte';
 	import { m } from '$lib/paraglide/messages.js';
 	import { closeCardModal, openCardModal } from '$lib/store';
-	import Icon from '$lib/components/Icon.svelte';
-	import GhostText from '$lib/components/GhostText.svelte';
+	import Icon from '$lib/components/ui/Icon.svelte';
+	import GhostText from '$lib/components/ui/GhostText.svelte';
 	import CardImage from '../card/CardImage.svelte';
 	import Button from '../ui/Button.svelte';
 	import ToggleGroup, { type ToggleOption } from '../ui/ToggleGroup.svelte';

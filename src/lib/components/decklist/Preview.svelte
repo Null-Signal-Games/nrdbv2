@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Decklist } from '$lib/types';
-	import Icon from '$lib/components/Icon.svelte';
+	import Icon from '$lib/components/ui/Icon.svelte';
 	import { localizeHref } from '$lib/paraglide/runtime';
 
 	interface Props {

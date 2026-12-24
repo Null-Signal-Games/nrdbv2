@@ -1,4 +1,4 @@
-/* Export-modal-specific styles; shared modal shell lives in ui/modal/modal.css */
+/* Export-modal-specific styles; shared modal shell lives in ui/modal.css */
 
 .deck-export-modal {
 	display: grid;

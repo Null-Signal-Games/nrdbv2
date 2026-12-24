@@ -1,9 +1,9 @@
 <script lang="ts">
 	import type { Review } from '$lib/types';
-	import Header from '$lib/components/Header.svelte';
+	import Header from '$lib/components/layout/Header.svelte';
 	import { localizeHref } from '$lib/paraglide/runtime';
-	import Container from '$lib/components/Container.svelte';
-	import Meta from '$lib/components/Meta.svelte';
+	import Container from '$lib/components/ui/Container.svelte';
+	import Meta from '$lib/components/layout/PageMeta.svelte';
 	import { m } from '$lib/paraglide/messages.js';
 
 	let { data }: { data: { reviews: Review[] } } = $props();

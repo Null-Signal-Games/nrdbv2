@@ -9,7 +9,7 @@
 	import Button from '$lib/components/ui/Button.svelte';
 	import { localizeHref } from '$lib/paraglide/runtime';
 	import './card-modal.css';
-	import '$lib/components/ui/modal/modal.css';
+	import '$lib/components/ui/modal.css';
 	import { m } from '$lib/paraglide/messages.js';
 
 	interface Props {

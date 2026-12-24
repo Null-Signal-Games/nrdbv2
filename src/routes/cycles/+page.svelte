@@ -1,13 +1,13 @@
 <script lang="ts">
 	import type { PageServerData, PageData } from './$types';
-	import Header from '$lib/components/Header.svelte';
-	import Icon from '$lib/components/Icon.svelte';
+	import Header from '$lib/components/layout/Header.svelte';
+	import Icon from '$lib/components/ui/Icon.svelte';
 	import { m } from '$lib/paraglide/messages.js';
 	import { format_date } from '$lib/utils';
 	import { localizeHref } from '$lib/paraglide/runtime';
-	import Container from '$lib/components/Container.svelte';
+	import Container from '$lib/components/ui/Container.svelte';
 	import type { Publishers } from '$lib/types';
-	import Meta from '$lib/components/Meta.svelte';
+	import Meta from '$lib/components/layout/PageMeta.svelte';
 
 	interface Props {
 		data: PageServerData & PageData;

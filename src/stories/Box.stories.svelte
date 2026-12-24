@@ -1,6 +1,6 @@
 <script module lang="ts">
 	import { defineMeta } from '@storybook/addon-svelte-csf';
-	import Box from '$lib/components/Box.svelte';
+	import Box from '$lib/components/ui/Box.svelte';
 
 	const { Story } = defineMeta({
 		title: 'Components/Box',

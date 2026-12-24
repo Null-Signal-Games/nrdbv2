@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Icon from '$lib/components/Icon.svelte';
+	import Icon from '$lib/components/ui/Icon.svelte';
 	import { card_types } from '$lib/i18n';
 	import type { Card, CardGroup } from '$lib/types';
 	import { openCardModal } from '$lib/store';

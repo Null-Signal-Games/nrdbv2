@@ -4,7 +4,7 @@
 	import Icon from './Icon.svelte';
 	import { tooltip } from '$lib/actions';
 	import { factions, card_types } from '$lib/i18n';
-	import Influence from './Influence.svelte';
+	import Influence from '$lib/components/Influence.svelte';
 	import { localizeHref } from '$lib/paraglide/runtime';
 
 	// TODO: refactor this component to be more generic and extensible (e.g. allow custom columns, not specific to cards/decklists)

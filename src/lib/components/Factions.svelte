@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { FactionIds } from '$lib/types';
 	import { factions } from '$lib/i18n';
-	import Icon from '$lib/components/Icon.svelte';
+	import Icon from '$lib/components/ui/Icon.svelte';
 	import { localizeHref } from '$lib/paraglide/runtime.js';
 
 	const display_factions: FactionIds[] = [

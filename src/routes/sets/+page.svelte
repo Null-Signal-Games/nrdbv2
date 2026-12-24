@@ -2,14 +2,14 @@
 	import type { PageServerData, PageData } from './$types';
 	import type { Publishers } from '$lib/types';
 	import { groupSetsByCycle } from '$lib/model/cycles';
-	import Header from '$lib/components/Header.svelte';
-	import Icon from '$lib/components/Icon.svelte';
+	import Header from '$lib/components/layout/Header.svelte';
+	import Icon from '$lib/components/ui/Icon.svelte';
 	import { m } from '$lib/paraglide/messages.js';
 	import { format_date } from '$lib/utils';
 	import { publishers } from '$lib/i18n';
 	import { localizeHref } from '$lib/paraglide/runtime';
-	import Container from '$lib/components/Container.svelte';
-	import Meta from '$lib/components/Meta.svelte';
+	import Container from '$lib/components/ui/Container.svelte';
+	import Meta from '$lib/components/layout/PageMeta.svelte';
 
 	interface Props {
 		data: PageServerData & PageData;

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { m } from '$lib/paraglide/messages';
 	import type { Review as ReviewData } from '$lib/types';
-	import Review from '$lib/components/review/Item.svelte';
+	import Review from '$lib/components/ReviewItem.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 
 	interface Props {

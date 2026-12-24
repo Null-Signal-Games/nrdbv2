@@ -4,9 +4,9 @@
 	import DecklistBreakdown from '$lib/components/decklist/Breakdown.svelte';
 	import DecklistTiles from '$lib/components/decklist/Tiles.svelte';
 	import { localizeHref } from '$lib/paraglide/runtime';
-	import Container from '$lib/components/Container.svelte';
-	import Ghost from '$lib/components/Ghost.svelte';
-	import Meta from '$lib/components/Meta.svelte';
+	import Container from '$lib/components/ui/Container.svelte';
+	import Ghost from '$lib/components/ui/Ghost.svelte';
+	import Meta from '$lib/components/layout/PageMeta.svelte';
 	import SearchInput from '$lib/components/SearchInput.svelte';
 	import { m } from '$lib/paraglide/messages.js';
 

@@ -3,7 +3,7 @@
 	import { afterNavigate, replaceState } from '$app/navigation';
 	import { page } from '$app/state';
 	import { NRDB_API_URL } from '$lib/constants';
-	import Meta from '$lib/components/Meta.svelte';
+	import Meta from '$lib/components/layout/PageMeta.svelte';
 	import CardImage from '$lib/components/card/CardImage.svelte';
 	import CardCost from '$lib/components/card/CardCost.svelte';
 	import CardStat from '$lib/components/card/CardStat.svelte';
@@ -13,14 +13,14 @@
 	import CardRulings from '$lib/components/card/CardRulings.svelte';
 	import CardReviews from '$lib/components/card/CardReviews.svelte';
 	import { getCardModalStats } from '$lib/components/card/modal-stats';
-	import Icon from '$lib/components/Icon.svelte';
+	import Icon from '$lib/components/ui/Icon.svelte';
 	import { card_types, card_sub_types } from '$lib/i18n';
 	import { localizeHref } from '$lib/paraglide/runtime';
 	import { createHref } from '$lib/urls/decklist_params';
 	import { setQueryParams } from '$lib/urls/query_params';
 	import { getHighResImage } from '$lib/model/images';
 	import FormatText from '$lib/components/FormatText.svelte';
-	import Container from '$lib/components/Container.svelte';
+	import Container from '$lib/components/ui/Container.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import { m, next, previous } from '$lib/paraglide/messages';
 	import HeaderImage from '$lib/components/HeaderImage.svelte';

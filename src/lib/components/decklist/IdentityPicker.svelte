@@ -8,7 +8,7 @@
 	import { filterFactionGroups, groupIdentitiesByFaction } from '$lib/model/identities';
 	import { m } from '$lib/paraglide/messages.js';
 	import { format_toggle_options } from '$lib/i18n';
-	import Icon from '$lib/components/Icon.svelte';
+	import Icon from '$lib/components/ui/Icon.svelte';
 	import CardImage from '$lib/components/card/CardImage.svelte';
 	import ToggleGroup, { type ToggleOption } from '$lib/components/ui/ToggleGroup.svelte';
 

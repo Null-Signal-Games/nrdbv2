@@ -1,10 +1,10 @@
 <script lang="ts">
 	import type { Ruling } from '$lib/types';
-	import Header from '$lib/components/Header.svelte';
-	import Container from '$lib/components/Container.svelte';
+	import Header from '$lib/components/layout/Header.svelte';
+	import Container from '$lib/components/ui/Container.svelte';
 	import RulingItem from '$lib/components/Ruling.svelte';
-	import Ghost from '$lib/components/Ghost.svelte';
-	import Meta from '$lib/components/Meta.svelte';
+	import Ghost from '$lib/components/ui/Ghost.svelte';
+	import Meta from '$lib/components/layout/PageMeta.svelte';
 	import Hint from '$lib/components/ui/Hint.svelte';
 	import { m } from '$lib/paraglide/messages.js';
 

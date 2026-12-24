@@ -1,6 +1,6 @@
 <script module lang="ts">
 	import { defineMeta } from '@storybook/addon-svelte-csf';
-	import Icon, { icon_names } from '$lib/components/Icon.svelte';
+	import Icon, { icon_names } from '$lib/components/ui/Icon.svelte';
 	import Surface from './Surface.svelte';
 
 	const sizes = ['inline', 'xs', 'sm', 'md', 'lg', 'xl'] as const;

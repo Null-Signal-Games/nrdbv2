@@ -1,10 +1,10 @@
 <script lang="ts">
 	import type { PageServerData, PageData } from './$types';
-	import Header from '$lib/components/Header.svelte';
+	import Header from '$lib/components/layout/Header.svelte';
 	import { localizeHref } from '$lib/paraglide/runtime';
-	import Icon from '$lib/components/Icon.svelte';
-	import Container from '$lib/components/Container.svelte';
-	import Ghost from '$lib/components/Ghost.svelte';
+	import Icon from '$lib/components/ui/Icon.svelte';
+	import Container from '$lib/components/ui/Container.svelte';
+	import Ghost from '$lib/components/ui/Ghost.svelte';
 	import CardImage from '$lib/components/card/CardImage.svelte';
 	import DecklistItem from '$lib/components/decklist/Item.svelte';
 	import { tooltip } from '$lib/actions';
