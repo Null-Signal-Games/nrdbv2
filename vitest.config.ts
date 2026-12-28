@@ -1,5 +1,4 @@
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
-import { svelte } from '@sveltejs/vite-plugin-svelte';
 import { playwright } from '@vitest/browser-playwright';
 import { defineConfig, mergeConfig } from 'vitest/config';
 import viteConfig from './vite.config';
@@ -14,7 +13,11 @@ export default mergeConfig(
 				reporter: ['text', 'html', 'lcov'],
 				reportsDirectory: './coverage',
 				include: ['src/**/*.{ts,js,svelte}'],
-				exclude: ['src/**/*.{test,spec}.{ts,js}', 'src/**/*.d.ts']
+				exclude: [
+					'src/**/*.{test,spec}.{ts,js}',
+					'src/**/*.stories.{ts,js,svelte}',
+					'src/**/*.d.ts'
+				]
 			},
 			projects: [
 				{
@@ -56,12 +59,7 @@ export default mergeConfig(
 				},
 				{
 					extends: './vite.config.ts',
-					plugins: [
-						svelte({
-							include: [/\.svelte$/, /node_modules\/@storybook\/.*\.svelte$/]
-						}),
-						storybookTest({ configDir: '.storybook' })
-					],
+					plugins: [storybookTest({ configDir: '.storybook' })],
 					test: {
 						name: 'storybook',
 						browser: {
